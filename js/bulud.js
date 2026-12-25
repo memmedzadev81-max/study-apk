@@ -1,0 +1,11 @@
+// Server haradadır: kompüterdə server.mjs, internetdəki saytda və telefonda Supabase (supabase/baza.sql).
+// URL və açar brauzerə açıq olmalıdır: bu "publishable" açardır, yalnız public.study funksiyasını çağıra bilir.
+const URL_='',KEY='';
+const ev=['localhost','127.0.0.1','[::1]'].includes(globalThis.location?.hostname??'localhost');
+export const BULUD=!ev&&!!URL_&&!!KEY;
+const TK='study_token';// "study." ilə başlamır ki, irəliləyişlə birlikdə göndərilməsin
+export async function cagir(yol,b,o={}){let r,j;
+ if(!BULUD){r=await fetch('/api/acc/'+yol,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),...o}:undefined);j=await r.json().catch(()=>null);if(r.ok&&!j)throw Error('Server yoxdur');j??={};if(!r.ok)throw Object.assign(Error(j.error||'Server cavab vermədi'),{http:r.status});return j}
+ const[n,q]=yol.split('?');r=await fetch(URL_+'/rest/v1/rpc/study',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({n,m:b?'POST':'GET',b:b||Object.fromEntries(new URLSearchParams(q||'')),t:localStorage.getItem(TK)}),...o});
+ j=await r.json().catch(()=>null);if(!r.ok||!j)throw Error('Server cavab vermədi');if(j.error)throw Object.assign(Error(j.error),{http:j.http});
+ if('$t'in j){if(j.$t)localStorage.setItem(TK,j.$t);else localStorage.removeItem(TK);delete j.$t}return j}

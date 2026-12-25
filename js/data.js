@@ -1,12 +1,12 @@
 // Data kataloqu: hazır datalar + istifadəçinin gətirdiyi (brauzerin yaddaşında qalır)
-import {of} from './ortaq.js';
+import {cagir} from './bulud.js';import {of} from './ortaq.js';
 const j=async u=>{const r=await fetch(u);if(!r.ok)throw Error('Fayl açılmadı: '+u);return r.json()};
 export let sets=[],dbs=[];let ready;
 // Bazanın sxemaları və cədvəlin tam adı (köhnə bazalarda sxema = baza adı)
 export const schOf=(b,t)=>t.sch||b.id,schemas=b=>[...new Set(b.tables.map(t=>schOf(b,t)))],byRef=q=>dbs.find(b=>b.tables.some(t=>new RegExp('\\b'+schOf(b,t)+'\\.'+t.name+'\\b','i').test(q)));
 export const load=()=>ready??=(async()=>{[sets,dbs]=await Promise.all([j('data/index.json'),j('data/db.json')]);sets=sets.map(s=>({...s,url:`data/${s.id}.csv`}));for(const x of await of('data'))if(!sets.some(s=>s.id===x.body.id))sets.push({id:x.body.id,title:x.title,desc:x.body.desc||'',rows:x.body.rows,cols:x.body.cols,cat:'Müəllimdən',cid:x.id});
  try{const c=await caches.open('study-data');for(const q of await c.keys()){const m=await(await c.match(q)).clone();const i=JSON.parse(decodeURIComponent(m.headers.get('x-info')));sets.push({...i,url:q.url,user:true})}}catch{}return sets})();
-export async function csvText(s){if(s.cid){const r=await fetch('/api/acc/csv?id='+s.cid),j=await r.json();if(!r.ok)throw Error(j.error);return j.text}if(s.user){const c=await caches.open('study-data');return(await c.match(s.url)).text()}const r=await fetch(s.url);if(!r.ok)throw Error('Data açılmadı');return r.text()}
+export async function csvText(s){if(s.cid)return(await cagir('csv?id='+s.cid)).text;if(s.user){const c=await caches.open('study-data');return(await c.match(s.url)).text()}const r=await fetch(s.url);if(!r.ok)throw Error('Data açılmadı');return r.text()}
 export function parseCSV(t,sep){t=t.replace(/^\uFEFF/,'');if(!sep){const l=t.slice(0,t.indexOf('\n')+1||undefined);sep=[',',';','\t','|'].sort((a,b)=>l.split(b).length-l.split(a).length)[0]}
  const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"'&&f==='')q=true;else if(c===sep){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);f='';if(r.length>1||r[0]!=='')R.push(r);r=[]}else f+=c}
  if(f!==''||r.length){r.push(f);R.push(r)}return R}

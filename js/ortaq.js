@@ -1,5 +1,6 @@
+import {cagir} from './bulud.js';
 // Adminin əlavə etdiyi ortaq məzmun: hamıya görünür
-let p;export const ortaq=()=>p??=fetch('/api/acc/content').then(r=>r.ok?r.json():{items:[]}).then(j=>j.items||[]).catch(()=>[]);
+let p;export const ortaq=()=>p??=cagir('content').then(j=>j.items||[]).catch(()=>[]);
 export const of=async k=>(await ortaq()).filter(x=>x.kind===k);
 const code=s=>'`'+(s.lang==='py'?'py':'sql')+':'+s.code.replace(/`/g,'').replace(/\r?\n/g,'¶')+'`';
 export const toLesson=x=>{const b=x.body;return{n:1000+x.id,own:true,sec:b.sec||'muellim',t:x.title,N:b.N||'',R:b.R||'',S:(b.S||[]).map(s=>[s.a+(s.code?' '+code(s):''),s.t||'']),D:b.D||'',Y:b.Y||'',Q:b.Q||'',K:b.K||'',E:b.E||'',P:b.P||''}};
