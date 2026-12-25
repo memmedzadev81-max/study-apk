@@ -1,6 +1,6 @@
 // Server haradadır: kompüterdə server.mjs, internetdəki saytda və telefonda Supabase (supabase/baza.sql).
 // URL və açar brauzerə açıq olmalıdır: bu "publishable" açardır, yalnız public.study funksiyasını çağıra bilir.
-const URL_='',KEY='';
+const URL_='https://anroypcyzgduducrzvoj.supabase.co',KEY='sb_publishable_PTbqeJMvQ6dNfJRoEOi8Gg_VyOzO3Mv';
 const ev=['localhost','127.0.0.1','[::1]'].includes(globalThis.location?.hostname??'localhost');
 export const BULUD=!ev&&!!URL_&&!!KEY;
 const TK='study_token';// "study." ilə başlamır ki, irəliləyişlə birlikdə göndərilməsin
