@@ -1,0 +1,33 @@
+client_id,name,client_type
+1,Qala Group 1,private
+2,Zirvə Development 2,private
+3,Park Development 3,private
+4,Şəhər Holdinq 4,private
+5,Ağ Şəhər Holdinq 5,private
+6,Qala İnvest 6,private
+7,Zirvə Holdinq 7,private
+8,Ağ Şəhər Holdinq 8,state
+9,Park Development 9,state
+10,Şəhər İnvest 10,private
+11,Zirvə MTK 11,state
+12,Qala MTK 12,private
+13,Neft Holdinq 13,state
+14,Qala İnvest 14,private
+15,Neft Group 15,state
+16,Şəhər Group 16,state
+17,Qala İnvest 17,private
+18,Park MTK 18,state
+19,Zirvə MTK 19,state
+20,Zirvə Group 20,state
+21,Neft MTK 21,state
+22,Zirvə Development 22,state
+23,Park MTK 23,state
+24,Qala İnvest 24,state
+25,Zirvə İnvest 25,private
+26,Neft Holdinq 26,private
+27,Bulvar Group 27,private
+28,Şəhər MTK 28,private
+29,Bulvar Group 29,state
+30,Şəhər İnvest 30,private
+31,Qala Holdinq 31,state
+32,Zirvə İnvest 32,state

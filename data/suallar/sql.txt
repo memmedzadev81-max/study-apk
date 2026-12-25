@@ -1,0 +1,50 @@
+1 ¦ Sətirləri qruplaşdırmadan əvvəl süzən hissə? ¦ `WHERE` ¦ `HAVING` ¦ `ORDER BY` ¦ HAVING isə artıq qurulmuş qrupları süzür.
+1 ¦ `SELECT COUNT(*)` nəyi sayır? ¦ Bütün sətirləri ¦ NULL olmayan sətirləri ¦ Fərqli sətirləri ¦ `COUNT(sütun)` isə həmin sütunda NULL olanları buraxır.
+1 ¦ Sütunda 5, NULL, 10 var. `AVG(sütun)`? ¦ 7.5 ¦ 5 ¦ NULL ¦ AVG NULL-u nə cəmə, nə saya daxil edir: 15 / 2. ¦ SELECT AVG(x)::float FROM (VALUES (5),(NULL),(10)) t(x)
+1 ¦ `SELECT 7/2` PostgreSQL-də neçədir? ¦ 3 ¦ 3.5 ¦ 4 ¦ İki tam ədədin bölünməsi tam ədəddir. `7/2.0` yazın. ¦ SELECT 7/2
+1 ¦ NULL olan sətirləri necə tapırsınız? ¦ `WHERE x IS NULL` ¦ `WHERE x = NULL` ¦ `WHERE x = ''` ¦ `= NULL` heç vaxt doğru olmur, ona görə boş nəticə alırsınız.
+1 ¦ `ORDER BY satis DESC LIMIT 5` nə verir? ¦ Ən böyük beş satışı ¦ Ən kiçik beş satışı ¦ İlk beş sətri yazılma sırası ilə ¦ DESC azalan sıradır.
+1 ¦ `LIKE 'A%'` hansı adları tapır? ¦ A ilə başlayanları ¦ İçində A olanları ¦ Yalnız "A" adını ¦ `%` istənilən davamdır. İçində axtarış üçün `'%A%'`.
+1 ¦ Təkrarsız şəhər siyahısı? ¦ `SELECT DISTINCT seher` ¦ `SELECT UNIQUE(seher)` ¦ `SELECT seher LIMIT 1` ¦ DISTINCT seçilən bütün sütunların birgə təkrarını silir.
+1 ¦ `BETWEEN 10 AND 20` 20-ni daxil edir? ¦ Bəli, hər iki ucu ¦ Xeyr, 19-da dayanır ¦ Xeyr, uclar daxil deyil ¦ Vaxtı olan tarixlərdə ehtiyatlı olun: son günün yalnız gecə yarısı daxil olur.
+1 ¦ `IN ('Bakı','Gəncə')` nəyin qısa yazılışıdır? ¦ İki `OR` şərtinin ¦ İki `AND` şərtinin ¦ `JOIN`-un ¦ Bir şəhər eyni anda həm Bakı, həm Gəncə ola bilməz, ona görə AND boş qaytarardı.
+1 ¦ `INNER JOIN` hansı sətirləri saxlayır? ¦ Hər iki cədvəldə uyğunu olanları ¦ Sol cədvəlin bütün sətirlərini ¦ Yalnız uyğunu olmayan sətirləri ¦ Uyğunu olmayan sətirlər səssizcə düşür, sayı yoxlayın.
+1 ¦ Sifarişi olmayan müştəriləri tapmaq üçün hansı JOIN? ¦ `LEFT JOIN` və `WHERE sifaris.id IS NULL` ¦ `INNER JOIN` və `WHERE sifaris.id IS NULL` ¦ `RIGHT JOIN` və `WHERE musteri.id IS NULL` ¦ LEFT müştərini saxlayır, sifariş olmayanda sağ tərəf NULL olur.
+1 ¦ `PRIMARY KEY` nəyi təmin edir? ¦ Dəyər təkrarsızdır və boş deyil ¦ Sətirlər həmişə açar üzrə sıralanır ¦ Dəyər avtomatik şifrələnir ¦ Bir sətri dəqiq tapmaq üçün lazımdır.
+1 ¦ `FOREIGN KEY` nədir? ¦ Başqa cədvəlin açarına istinad ¦ Cədvəlin öz təkrarsız nömrəsi ¦ Başqa bazadan gələn sütun ¦ Mövcud olmayan müştəriyə sifariş yazmağa imkan vermir.
+1 ¦ `SELECT 'a' || 'b'` nəticəsi? ¦ ab ¦ a b ¦ TRUE ¦ `||` mətnləri birləşdirir. Tərəflərdən biri NULL olsa, nəticə də NULL olur. ¦ SELECT 'a' || 'b'
+1 ¦ `COALESCE(NULL, 0, 5)` nə qaytarır? ¦ 0 ¦ 5 ¦ NULL ¦ İlk NULL olmayan dəyər qaytarılır. ¦ SELECT COALESCE(NULL, 0, 5)
+1 ¦ `GROUP BY` olan sorğuda `SELECT`-də nə yazmaq olar? ¦ Qruplaşdırılan sütunlar və aqreqatlar ¦ Cədvəldəki istənilən sütunu, sıra ilə ¦ Yalnız aqreqat funksiyalarını ¦ Qrupda bir neçə sətir var. Baza hansını göstərəcəyini bilmir.
+1 ¦ `UPDATE isciler SET maas = 1000` nə edir? ¦ Bütün işçilərin maaşını dəyişir ¦ Yalnız birinci sətri dəyişir ¦ Xəta verir ¦ WHERE unudulub. Əvvəl eyni şərtlə SELECT işlədin.
+2 ¦ Sorğunun məntiqi icra sırası? ¦ `FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY` ¦ `SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY` ¦ `FROM, SELECT, WHERE, GROUP BY, HAVING, ORDER BY` ¦ Ona görə SELECT-də verilən adı WHERE-də işlətmək olmur, ORDER BY-da olur.
+2 ¦ Beş satışdan çox edən müştərilər? ¦ `GROUP BY musteri HAVING COUNT(*) > 5` ¦ `WHERE COUNT(*) > 5 GROUP BY musteri` ¦ `GROUP BY musteri ORDER BY COUNT(*) > 5` ¦ Aqreqat şərti qruplaşmadan sonra yoxlanır.
+2 ¦ `LEFT JOIN` etdiniz, sonra `WHERE sagcedvel.status = 'ok'` yazdınız. Nə oldu? ¦ LEFT JOIN INNER kimi işlədi ¦ Sol cədvəlin bütün sətirləri yenə qaldı ¦ Uyğunsuz sətirlərdə status 'ok' oldu ¦ NULL olan sətirlər şərti keçmir. Şərti ON hissəsinə yazın.
+2 ¦ Sifariş və sətirlərini JOIN etdiniz, `COUNT(sifaris_id)` şişdi. Düzgün say? ¦ `COUNT(DISTINCT sifaris_id)` ¦ `COUNT(*) - COUNT(sifaris_id)` ¦ `SUM(DISTINCT sifaris_id)` ¦ Hər sifariş sətirlərinin sayı qədər təkrarlanır.
+2 ¦ `ROW_NUMBER`, `RANK`, `DENSE_RANK`: 100, 100, 90 üçün `RANK`? ¦ 1, 1, 3 ¦ 1, 1, 2 ¦ 1, 2, 3 ¦ RANK bərabərlikdən sonra yeri buraxır, DENSE_RANK buraxmır. ¦ SELECT string_agg(r::text, ', ') FROM (SELECT RANK() OVER (ORDER BY x DESC) r FROM (VALUES (100),(100),(90)) t(x)) q
+2 ¦ `LAG(satis)` nəyi verir? ¦ Əvvəlki sətrin dəyərini ¦ Növbəti sətrin dəyərini ¦ Gecikmiş sifarişləri ¦ Aylıq dəyişmə: `satis - LAG(satis) OVER (ORDER BY ay)`.
+2 ¦ Pəncərə funksiyasının `GROUP BY`-dan fərqi? ¦ Sətirləri birləşdirmir ¦ Yalnız tarix sütunu ilə işləyir ¦ Nəticəni ayrıca cədvəldə saxlayır ¦ Hər sətrin yanında qrupun cəmini görmək üçün idealdır.
+2 ¦ `PARTITION BY region` nə edir? ¦ Hesabı hər region üçün ayrıca başladır ¦ Nəticədə hər regiondan bir sətir saxlayır ¦ Cədvəli diskdə regionlara bölür ¦ Yazmasanız, bütün sətirlər bir pəncərədir.
+2 ¦ Hər müştərinin son sifarişi? ¦ `ROW_NUMBER() OVER (PARTITION BY musteri ORDER BY tarix DESC)` = 1 ¦ `ROW_NUMBER() OVER (PARTITION BY tarix ORDER BY musteri DESC)` = 1 ¦ `SELECT * FROM sifaris ORDER BY musteri, tarix DESC LIMIT 1` ¦ LIMIT 1 bütün cədvəldən bir sətir qaytarır, hər müştəridən yox.
+2 ¦ `CTE` (`WITH`) əsasən nə üçündür? ¦ Mürəkkəb sorğunu adlandırılmış addımlara bölmək ¦ Nəticəni diskdə daimi cədvəl kimi saxlamaq ¦ Sorğunu başqa istifadəçidən gizlətmək ¦ Hər addımı ayrıca işlədib yoxlamaq olur.
+2 ¦ `UNION` və `UNION ALL` fərqi? ¦ `UNION` təkrarları silir ¦ `UNION ALL` sütunları birləşdirir ¦ Fərq yoxdur ¦ Təkrar silmək əlavə iş tələb edir. Lazım deyilsə, UNION ALL yazın.
+2 ¦ Noyabrın bütün satışları, `sold_at` vaxtlı tarixdir. Ən etibarlı şərt? ¦ `>= '2026-11-01' AND < '2026-12-01'` ¦ `BETWEEN '2026-11-01' AND '2026-11-30'` ¦ `= '2026-11'` ¦ BETWEEN 30 noyabrın gündüz satışlarını itirir.
+2 ¦ `CASE WHEN x > 5 THEN 'çox' END`, x = 3. Nəticə? ¦ NULL ¦ Boş mətn ¦ Xəta ¦ ELSE yazılmayıb, uyğun şərt olmayanda NULL qayıdır. ¦ SELECT CASE WHEN 3 > 5 THEN 'çox' END
+2 ¦ Ləğv edilən sifarişlərin faizi? ¦ `100.0 * COUNT(*) FILTER (WHERE status='legv') / COUNT(*)` ¦ `100.0 * COUNT(*) / COUNT(*) FILTER (WHERE status='legv')` ¦ `100 * COUNT(status='legv') / COUNT(status)` ¦ 100.0 yazmasanız, tam ədəd bölməsi 0 verə bilər.
+2 ¦ `DATE_TRUNC('month', '2026-11-18'::timestamp)` nə verir? ¦ 2026-11-01 ¦ 11 ¦ 2026-11-30 ¦ Bütün noyabr günləri eyni dəyərə düşür, ay üzrə qruplaşdırmaq olur. ¦ SELECT DATE_TRUNC('month','2026-11-18'::timestamp)::date::text
+2 ¦ `NULLIF(b, 0)` bölmədə niyə işlədilir? ¦ Sıfıra bölmədə xəta əvəzinə NULL almaq üçün ¦ Bölmənin nəticəsini tam ədədə yuvarlaqlaşdırmaq üçün ¦ NULL olan məxrəci sıfırla əvəz etmək üçün ¦ `a / NULLIF(b, 0)`: b sıfırdırsa, NULL olur.
+2 ¦ `EXISTS` alt sorğudan nəyi yoxlayır? ¦ Ən azı bir sətir varmı ¦ Bütün sətirlər uyğundurmu ¦ Neçə sətir var ¦ Birinci uyğunluqda dayana bilir və sətirləri çoxaltmır.
+2 ¦ `COUNT(DISTINCT seher)`: Bakı, Bakı, NULL, Quba? ¦ 2 ¦ 3 ¦ 4 ¦ NULL sayılmır. ¦ SELECT COUNT(DISTINCT x) FROM (VALUES ('Bakı'),('Bakı'),(NULL),('Quba')) t(x)
+3 ¦ `NOT IN (1, NULL)` şərtindən 2 keçirmi? ¦ Xeyr, nəticə boş olur ¦ Bəli, 2 siyahıda yoxdur ¦ Bəli, NULL nəzərə alınmır ¦ `2 <> NULL` naməlumdur, şərt doğru olmur. `NOT EXISTS` işlədin. ¦ SELECT CASE WHEN COUNT(*)=0 THEN 'Xeyr, nəticə boş olur' END FROM (VALUES (2)) t(x) WHERE x NOT IN (1,NULL)
+3 ¦ Toplanan cəm (running total)? ¦ `SUM(x) OVER (ORDER BY tarix)` ¦ `SUM(x) OVER (PARTITION BY tarix)` ¦ `SUM(x) GROUP BY tarix` ¦ ORDER BY pəncərəni başlanğıcdan cari sətrə qədər edir.
+3 ¦ 7 günlük sürüşən orta üçün pəncərə? ¦ `ROWS BETWEEN 6 PRECEDING AND CURRENT ROW` ¦ `ROWS BETWEEN 7 PRECEDING AND CURRENT ROW` ¦ `RANGE 7` ¦ Cari gün də sayılır: 6 + 1. Buraxılmış günlər varsa, əvvəl təqvimlə birləşdirin.
+3 ¦ Sütuna indeks qoymağın mənfi tərəfi? ¦ Yazma yavaşıyır, əlavə yer tutur ¦ Həmin sütun üzrə axtarış yavaşıyır ¦ Sütuna təkrar dəyər yazmaq olmur ¦ Hər INSERT indeksi də yeniləyir. Yalnız çox axtarılan sütunlara qoyun.
+3 ¦ `WHERE EXTRACT(YEAR FROM tarix) = 2026` niyə yavaş ola bilər? ¦ Sütun funksiyadadır, indeks işləmir ¦ EXTRACT hər sətir üçün cədvəli yenidən sıralayır ¦ 2026 ədəd yox, mətn kimi müqayisə olunur ¦ `tarix >= '2026-01-01' AND tarix < '2027-01-01'` yazın.
+3 ¦ `EXPLAIN ANALYZE` nə edir? ¦ Sorğunu işlədir, planı və real vaxtı göstərir ¦ Sorğunu işlətmədən yalnız planı göstərir ¦ Sorğunu daha sürətli formaya çevirir ¦ Sorğu həqiqətən işlədilir, ona görə DELETE ilə ehtiyatlı olun.
+3 ¦ İki bir-çox əlaqəni eyni sorğuda birləşdirdiniz, cəmlər şişdi. Həll? ¦ Hər birini əvvəl CTE-də cəmləmək ¦ Cəmin içinə `DISTINCT` yazmaq: `SUM(DISTINCT x)` ¦ JOIN növünü `LEFT JOIN` etmək ¦ DISTINCT eyni məbləğli həqiqi sətirləri də silə bilər.
+3 ¦ Retention sorğusunda məxrəc nədir? ¦ Kohortun ilkin istifadəçi sayı ¦ Həmin ayda aktiv olanların sayı ¦ Bütün kohortların cəmi ¦ Məxrəc dəyişsə, faizlər müqayisə olunmaz.
+3 ¦ `PERCENTILE_CONT(0.5)`: 1, 2, 3, 100? ¦ 2.5 ¦ 26.5 ¦ 2 ¦ Median ortadakı iki dəyərin ortasıdır. Orta isə 26.5-dir, 100 onu qaldırıb. ¦ SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY x) FROM (VALUES (1),(2),(3),(100)) t(x)
+3 ¦ İstifadəçinin yazdığı mətni sorğuya birbaşa yapışdırmağın riski? ¦ SQL injection ¦ Deadlock ¦ Normallaşma ¦ Parametrli sorğu işlədin, mətn heç vaxt kod kimi icra olunmasın.
+3 ¦ `BEGIN` … `ROLLBACK` arasında edilən `DELETE`? ¦ Ləğv olunur ¦ Qalır ¦ Yarısı qalır ¦ Tranzaksiya ya tam, ya da heç icra olunur. Riskli dəyişikliyi belə sınayın.
+3 ¦ Ulduz sxemində (star schema) mərkəzdə nə durur? ¦ Fakt cədvəli: satış, ödəniş ¦ Ölçü cədvəli: məhsul, tarix ¦ İstifadəçi cədvəli ¦ Faktlar hadisələri, ölçülər onların təsvirini saxlayır.
+3 ¦ Eyni sorğu iki dəfə fərqli "ilk 10" verir. Niyə? ¦ Bərabər dəyərlərin sırası təyin olunmayıb ¦ LIMIT hər dəfə təsadüfi on sətir seçir ¦ Baza nəticəni yaddaşda köhnə saxlayır ¦ ORDER BY-a təkrarsız sütun əlavə edin, məsələn, id.
+3 ¦ JOIN-dan sonra ilk yoxlama? ¦ Sətir sayını əvvəlki ilə tutuşdurmaq ¦ Sütun adlarının təkrarlanmadığına baxmaq ¦ Sorğunun neçə saniyəyə işlədiyinə baxmaq ¦ Sayın artması təkrar açar, azalması isə uyğunsuzluq deməkdir.

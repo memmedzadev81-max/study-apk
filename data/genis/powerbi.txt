@@ -1,0 +1,156 @@
+@29
+S: Hər ay satış faylını Excel-də açıb eyni cədvəli əl ilə qurursunuz. İş iki saat aparır. Eyni hesabatı Power BI-da bir dəfə qururuq.
+T: Satis: Region|Mebleg;Bakı|300;Gəncə|150;Bakı|200;Şəki|50
+A: Data hissəsi: faylı Get Data ilə bağlayırıq. Data modelə köçürülür, faylın yolu isə yadda qalır və Refresh onu yenidən oxuyur.
+A: Model hissəsi: bir ölçü yazırıq. Region üzrə ayrıca düstur lazım deyil.
+A: Hesabat hissəsi: cədvəl vizualına Region və ölçünü atırıq. Hər sətir öz regionunu özü süzür.
+G: Satis.Region
+K dax: Satış = SUM(Satis[Mebleg])
+R: Region|Satış;Bakı|500;Gəncə|150;Şəki|50
+N: Bir ölçü üç regionun hamısına cavab verdi. Gələn ay faylı yeniləyib Refresh basırıq, cədvəl özü dəyişir.
+Y: Excel-də düstur xanaya yazılır, ona görə yeni region gələndə yeni sətir və yeni düstur lazımdır. Power BI-da ölçü heç bir xanaya bağlı deyil. O, "necə hesablamalı" təlimatıdır və harada göstərilsə, oranın filtrinə uyğunlaşır.
+Y: Bunun əvəzi də var: rəqəmi əllə düzəldə bilmirsiniz. Əvvəlcə narahat görünür, amma üstünlükdür. Hesabatdakı hər rəqəm mənbədən gəlir və heç kim gizlicə bir xananı dəyişə bilməz. Səhv varsa, onu mənbədə və ya Power Query-də düzəldirsiniz və düzəliş hər ay təkrar işləyir.
+@30
+S: Faylı açdınız, müştəri kodu 0012 ekranda 12 kimi görünür. Müştəri siyahısında isə 0012 yazılıb və iki cədvəl bağlanmır.
+T: fayl: Kod|Mebleg;0012|120.5;0450|80;0007|99.5
+A: Power Query "0012"-ni görüb tam ədəd saydı və əvvəlki sıfırları atdı.
+A: Avtomatik yaranan "Changed Type" addımında Kod sütununu mətnə qaytarırıq. Məbləğ kəsr rəqəm qalır.
+A: Yoxlayırıq: Kod sola, Mebleg sağa düzülməlidir, məbləğin cəmi 300 olmalıdır.
+K m: = Table.TransformColumnTypes(Menbe, {{"Kod", type text}, {"Mebleg", type number}})
+R: Kod|Mebleg;0012|120.5;0450|80;0007|99.5
+V: print(int("0012"), 120.5+80+99.5) => 12 300.0
+N: Kodlar dörd simvol olaraq qaldı, müştəri siyahısı ilə bağlanır.
+Y: Tip sadəcə görünüş deyil, qaydadır: rəqəmlə hesab aparılır, mətnlə isə yox. Kod, telefon nömrəsi və poçt indeksi rəqəmlərdən ibarət olsa da, onları toplamırıq. Sadə sual verin: "Bunun ortasının mənası varmı?" Yoxdursa, mətn seçin.
+Y: Tipi ən əvvəldə düzəltmək vaxt qazandırır. Sonrakı bütün addımlar, əlaqələr və ölçülər həmin tipə söykənir. Hesabat hazır olandan sonra tipi dəyişsəniz, əlaqələr qırıla və ölçülər xəta verə bilər. Tarixdə isə "Using Locale" seçin ki, 05.11 noyabr oxunsun, may yox.
+@31
+S: Sifariş siyahısında təkrar sətir var. "Remove Duplicates" basdınız və 5 sətirdən 2-si qaldı. Nə səhv getdi?
+T: sifaris: No|Musteri|Mebleg;1|Aysel|100;2|Aysel|60;2|Aysel|60;3|Orxan|80;4|Orxan|40
+A: Musteri sütunu seçilmişdi. Hər müştəridən yalnız birinci sətir saxlandı.
+A: Düzgün açar sifarişin nömrəsidir. No sütununu seçib təkrarları silirik.
+A: Sayı tutuşdururuq: 5 sətir var idi, bir təkrar getdi, 4 qalmalıdır.
+K m: = Table.Distinct(Menbe, {"No"})
+R: No|Musteri|Mebleg;1|Aysel|100;2|Aysel|60;3|Orxan|80;4|Orxan|40
+V: r=[(1,'A',100),(2,'A',60),(2,'A',60),(3,'O',80),(4,'O',40)]¶print(len({x[1] for x in r}), len({x[0] for x in r}), sum(x[2] for x in set(r))) => 2 4 280
+N: 4 sifariş, 280 AZN. Səhv variantda 2 sifariş qalırdı və satış 180 görünürdü.
+Y: Proqram "təkrar" sözünün mənasını bilmir. Siz sütun seçirsiniz, o da həmin sütunda eyni olanları bir sayır. Ona görə əvvəl özünüz müəyyən edin: bu cədvəldə bir sətir nəyi bildirir? Bir sifarişi. Deməli, açar sifariş nömrəsidir.
+Y: Addımların siyahıda qalması səhvi tapmağı asanlaşdırır. Hər addıma basıb həmin andakı cədvəli görürsünüz. 5-in harada 2 olduğunu bir dəqiqəyə tapırsınız. Addımlara aydın ad verin: "Təkrar sifarişlər silindi" yazısı "Removed Duplicates1"-dən yaxşıdır.
+@32
+S: Üç aylıq satış üç faylda, məhsul adları isə dördüncü fayldadır. Hansını Append, hansını Merge edirik?
+T: yanvar: Kod|Mebleg;M1|100;M2|50
+T: fevral: Kod|Mebleg;M1|70;M3|30
+T: mehsul: Kod|Ad;M1|Masa;M2|Lampa
+A: Ayların sütunları eynidir, sətirlər artmalıdır: Append. 2 + 2 = 4 sətir.
+A: Məhsulun adı yeni sütundur: Kod üzrə Merge, növü Left Outer.
+A: Sətir sayı yenə 4 qalmalıdır. M3-ün adı boş qalır, onu qeyd edirik.
+K m: Hamisi = Table.Combine({yanvar, fevral}),¶Adli = Table.NestedJoin(Hamisi, {"Kod"}, mehsul, {"Kod"}, "m", JoinKind.LeftOuter),¶Son = Table.ExpandTableColumn(Adli, "m", {"Ad"})
+R: Kod|Mebleg|Ad;M1|100|Masa;M2|50|Lampa;M1|70|Masa;M3|30|
+V: a=[('M1',100),('M2',50),('M1',70),('M3',30)];d={'M1':'Masa','M2':'Lampa'}¶print(len(a), sum(x[1] for x in a), [d.get(x[0]) for x in a]) => 4 250 ['Masa', 'Lampa', 'Masa', None]
+N: Cəm 250 AZN-dir, heç nə itmədi. M3 məhsul siyahısına əlavə olunmalıdır.
+Y: Seçim qaydası sadədir: sətir lazımdırsa, Append; sütun lazımdırsa, Merge. Append sütunları adına görə uyğunlaşdırır. Bir faylda "Mebleg", o birində "Məbləğ" yazılıbsa, iki ayrı sütun alacaqsınız və hərəsinin yarısı boş olacaq.
+Y: Merge-in növü də vacibdir. Inner seçsəydik, M3 sətri yox olardı və 30 AZN itərdi. Left Outer isə bütün satışları saxlayır. Əksinə, məhsul siyahısında M1 iki dəfə yazılıbsa, M1 satışları ikiqat olar. Ona görə hər Merge-dən sonra sətir sayına və cəmə baxın.
+@33
+S: Satış və plan iki ayrı cədvəldədir. Region üzrə yan-yana göstərmək istəyirsiniz, amma ikisində də bir regiona bir neçə sətir düşür.
+T: Region: Region;Bakı;Gəncə
+T: Satis: Region|Mebleg;Bakı|300;Bakı|250;Gəncə|180
+T: Plan: Region|PlanMebleg;Bakı|300;Bakı|200;Gəncə|200
+A: Satisi Plana birbaşa bağlamırıq. Hər regionun bir dəfə yazıldığı ayrıca Region cədvəli qururuq.
+A: Region → Satis və Region → Plan əlaqələri qurulur, hər ikisi birdən çoxa.
+A: Vizuala adı Region cədvəlindən götürürük, ölçüləri isə faktlardan.
+G: Region.Region
+K dax: Satış = SUM(Satis[Mebleg])¶Plan cəmi = SUM(Plan[PlanMebleg])¶İcra = DIVIDE([Satış], [Plan cəmi])
+R: Region|Satış|Plan cəmi|İcra;Bakı|550|500|1.1;Gəncə|180|200|0.9
+N: Bakı planı 10% keçib, Gəncə 10% geridədir. Cəmlər mənbə ilə eynidir: 730 və 700.
+Y: Filtr əlaqə boyunca "bir" tərəfdən "çox" tərəfə axır. Region cədvəlində Bakını seçəndə həm satış, həm plan süzülür. Vizuala adı Satis cədvəlindən götürsəniz, filtr Plana çatmır və hər regionda eyni plan rəqəmi görünür. Bu, modelin səhv qurulduğunun ən tanış əlamətidir.
+Y: Ulduz quruluşu yalnız səliqə üçün deyil. Regionun adı dəyişəndə bir yerdə düzəlir, cədvəllər yüngül olur, ölçülər isə sadə qalır. Yeni fakt, məsələn, qaytarmalar gələndə onu da eyni ölçü cədvəllərinə bağlayırsınız.
+@34
+S: Hesabatda marja 30% yazılıb. Maliyyəçi isə 14% deyir. İkisi də eyni iki sətirdən hesablayıb.
+T: Satis: Mehsul|Satish|Menfeet;Lampa|100|50;Noutbuk|900|90
+A: Sətir üzrə marja: Lampa 50 / 100 = 50%, Noutbuk 90 / 900 = 10%.
+A: Hesablanmış sütunda bu faizləri saxlayıb ortalasaq, (50 + 10) / 2 = 30% alınır. Səhvdir.
+A: Ölçü əvvəl toplayır, sonra bölür: 140 / 1 000.
+K dax: Səhv marja = AVERAGEX(Satis, DIVIDE(Satis[Menfeet], Satis[Satish]))¶Marja = DIVIDE(SUM(Satis[Menfeet]), SUM(Satis[Satish]))
+R: Səhv marja|Marja;0.3|0.14
+N: Düzgün marja 14%-dir. 100 manatlıq lampa ilə 900 manatlıq noutbukun faizləri eyni çəkidə ola bilməz.
+Y: Hesablanmış sütun hər sətirdə bir dəfə hesablanıb faylda yazılır. İstifadəçi regionu seçəndə o dəyişmir. Ölçü isə hər vizualda yenidən hesablanır, ona görə istənilən seçimdə düz cavab verir. Faizlər məhz buna görə ölçü olmalıdır.
+Y: Bəs sütun nə vaxt lazımdır? Nəticə ilə qruplaşdırmaq və ya süzmək istəyəndə. Məsələn, "Qiymət qrupu: ucuz, orta, bahalı" sütundur, çünki onu slicer-ə qoyacaqsınız. Ölçünü slicer-ə qoymaq olmur.
+@35
+S: "Orta çek neçədir?" sualına iki nəfər iki cavab verir: 60 və 100 AZN.
+T: Satis: SifarisNo|Mehsul|Mebleg;1|Masa|120;1|Lampa|30;2|Kreslo|70;3|Lampa|30;3|Stul|50
+A: Cədvəldə 5 sətir var, amma sifariş 3-dür. Bir sifariş bir neçə sətirdən ibarət ola bilər.
+A: Əvvəl iki əsas ölçü: satış və sifariş sayı.
+A: Orta çek onların nisbətidir. Müqayisə üçün səhv variantı da yazırıq.
+K dax: Satış = SUM(Satis[Mebleg])¶Sifariş = DISTINCTCOUNT(Satis[SifarisNo])¶Orta çek = DIVIDE([Satış], [Sifariş])¶Sətir ortası = AVERAGE(Satis[Mebleg])
+R: Satış|Sifariş|Orta çek|Sətir ortası;300|3|100|60
+N: Orta çek 100 AZN-dir. 60 isə bir məhsul sətrinin ortasıdır, müştərinin ödədiyi məbləğ deyil.
+Y: Ölçüləri pillə-pillə qurmağın faydası burada görünür. Rəhbər "satış yalnız ödənilənlər olsun" desə, yalnız `[Satış]` ölçüsünü dəyişirsiniz. Orta çek, plan faizi, artım ona söykəndiyi üçün hamısı birdən düzəlir.
+Y: `DIVIDE` adi bölmədən bir halda fərqlənir: məxrəc sıfır və ya boş olanda. Satışı olmayan bölgə seçiləndə `/` işarəsi "Infinity" və ya "NaN" göstərə bilər, `DIVIDE` isə xananı boş saxlayır. Hesabata baxan üçün boş xana "satış yoxdur" deməkdir və aydındır.
+@36
+S: Hər regionun ümumi satışda payını istəyirik. Adi bölmə yazanda bütün sətirlərdə 100% çıxır.
+T: Satis: Region|Mebleg;Bakı|600;Gəncə|300;Şəki|100
+A: Bakı sətrində `[Satış]` 600-dür, çünki sətir filtr qoyur. Məxrəcdə də eyni ölçü yazsaq, 600 / 600 olur.
+A: Məxrəcdə region filtrini qaldırırıq: ALL(Satis[Region]). İndi hər sətirdə 1 000-dir.
+A: Yoxlama: payların cəmi 1 olmalıdır.
+G: Satis.Region
+K dax: Satış = SUM(Satis[Mebleg])¶Hamısı = CALCULATE([Satış], ALL(Satis[Region]))¶Pay = DIVIDE([Satış], [Hamısı])
+R: Region|Satış|Hamısı|Pay;Bakı|600|1000|0.6;Gəncə|300|1000|0.3;Şəki|100|1000|0.1
+N: 0,6 + 0,3 + 0,1 = 1. Paylar düzdür.
+Y: Vizualdakı hər xana ayrıca kiçik hesabatdır. "Bakı" sətrində duran xana üçün cədvəldə Bakıdan başqa heç nə yoxdur. Ölçünün "hamısı"nı görməsi üçün ona filtri götürməyi açıq demək lazımdır. `ALL` məhz budur.
+Y: `ALL(Satis)` yazsaydıq, bütün filtrlər, o cümlədən il slicer-i də qalxardı. Onda 2026-cı ilin payı bütün illərin cəminə bölünərdi. İstifadəçinin seçdiyini saxlayıb yalnız vizualın bölgüsünü götürmək lazımdırsa, `ALLSELECTED` işlədin. Hansı filtrin qalxdığını həmişə sözlə deyə bilməlisiniz.
+@37
+S: Rəhbər soruşur: "Bu il keçən illə müqayisədə necəyik?" Satışda yalnız oktyabr və noyabr var.
+T: Satis: Date|Mebleg;2025-10-10|400;2025-11-12|500;2026-10-08|460;2026-11-20|600
+A: Boşluqsuz Calendar cədvəli qurub Satis ilə tarix üzrə bağlayırıq.
+A: Keçən il ölçüsü eyni dövrü bir il geri sürüşdürür.
+A: Artım = (bu il − keçən il) / keçən il. 2025 üçün keçən il yoxdur, xana boş qalır.
+G: Calendar.Date.Year
+K dax: Satış = SUM(Satis[Mebleg])¶Keçən il = CALCULATE([Satış], SAMEPERIODLASTYEAR(Calendar[Date]))¶Artım = IF(ISBLANK([Keçən il]), BLANK(), ROUND(DIVIDE([Satış] - [Keçən il], [Keçən il]), 3))
+R: Year|Satış|Keçən il|Artım;2025|900||;2026|1060|900|0.178
+N: Satış 900-dən 1 060-a qalxıb, artım 17,8%-dir.
+Y: Tarix funksiyaları sürüşdürməni Calendar cədvəlinin günləri üzərində aparır. Satış cədvəlində yalnız satış olan günlər var. Bazar günü satış olmayıbsa, həmin gün orada yoxdur və hesab ilişir. Calendar-da isə hər gün var: satış yoxdursa, sadəcə boşdur.
+Y: Müqayisənin ədalətli olması üçün dövrlər eyni uzunluqda olmalıdır. Bu gün 10 noyabrdırsa, 10 günlük noyabrı keçən ilin 30 günlük noyabrı ilə tutuşdurmaq "satış üç dəfə düşdü" xəbəri yaradar. Ya tam bitmiş ayları götürün, ya da hər iki ildə eyni günə qədər hesablayın.
+@38
+S: Hesabatda 11 vizual var. Rəhbər açır, iki saniyə baxır, bağlayır. Bir səhifəni yenidən qururuq.
+T: region: Region|Satış;Bakı|600;Gəncə|300;Şəki|100
+A: Səhifənin sualını yazırıq: "Satış planı tuturmu və kim geri qalır?" Bu suala cavab verməyən vizualları çıxarırıq.
+A: Yuxarıda üç kart: satış, plan, icra faizi. Ortada aylar üzrə xətt. Altda region üzrə zolaq qrafiki, böyükdən kiçiyə.
+A: Şəki planı tutmur, yalnız onu rəngləyirik, qalanları boz qalır.
+K txt: Başlıq:  Bakı satışın 60%-ni verir, Şəki plandan geri qalır¶Kartlar: Satış 1 000 AZN · Plan 950 AZN · İcra 105%¶Orta:    aylar üzrə satış (xətt)¶Aşağı:   regionlar (zolaq): Bakı 600 · Gəncə 300 · Şəki 100¶Filtr:   il, region
+V: print(600/1000, round(1000/950*100)) => 0.6 105
+N: 11 vizualdan 5-i qaldı. Başlığı oxuyan adam qrafikə baxmadan da cavabı bilir.
+Y: Göz səhifəni sol yuxarıdan oxumağa başlayır və bir neçə saniyədə qərar verir: maraqlıdır, ya yox. Ən vacib rəqəm orada durmalıdır. Hər əlavə vizual isə diqqəti bölür, yəni vacib olan zəifləyir.
+Y: Rəng ən güclü işarədir, ona görə ona qənaət edin. Hər region öz rəngində olanda oxuyan rənglərin mənasını axtarmağa başlayır, halbuki mənası yoxdur. Bir sütun rəngli, qalanı boz olanda sual vermədən həmin sütuna baxır. Qırmızı və yaşılı tək işlətməyin: bəzi adamlar onları ayırd etmir, yanına işarə və ya söz əlavə edin.
+@39
+S: Hesabat iki filial müdirinə gedir. Hərəsi yalnız öz filialını görməlidir. İki ayrı fayl hazırlayaq?
+T: Satis: Region|Mebleg;Bakı|600;Gəncə|300;Gəncə|50
+A: Yox. Bir hesabat qalır, "Gəncə müdiri" adlı rol yaradırıq: Satis[Region] = "Gəncə".
+A: Desktop-da "View as" ilə həmin rolun gözü ilə baxırıq. Cəm 950 yox, 350 olmalıdır.
+A: Service-ə çıxarandan sonra müdirin hesabını rola əlavə edirik.
+K dax: Hamısı = SUM(Satis[Mebleg])¶Gəncə müdiri görür = CALCULATE(SUM(Satis[Mebleg]), Satis[Region] = "Gəncə")
+R: Hamısı|Gəncə müdiri görür;950|350
+N: Müdir hesabatı açanda 350 görür və Bakının satışından xəbəri olmur.
+Y: İki fayl saxlasaydıq, hər dəyişikliyi iki dəfə edəcəkdik və bir ay sonra fayllar fərqlənəcəkdi. On filialda bu, on fayl deməkdir. Rol isə datanı bir yerdə saxlayıb yalnız baxışı məhdudlaşdırır.
+Y: Səhifəni gizlətmək və ya slicer-i "Gəncə"də saxlamaq qoruma deyil: istifadəçi seçimi dəyişə bilər. Rol isə datanın özünə tətbiq olunur. Bir incəlik də var: rollar yalnız baxış icazəsi olanlara işləyir. Workspace-də redaktə hüququ verdiyiniz adam bütün datanı görür. Ona görə hesabatı oxuyanlara redaktə hüququ verməyin.
+@40
+S: Rəhbərin tapşırığı: "Satış üzrə dashboard hazırla". Bir saatdan sonra "hansı satıcıya kömək lazımdır?" sualına cavab gözləyir.
+T: Satis: Satici|Mebleg|PlanMebleg;Aysel|900|800;Orxan|500|1000;Leyla|600|600
+A: Sualdan göstərici çıxır: hər satıcının plan icrası.
+A: Üç ölçü yazırıq: satış, plan, icra. İcranı satıcı üzrə cədvəldə göstəririk.
+A: Yoxlama: ümumi satış 2 000 mənbənin cəmi ilə tutuşur.
+G: Satis.Satici
+K dax: Satış = SUM(Satis[Mebleg])¶Plan cəmi = SUM(Satis[PlanMebleg])¶İcra = DIVIDE([Satış], [Plan cəmi])
+R: Satici|Satış|Plan cəmi|İcra;Aysel|900|800|1.125;Leyla|600|600|1;Orxan|500|1000|0.5
+N: Nəticə cümləsi: "Orxan plandan 500 AZN geridədir, Aysel 100 AZN artıq satıb, komandanın kəsiri 400 AZN-dir". Plan 2 400, fakt 2 000.
+Y: Sualdan başlamaq səhifəni kiçildir. "Satış dashboard-u" desək, xəritə, məhsul siyahısı, saat üzrə satış da əlavə olunar. "Kimə kömək lazımdır?" sualı isə bir cədvəl və bir qrafiklə cavablanır.
+Y: Rəqəm hökm deyil. Orxanın planı başqalarından yüksəkdir, bəlkə də yeni bölgə açır. Dashboard "hara baxmalı" sualına cavab verir, "niyə" sualına isə söhbət və əlavə data. Səhifədə bunu ayırın: nəticə cümləsində gördüyünüzü yazın, səbəbi isə ehtimal kimi qeyd edin.
+@41
+S: AI hesabat üçün belə cümlə yazdı: "Reklam sayəsində satış 20% artdı". Rəhbərə göndərməzdən əvvəl hər hissəsini yoxlayırıq.
+T: Satis: Ay|Cek|Mebleg;Oktyabr|100|5000;Noyabr|100|6000
+A: "20% artdı": 5 000-dən 6 000-ə, artım 1 000 / 5 000 = 20%. Düzdür.
+A: "Reklam sayəsində": çek sayı dəyişməyib, 100 və 100. Reklam adətən yeni alıcı gətirir, burada isə artım orta çekdən gəlir.
+A: Orta çekin niyə artdığını data demir. Qiymət qalxmış ola bilər, yoxlamaq lazımdır.
+G: Satis.Ay
+K dax: Satış = SUM(Satis[Mebleg])¶Çek sayı = SUM(Satis[Cek])¶Orta çek = DIVIDE([Satış], [Çek sayı])
+R: Ay|Satış|Çek sayı|Orta çek;Noyabr|6000|100|60;Oktyabr|5000|100|50
+N: Düzəldilmiş cümlə: "Satış 20% artdı. Çek sayı dəyişmədi, orta çek 50-dən 60 AZN-ə qalxdı. Səbəb qiymət dəyişikliyi ola bilər, yoxlanılır".
+Y: AI mətnlərdə tez-tez rast gəlinən cümlələri davam etdirir. "Satış artdı" sözündən sonra "reklam sayəsində" çox yayılmış davamdır. O, sizin reklam datanızı görməyib və bunu gizlətmir də, sadəcə cümləni tamamlayır.
+Y: Ona görə hər cümləni iki yerə bölün: rəqəm və səbəb. Rəqəmi modeldən yoxlayın. Səbəb üçün isə soruşun: "bunu hansı sütun göstərir?" Belə sütun yoxdursa, cümlə "ola bilər" ilə yazılır və ya silinir.

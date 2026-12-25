@@ -1,0 +1,43 @@
+good_id,name,category,cost,price
+1,Zavod çörəyi,Çörək,0.52,0.65
+2,Təndir çörəyi,Çörək,0.62,1
+3,Lavaş,Çörək,0.5,0.9
+4,Süd 1 l,Süd məhsulları,1.75,2.3
+5,Qatıq 500 q,Süd məhsulları,1.1,1.6
+6,Ağ pendir 1 kq,Süd məhsulları,8.2,11.5
+7,Kərə yağı 200 q,Süd məhsulları,3.6,4.9
+8,Ayran 1 l,Süd məhsulları,1,1.5
+9,Yumurta 10 ədəd,Yumurta və ət,1.7,2.3
+10,Toyuq əti 1 kq,Yumurta və ət,5.1,6.4
+11,Mal əti 1 kq,Yumurta və ət,15.8,18.9
+12,Quzu əti 1 kq,Yumurta və ət,17.2,20.5
+13,Pomidor 1 kq,Meyvə-tərəvəz,1.5,2.4
+14,Xiyar 1 kq,Meyvə-tərəvəz,1.3,2.1
+15,Kartof 1 kq,Meyvə-tərəvəz,0.7,1.1
+16,Soğan 1 kq,Meyvə-tərəvəz,0.55,0.9
+17,Alma 1 kq,Meyvə-tərəvəz,1.1,1.9
+18,Nar 1 kq,Meyvə-tərəvəz,1.6,2.8
+19,Xurma 1 kq,Meyvə-tərəvəz,1.2,2.2
+20,Göyərti dəstəsi,Meyvə-tərəvəz,0.2,0.4
+21,Düyü 1 kq,Bakaleya,2.6,3.5
+22,Un 1 kq,Bakaleya,0.8,1.2
+23,Şəkər tozu 1 kq,Bakaleya,1.25,1.6
+24,Günəbaxan yağı 1 l,Bakaleya,2.7,3.5
+25,Makaron 400 q,Bakaleya,0.75,1.2
+26,Duz 1 kq,Bakaleya,0.3,0.6
+27,Qara çay 250 q,Çay və şirniyyat,3.9,5.6
+28,Peçenye 300 q,Çay və şirniyyat,1.3,2.1
+29,Şokolad 90 q,Çay və şirniyyat,1.4,2.4
+30,Paxlava 1 kq,Çay və şirniyyat,11,16.5
+31,Şəkərbura 1 kq,Çay və şirniyyat,9.5,14.5
+32,Qoz ləpəsi 1 kq,Bayram məhsulları,14,19.5
+33,Fındıq ləpəsi 1 kq,Bayram məhsulları,13,18
+34,Səməni,Bayram məhsulları,0.8,2
+35,Mineral su 1 l,İçkilər,0.6,1
+36,Qazlı içki 1 l,İçkilər,1.2,1.8
+37,Meyvə şirəsi 1 l,İçkilər,1.6,2.5
+38,Qabyuyan maye 500 ml,Məişət,1.5,2.5
+39,Paltar tozu 3 kq,Məişət,7.4,9.9
+40,Tualet kağızı 4 ədəd,Məişət,1.6,2.6
+41,Salfet,Məişət,0.5,1
+42,Zibil torbası,Məişət,0.7,1.4

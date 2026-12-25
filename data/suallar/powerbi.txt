@@ -1,0 +1,50 @@
+1 ¦ Power BI-da datanı təmizləyən hissə? ¦ Power Query ¦ DAX ¦ Report view ¦ Addımlar yadda qalır və hər yeniləmədə təkrar işləyir.
+1 ¦ DAX nə üçündür? ¦ Model üzərində hesablama yazmaq ¦ Mənbədəki faylları təmizləmək ¦ Hesabatı brauzerdə paylaşmaq ¦ Ölçülər, hesablanan sütunlar və cədvəllər DAX ilə yazılır.
+1 ¦ Bir böyük rəqəmi göstərən vizual? ¦ Card ¦ Matrix ¦ Scatter ¦ Əsas göstəricilər adətən yuxarıda Card-larla verilir.
+1 ¦ Oxuyanın özü il seçməsi üçün? ¦ Slicer ¦ Card ¦ Treemap ¦ Slicer səhifədəki vizualları süzür.
+1 ¦ Qrafikdə bir sütuna klikləyəndə digərləri dəyişir. Bu nədir? ¦ Çarpaz filtr ¦ Drill-through ¦ Bookmark ¦ Edit interactions ilə hər cüt üçün söndürmək olar.
+1 ¦ Table view nə üçündür? ¦ Yüklənmiş datanı sətir-sətir görmək üçün ¦ Cədvəllər arasında əlaqə qurmaq üçün ¦ Hesabat səhifəsinə vizual qoymaq üçün ¦ Əlaqələr Model view-dadır.
+1 ¦ Cədvəllər arasında əlaqəni harada görürsünüz? ¦ Model view ¦ Report view ¦ Power Query ¦ Xətlər və 1, * işarələri əlaqənin tipini göstərir.
+1 ¦ `Total = SUM(satis[mebleg])` nədir? ¦ Ölçü (measure) ¦ Hesablanan sütun ¦ Əlaqə ¦ Ölçü vizualın kontekstinə görə hər dəfə yenidən hesablanır.
+1 ¦ Kateqoriyaları müqayisə etmək üçün ən oxunaqlı vizual? ¦ Bar chart ¦ Pie chart, 12 dilimlə ¦ Gauge ¦ Göz uzunluğu bucaqdan dəqiq müqayisə edir.
+1 ¦ `.pbix` nədir? ¦ Power BI Desktop faylı ¦ Power Query-nin data mənbəyi ¦ Hesabatın şəkil nüsxəsi ¦ İçində sorğular, model və hesabat səhifələri olur.
+1 ¦ Hesabatı komanda ilə paylaşmaq üçün hara dərc edirsiniz? ¦ Power BI Service ¦ Power Query Editor ¦ Performance Analyzer ¦ Orada iş sahələri, icazələr və avtomatik yeniləmə var.
+1 ¦ Refresh düyməsi nə edir? ¦ Mənbədən datanı yenidən oxuyur ¦ Yalnız vizualların yerini yeniləyir ¦ Power BI-ın versiyasını yeniləyir ¦ Power Query addımları da yenidən icra olunur.
+1 ¦ "Bir-çox" əlaqədə "bir" tərəfi hansıdır? ¦ Ölçü cədvəli: məhsul, müştəri ¦ Fakt cədvəli: satış, sifariş ¦ Həmişə sətri çox olan cədvəl ¦ "Bir" tərəfində açar təkrarlana bilməz.
+1 ¦ Vizualda sütunun adı yanında Σ işarəsi nəyi bildirir? ¦ Ədəddir, avtomatik cəmlənir ¦ Sütunda düstur xətası var ¦ Sütun başqa cədvələ bağlıdır ¦ İl və id kimi sütunlarda cəmləməni söndürün.
+1 ¦ `DIVIDE(a, b)` niyə `a / b`-dən yaxşıdır? ¦ Sıfıra bölmədə boş qaytarır ¦ Nəticəni avtomatik faizə çevirir ¦ Kəsri tam ədədə yuvarlaqlaşdırır ¦ Üçüncü arqumentlə başqa cavab da vermək olar.
+1 ¦ `COUNTROWS(satis)` nəyi sayır? ¦ Cari filtrdə cədvəlin sətirlərini ¦ Cədvəldəki sütunların ümumi sayını ¦ Təkrarsız müştərilərin sayını ¦ Unikal üçün DISTINCTCOUNT işlədin.
+1 ¦ Tooltip nədir? ¦ Üzərinə gələndə çıxan izah ¦ Səhifənin yuxarı başlığı ¦ Sağdakı filtr paneli ¦ Əlavə rəqəmi vizualı doldurmadan göstərməyə imkan verir.
+2 ¦ Hesablanan sütunla ölçünün fərqi? ¦ Sütun yeniləmədə, ölçü vizualda hesablanır ¦ Ölçü yeniləmədə, sütun hər klikdə hesablanır ¦ Sütun yalnız mətnlə, ölçü yalnız ədədlə işləyir ¦ Sütun modelin həcmini artırır. Faizləri və nisbətləri ölçü ilə yazın.
+2 ¦ `CALCULATE` nə edir? ¦ İfadəni dəyişdirilmiş filtrlə hesablayır ¦ Bütün filtrləri silib ümumi cəmi verir ¦ Modelə yeni hesablanan cədvəl əlavə edir ¦ DAX-ın ən vacib funksiyasıdır.
+2 ¦ `CALCULATE([Satış], region[ad] = "Bakı")`. Slicer-də Gəncə seçilib. Nəticə? ¦ Bakının satışı ¦ Gəncənin satışı ¦ Boş ¦ Eyni sütunun filtri əvəz olunur. Kəsişmə üçün KEEPFILTERS yazın.
+2 ¦ Hər regionun ümumi satışda payı üçün məxrəc? ¦ `CALCULATE([Satış], ALL(region))` ¦ `CALCULATE([Satış], VALUES(region))` ¦ `SUMX(VALUES(region), [Satış])` ¦ ALL region filtrini götürür, məxrəc bütün sətirlərdə eyni qalır.
+2 ¦ Slicer-in seçiminə uyğun pay üçün ALL əvəzinə? ¦ `ALLSELECTED` ¦ `ALLEXCEPT` ¦ `REMOVEFILTERS` ¦ İstifadəçinin seçdikləri 100% sayılır.
+2 ¦ `SUMX(satis, satis[say] * satis[qiymet])` necə işləyir? ¦ Hər sətirdə hasili tapıb toplayır ¦ Sayın cəmini qiymətin cəminə vurur ¦ Hər sətirdə orta qiyməti tapır ¦ `SUM(say) * SUM(qiymet)` səhv və qat-qat böyük rəqəm verir.
+2 ¦ Tarix cədvəli niyə lazımdır? ¦ Vaxt funksiyaları boşluqsuz təqvim istəyir ¦ Tarix sütunu olmadan Power BI fayl açmır ¦ Satış cədvəlindəki təkrar tarixləri silir ¦ Mark as date table edin və faktla əlaqə qurun.
+2 ¦ Keçən ilin eyni dövrü? ¦ `CALCULATE([Satış], SAMEPERIODLASTYEAR(tarix[Date]))` ¦ `CALCULATE([Satış], PREVIOUSMONTH(tarix[Date]))` ¦ `CALCULATE([Satış], tarix[Date] - 365)` ¦ Bu ildən yalnız bir hissə varsa, müqayisə edilən dövrün də eyni olduğunu yoxlayın.
+2 ¦ İlin əvvəlindən toplanan satış? ¦ `TOTALYTD([Satış], tarix[Date])` ¦ `DATESYTD([Satış], tarix[Date])` ¦ `CALCULATE([Satış], ALL(tarix))` ¦ Maliyyə ili yanvardan başlamırsa, il sonunu arqumentdə yazın.
+2 ¦ Ölçü cəm sətrində hissələrin cəminə bərabər deyil. Niyə? ¦ Cəm sətri ayrıca hesablanır ¦ Cəm sətri yalnız ekrandakı sətirləri toplayır ¦ Data hələ tam yenilənməyib ¦ Orta və ya fərqli say üçün bu normaldır.
+2 ¦ İki cədvəlin sətirlərini alt-alta qoymaq? ¦ Append ¦ Merge ¦ Pivot ¦ Merge sütunları açar üzrə yanına gətirir.
+2 ¦ Power Query-də Merge SQL-də nəyə uyğundur? ¦ JOIN ¦ UNION ¦ GROUP BY ¦ Append isə UNION ALL kimidir.
+2 ¦ Filtr əlaqədə standart halda hansı istiqamətə gedir? ¦ "Bir" tərəfdən "çox" tərəfə ¦ "Çox" tərəfdən "bir" tərəfə ¦ Heç bir tərəfə ¦ Məhsul satışı süzür, satış isə məhsulu süzmür.
+2 ¦ İki istiqamətli filtri hər yerdə açmağın riski? ¦ Qeyri-müəyyən yollar və səhv rəqəmlər ¦ Cədvəllərin bir-birinin datasını silməsi ¦ Hesabatın Service-ə dərc olunmaması ¦ Lazım olan ölçüdə CROSSFILTER ilə açmaq daha təhlükəsizdir.
+2 ¦ Ay adları əlifba ilə düzülüb: Aprel, Avqust… Həll? ¦ Sort by column: ay nömrəsi ¦ Vizualın növünü cədvələ çevirmək ¦ Vizualda Sort ascending seçmək ¦ Ay nömrəsi sütunu olmalıdır.
+2 ¦ `BLANK` satışlı məhsullar vizualda görünmür. Hamısı görünsün? ¦ Show items with no data ¦ Show value as: % of total ¦ Edit interactions: None ¦ Satılmayan məhsul da çox vaxt vacib xəbərdir.
+2 ¦ Vizualda yalnız ilk 10 məhsul? ¦ Filters panelində Top N ¦ Format-da Max rows: 10 ¦ Sort descending etmək ¦ Hansı ölçüyə görə seçildiyini başlıqda yazın.
+2 ¦ Drill-through nə edir? ¦ Elementin detallı səhifəsinə keçir ¦ Qrafikdə ildən aya, aydan günə enir ¦ Vizualın datasını Excel faylına endirir ¦ Məsələn, filiala sağ klik edib onun səhifəsini açırsınız.
+2 ¦ `VAR` DAX-da nə verir? ¦ Aralıq nəticəyə ad verir ¦ İstifadəçinin dəyişə bildiyi parametr yaradır ¦ Modelə yeni hesablanan sütun əlavə edir ¦ Düstur oxunaqlı olur və eyni hesab təkrarlanmır.
+2 ¦ Hesabatda hər menecer yalnız öz regionunu görsün? ¦ Row-level security ¦ Page-level filter ¦ Gizlədilmiş səhifə ¦ Səhifəni gizlətmək datanı qorumur.
+3 ¦ Kontekst keçidi (context transition) nə vaxt baş verir? ¦ Sətir kontekstində ölçü çağırılanda ¦ Slicer-də başqa dəyər seçiləndə ¦ İki cədvəl arasında əlaqə qurulanda ¦ Cari sətrin dəyərləri filtrə çevrilir.
+3 ¦ VAR-da saxlanan ölçüyə sonra CALCULATE tətbiq etdiniz. Dəyişəcək? ¦ Xeyr, dəyər artıq hesablanıb ¦ Bəli, yeni filtrlə yenidən hesablanar ¦ Yalnız tarix filtri olsa, dəyişər ¦ VAR sabitdir. Filtri dəyişmək istəyirsinizsə, ölçünün özünü çağırın.
+3 ¦ Sifariş və çatdırılma tarixi eyni təqvimə bağlıdır. İkinci əlaqə? ¦ Passiv qalır, `USERELATIONSHIP` ilə işlədilir ¦ O da aktiv olur, Power BI özü seçir ¦ Yaratmaq olmur, ikinci təqvim cədvəli məcburidir ¦ İki cədvəl arasında yalnız bir aktiv yol ola bilər.
+3 ¦ Import və DirectQuery fərqi? ¦ Import yaddaşa yükləyir, DirectQuery mənbədən soruşur ¦ Import həmişə təzə data verir, DirectQuery gündə bir dəfə ¦ Import yalnız Excel, DirectQuery yalnız SQL üçündür ¦ DirectQuery təzə data verir, amma sürət mənbədən asılıdır.
+3 ¦ Query folding nədir? ¦ Addımların mənbədə SQL kimi icrası ¦ Oxşar sorğuların bir qovluqda qruplaşdırılması ¦ Addımların bir addımda birləşdirilib gizlədilməsi ¦ Filtri mümkün qədər əvvəl qoyun, yalnız lazım olan sətirlər gəlsin.
+3 ¦ Modeli kiçiltməyin ən təsirli yolu? ¦ Çox unikal dəyərli sütunları silmək ¦ Hesabatdakı vizualların sayını azaltmaq ¦ Ölçülərin adlarını qısaltmaq ¦ Vaxt damğasını tarix və saat kimi ayırmaq da kömək edir.
+3 ¦ Ulduz sxemi bir böyük cədvəldən niyə yaxşıdır? ¦ Filtr aydın işləyir, model sürətlidir ¦ Cədvəllərin ümumi sayı daha az olur ¦ Ölçü yazmadan hər hesabı aparmaq olur ¦ Power BI mühərriki ulduz sxemi üçün qurulub.
+3 ¦ `FILTER(satis, …)` əvəzinə sütun şərti niyə yaxşıdır? ¦ Bütün cədvəli yox, bir sütunu süzür ¦ FILTER yalnız mətn sütununda işləyir ¦ Nəticəni böyük rəqəmə yuvarlaqlaşdırır ¦ `CALCULATE([S], satis[say] > 5)` adətən daha sürətlidir.
+3 ¦ Faiz ölçüsünü mütləq hansı ilə yanaşı göstərməli? ¦ Mütləq say ilə ¦ Orta qiymət ilə ¦ Əvvəlki faiz ilə ¦ 100% artım 1-dən 2-yə də ola bilər.
+3 ¦ Hesabat yavaşdır. Birinci alət? ¦ Performance Analyzer ¦ Column profiling ¦ Selection pane ¦ Hansı vizualın və hansı DAX sorğusunun vaxt apardığını göstərir.
+3 ¦ Ən yaxşı hesabat səhifəsi nədən başlayır? ¦ Oxuyanın verəcəyi qərardan ¦ Mövcud bütün sütunlardan ¦ Rəng palitrasından ¦ Qərara kömək etməyən vizualı çıxarın.
+3 ¦ `DISTINCTCOUNT(satis[musteri])` aylar üzrə 100, 120. İki ayın cəmi 220-dir? ¦ Yox, bəzi müştərilər təkrar gəlib ¦ Bəli, 100 və 120 toplananda 220 olur ¦ Yox, cəmdə həmişə son ayın sayı götürülür ¦ Fərqli sayı toplamaq olmur.
+3 ¦ Incremental refresh nə vaxt lazımdır? ¦ Tarixçənin yalnız son hissəsi dəyişəndə ¦ Bütün cədvəl hər gün tam dəyişəndə ¦ Datası az olan kiçik Excel faylında ¦ Köhnə illər yenidən yüklənmir, yeniləmə qısalır.

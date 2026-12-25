@@ -1,0 +1,21 @@
+zone_id,name,zone_type,km_from_center
+1,Mərkəz,mərkəz,1.12
+2,Nərimanov,mərkəz,3.62
+3,Yasamal,mərkəz,2.57
+4,Nəsimi,mərkəz,1.31
+5,Xətai,mərkəz,3.63
+6,Binəqədi,ətraf,12.58
+7,Nizami,ətraf,15.56
+8,Sabunçu,ətraf,13.11
+9,Suraxanı,ətraf,13.6
+10,Qaradağ,ətraf,19.03
+11,Hava limanı,hava limanı,9.33
+12,Bilgəh,ətraf,15.06
+13,Mərdəkan,ətraf,20.13
+14,Badamdar,ətraf,23.19
+15,Əhmədli,ətraf,9.58
+16,Həzi Aslanov,ətraf,9.3
+17,Bakıxanov,ətraf,17.06
+18,Biləcəri,ətraf,6.51
+19,Xırdalan,ətraf,22.07
+20,Port Baku,mərkəz,9.43

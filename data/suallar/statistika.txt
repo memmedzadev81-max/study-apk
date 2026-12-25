@@ -1,0 +1,50 @@
+1 ¦ 2, 4, 6, 8, 100 ədədlərinin medianı? ¦ 6 ¦ 24 ¦ 8 ¦ Orta 24-dür, onu 100 qaldırır. Median ortadakı dəyərdir. ¦ __import__("statistics").median([2,4,6,8,100])
+1 ¦ Moda nədir? ¦ Ən çox təkrarlanan dəyər ¦ Sıralananda ortada duran dəyər ¦ Bütün dəyərlərin ortalaması ¦ Kateqoriyalar üçün işləyən yeganə "mərkəz" ölçüsüdür.
+1 ¦ Maaşlarda tipik işçini hansı ölçü daha yaxşı göstərir? ¦ Median ¦ Orta ¦ Maksimum ¦ Bir neçə çox yüksək maaş ortanı yuxarı çəkir, medianı yox.
+1 ¦ Standart kənarlaşma nəyi ölçür? ¦ Dəyərlərin ortadan yayılmasını ¦ Ən böyük və ən kiçik dəyərin fərqini ¦ Ölçmədə buraxılan səhvlərin sayını ¦ Eyni ortalı iki mağaza çox fərqli sabitlikdə ola bilər.
+1 ¦ Qutu qrafikində qutunun içi nədir? ¦ Datanın ortadakı 50%-i ¦ Bütün data ¦ Ən tez-tez rast gələn dəyər ¦ Kənarları birinci və üçüncü kvartildir, xətt medianı göstərir.
+1 ¦ Qiymət 10-dan 12-yə qalxdı. Artım neçə faizdir? ¦ 20 ¦ 2 ¦ 16.7 ¦ Fərq köhnə dəyərə bölünür: 2 / 10. ¦ round((12-10)/10*100)
+1 ¦ Konversiya 10%-dən 12%-ə qalxdı. Düzgün cümlə? ¦ 2 faiz bəndi, yəni 20% artıb ¦ 2% artıb, çünki 12 − 10 = 2 ¦ 20 faiz bəndi, yəni 2% artıb ¦ Faiz bəndi ilə faizi qarışdırmaq nəticəni on dəfə kiçik göstərə bilər.
+1 ¦ Qiymət 50% düşdü, sonra 50% qalxdı. İndi əvvəlkinin neçə faizidir? ¦ 75 ¦ 100 ¦ 50 ¦ 100 → 50 → 75. İkinci faiz daha kiçik rəqəmdən hesablanır. ¦ round(100*0.5*1.5)
+1 ¦ Zərin 6 düşmə ehtimalı 1/6-dır. Ard-arda iki dəfə 6? ¦ 1/36 ¦ 1/12 ¦ 1/3 ¦ Müstəqil hadisələrin ehtimalları vurulur. ¦ str(__import__("fractions").Fraction(1,6)**2)
+1 ¦ Sikkə beş dəfə ard-arda "xəritə" düşüb. Növbətidə "xəritə" ehtimalı? ¦ 50% ¦ Daha az ¦ Daha çox ¦ Sikkənin yaddaşı yoxdur. Buna qumarbaz yanılması deyilir.
+1 ¦ Nümunə (sample) nədir? ¦ Bütün qrupdan götürülən hissə ¦ Öyrənmək istədiyimiz bütün qrup ¦ Qrupun ən tipik üzvü ¦ Nümunə bütün qrupa oxşamalıdır, böyük olmaq kifayət deyil.
+1 ¦ Histoqram nəyi göstərir? ¦ Dəyərlərin necə paylandığını ¦ Göstəricinin aylar üzrə dəyişməsini ¦ İki dəyişənin bir-birinə təsirini ¦ Ortanı deməzdən əvvəl paylanmaya baxın: iki təpə ola bilər.
+1 ¦ İki dəyişənin əlaqəsinə baxmaq üçün qrafik? ¦ Nöqtə qrafiki (scatter) ¦ Dairə diaqramı (pie chart) ¦ Histoqram (histogram) ¦ Korrelyasiya rəqəmi əyrini və kənar nöqtəni gizlədə bilər.
+1 ¦ Poçt indeksi hansı növ dəyişəndir? ¦ Kateqoriya ¦ Kəsilməz ədəd ¦ Zaman ¦ Rəqəmlə yazılsa da, ortası mənasızdır.
+1 ¦ Məmnunluq: pis, orta, yaxşı. Bu hansı növdür? ¦ Sıralı kateqoriya ¦ Kəsilməz ədəd ¦ Sırasız kateqoriya ¦ Sıra var, amma aradakı məsafənin eyni olduğu məlum deyil.
+1 ¦ 95-ci persentil 800 AZN-dir. Mənası? ¦ Dəyərlərin 95%-i 800 və ya daha azdır ¦ Müştərilərin 95%-i düz 800 AZN xərcləyib ¦ Dəyərlərin 95%-i 800-dən çoxdur ¦ Saytın sürətində ortadan çox p95-ə baxırlar.
+1 ¦ Korrelyasiya əmsalının mümkün aralığı? ¦ -1 ilə 1 arası ¦ 0 ilə 1 arası ¦ 0 ilə 100 arası ¦ Mənfi işarə əks istiqaməti bildirir, zəif əlaqəni yox.
+2 ¦ Dondurma satışı ilə boğulma halları birlikdə artır. Niyə? ¦ Hər ikisini isti hava artırır ¦ Dondurma boğulmaya səbəb olur ¦ Boğulma satışı artırır ¦ Üçüncü amil yalançı səbəb görüntüsü yaradır.
+2 ¦ Korrelyasiya 0-dır. Əlaqə yoxdur? ¦ Xətti əlaqə yoxdur, əyri ola bilər ¦ Bəli, dəyişənlər tam müstəqildir ¦ Bilinmir, 0 hesablama səhvi deməkdir ¦ Məsələn, U formalı əlaqədə Pearson 0-a yaxın çıxır.
+2 ¦ p-qiymət nədir? ¦ Fərq yoxdursa, belə və ya daha kəskin nəticənin ehtimalı ¦ Əldə olunan nəticəyə görə sıfır fərziyyəsinin doğru olma ehtimalı ¦ Eyni testi təkrar etsək, eyni nəticəni alma ehtimalı ¦ Kiçik p nəticənin vacib olduğunu demir, yalnız təsadüflə izahı çətinləşdirir.
+2 ¦ p = 0.03 çıxdı, hədd 0.05 idi. Nəticə? ¦ Sıfır fərziyyəsi rədd edilir ¦ Fərziyyəmiz 97% ehtimalla doğrudur ¦ Fərqin böyüklüyü 3%-dir ¦ Fərqin böyüklüyünü və intervalını da yazın.
+2 ¦ p = 0.40 çıxdı. "Fərq yoxdur" demək olar? ¦ Xeyr, yalnız sübut çatmır ¦ Bəli, p 0.05-dən böyükdür ¦ Bəli, 40% ehtimalla yoxdur ¦ Nümunə kiçikdirsə, həqiqi fərq də görünməyə bilər.
+2 ¦ I növ səhv nədir? ¦ Olmayan fərqi tapmaq ¦ Olan fərqi görməmək ¦ Hesablama səhvi ¦ Həddi 0.05 götürəndə, fərq olmayan testlərin təxminən 5%-ində baş verir.
+2 ¦ Testin gücü (power) 80% nə deməkdir? ¦ Həqiqi fərqi 80% halda tapacaq ¦ Tapılan fərqin həqiqi olma ehtimalı 80%-dir ¦ İstifadəçilərin 80%-i testdə iştirak edir ¦ Güc nümunənin ölçüsü və fərqin böyüklüyü ilə artır.
+2 ¦ 95% etibarlılıq intervalı 2% ilə 6% arasıdır. Fərq əhəmiyyətlidir? ¦ Bəli, interval 0-ı əhatə etmir ¦ Xeyr, interval 5%-dən kiçik başlayır ¦ Bilinmir, p-qiymət ayrıca verilməlidir ¦ İnterval həm istiqaməti, həm qeyri-müəyyənliyi göstərir.
+2 ¦ Nümunəni 4 dəfə böyütdünüz. Ortanın standart xətası? ¦ 2 dəfə azalır ¦ 4 dəfə azalır ¦ Dəyişmir ¦ Xəta nümunənin kvadrat kökünə bölünür. Ona görə dəqiqlik getdikcə baha başa gəlir.
+2 ¦ Mərkəzi limit teoremi nəyi deyir? ¦ Böyük nümunə ortaları normal paylanmaya yaxınlaşır ¦ Data böyüdükcə dəyərlərin özü normal paylanır ¦ Böyük nümunədə orta, median və moda həmişə bərabərləşir ¦ Datanın özü çəpəki ola bilər, söhbət ortalardan gedir.
+2 ¦ Normal paylanmada ortadan ±2 standart kənarlaşma təxminən nə qədərdir? ¦ 95% ¦ 68% ¦ 50% ¦ ±1 təxminən 68%, ±3 təxminən 99.7%-dir. ¦ str(round(__import__("math").erf(2/2**.5)*100))+"%"
+2 ¦ Sorğunu yalnız tətbiqdən razı istifadəçilər doldurub. Problem? ¦ Seçim qərəzi ¦ Kiçik p-qiymət ¦ Çoxluq ¦ Böyük say bu səhvi düzəltmir, sadəcə onu inandırıcı göstərir.
+2 ¦ A/B testini hər gün yoxlayıb p < 0.05 olan kimi dayandırırsınız. Nə olur? ¦ Yalançı qələbə ehtimalı artır ¦ Test eyni dəqiqliklə, daha tez bitir ¦ Həqiqi fərqi qaçırma ehtimalı artır ¦ Müddəti əvvəlcədən seçin və ya ardıcıl test üsulu işlədin.
+2 ¦ Fərq yoxdursa, 20 metrikanı 0.05 həddi ilə yoxlayanda orta hesabla neçəsi təsadüfən "əhəmiyyətli" çıxar? ¦ 1 ¦ 0 ¦ 5 ¦ 20 × 0.05. Əsas metrikanı testdən əvvəl seçin. ¦ round(20*0.05)
+2 ¦ R² = 0.70 nə deməkdir? ¦ Model dəyişkənliyin 70%-ini izah edir ¦ Proqnozların 70%-i düz çıxır ¦ Dəyişənlərin korrelyasiyası 0.70-dir ¦ Yüksək R² səbəbi sübut etmir.
+2 ¦ Satış = 50 + 3 × reklam. Reklam 1 vahid artanda? ¦ Satış orta hesabla 3 vahid fərqlənir ¦ Satış 3 dəfə, yəni 300% artır ¦ Satış düz 53 vahid artıb 103 olur ¦ 50 reklam sıfır olanda gözlənilən dəyərdir.
+2 ¦ Reklam datası 0–100 aralığındadır. Modellə 500 üçün proqnoz? ¦ Etibarsızdır, data aralığından kənardır ¦ Etibarlıdır, düstur hər qiymətə uyğundur ¦ Etibarlıdır, əgər R² 0.9-dan yüksəkdirsə ¦ Əlaqə böyük dəyərlərdə doyub dayana bilər.
+2 ¦ IQR qaydası ilə kənar dəyər həddi? ¦ Kvartillərdən 1.5 × IQR uzaq ¦ Ortadan 1.5 × IQR uzaq ¦ Mediandan 2 kvartil uzaq ¦ Kənar dəyər səhv demək deyil, əvvəl səbəbinə baxın.
+2 ¦ Bütün qruplarda A yaxşıdır, ümumidə isə B. Bu necə adlanır? ¦ Simpson paradoksu ¦ Seçim teoremi ¦ Çoxluq qaydası ¦ Qrupların ölçüsü fərqlidir. Kəsiklərə baxmadan ümumi faizə inanmayın.
+2 ¦ Ən pis 10 filiala təlim keçdilər, növbəti ay yaxşılaşdılar. Təlimin sayəsində? ¦ Bilinmir, ortaya qayıdış da ola bilər ¦ Bəli, yaxşılaşma təlimdən dərhal sonra baş verib ¦ Xeyr, bir ayda təlimin təsiri ola bilməz ¦ Ən pis nəticədə təsadüfün payı var, növbəti dəfə adətən ortaya yaxınlaşır.
+3 ¦ Xəstəlik 1%-dədir. Test xəstəni 99% tapır, sağlamda 5% səhv edir. Müsbət çıxanın xəstə olma ehtimalı? ¦ 17% ¦ 99% ¦ 95% ¦ 10 000 nəfərdən 99 xəstə və 495 sağlam müsbət çıxır: 99 / 594. ¦ str(round(.01*.99/(.01*.99+.99*.05)*100))+"%"
+3 ¦ 23 nəfərlik otaqda iki nəfərin ad gününün üst-üstə düşmə ehtimalı? ¦ 51% ¦ 6% ¦ 23% ¦ 23 nəfərdə 253 cüt var, ona görə ehtimal gözlədiyinizdən yüksəkdir. ¦ str(round((1-__import__("math").prod((365-i)/365 for i in range(23)))*100))+"%"
+3 ¦ İki istifadəçidən biri test qrupuna düşüb, amma onlar bir-birinə mesaj yazır. Problem? ¦ Qruplar bir-birinə təsir edir ¦ Qruplar 50/50 bölündüyü üçün nümunə azalır ¦ Mesaj yazanlar daha aktiv istifadəçilərdir ¦ Şəhər və ya icma üzrə bölmək kömək edir.
+3 ¦ 50/50 bölünməli test 52 000 və 48 000 çıxdı. Nə edirsiniz? ¦ Əvvəl bölgü səhvini axtarıram ¦ Fərq cəmi 2%-dir, nəticəni hesablayıram ¦ Böyük qrupdan 4 000 nəfəri silib davam edirəm ¦ 100 000 nəfərdə belə fərq təsadüfən demək olar baş vermir (sample ratio mismatch).
+3 ¦ Çəkili orta: 80 (çəki 3) və 100 (çəki 1)? ¦ 85 ¦ 90 ¦ 95 ¦ (240 + 100) / 4. ¦ round((80*3+100)/4)
+3 ¦ İllik artım 100%, sonra −50%. Orta illik artım? ¦ 0% ¦ 25% ¦ 50% ¦ Artımlarda həndəsi orta işlədilir: √(2 × 0.5) = 1. ¦ str(round(((2*.5)**.5-1)*100))+"%"
+3 ¦ Gəlir datası sağa çox uzanıb. Qrafikdə nə kömək edir? ¦ Loqarifmik ox ¦ Oxu kəsmək ¦ Dairə qrafiki ¦ Oxun loqarifmik olduğunu mütləq yazın.
+3 ¦ Bootstrap nədir? ¦ Nümunədən təkrar seçib qeyri-müəyyənliyi ölçmək ¦ Yeni istifadəçilərdən əlavə data toplayıb nümunəni böyütmək ¦ Kənar dəyərləri təkrar-təkrar silib ortanı düzəltmək ¦ Median kimi düsturu çətin olan ölçülərin intervalı üçün əlverişlidir.
+3 ¦ Çoxlu regressiyada iki amil bir-biri ilə çox bağlıdır. Nə baş verir? ¦ Əmsallar qeyri-sabit olur ¦ R² avtomatik sıfıra düşür ¦ Proqnozlar həmişə mənfi çıxır ¦ Buna multikollinearlıq deyilir. Proqnoz pis olmaya bilər, izah çətinləşir.
+3 ¦ Yalnız sağ qalan şirkətləri öyrənib "uğurun sirri"ni yazırlar. Səhv? ¦ Sağ qalan qərəzi ¦ I növ səhv ¦ Ortaya qayıdış ¦ Eyni şeyi edib bağlanan şirkətlər datada yoxdur.
+3 ¦ Təsadüfi bölgü mümkün deyil. Kampaniyanın təsirini necə qiymətləndirmək olar? ¦ Oxşar filiallarla fərqlərin fərqi ¦ Eyni filialların əvvəlki və sonrakı satışı ¦ Kampaniyalı filialların ən yaxşısını götürmək ¦ Hər iki qrupun kampaniyadan əvvəl eyni meyllə getdiyini yoxlayın.
+3 ¦ Təsir çox kiçikdir, amma p < 0.001. Necə ola bilər? ¦ Nümunə çox böyükdür ¦ Hesab səhvdir ¦ Təsir əslində böyükdür ¦ Statistik əhəmiyyət biznes üçün əhəmiyyət demək deyil.
+3 ¦ Sıfır hadisə: 100 müştəridən heç biri şikayət etməyib. 95% inamla şikayət payı ən çox təxminən nə qədərdir? ¦ 3% ¦ 0% ¦ 10% ¦ "Üçlər qaydası": 3 / n. Sıfır görmək sıfır ehtimal demək deyil. ¦ str(round((1-0.05**(1/100))*100))+"%"

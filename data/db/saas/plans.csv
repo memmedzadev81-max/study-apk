@@ -1,0 +1,6 @@
+plan_id,name,monthly_price,max_users
+1,Free,0,2
+2,Start,29,5
+3,Team,79,20
+4,Business,199,75
+5,Enterprise,599,500

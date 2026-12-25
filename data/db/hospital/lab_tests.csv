@@ -1,0 +1,13 @@
+test_id,name,unit,normal_low,normal_high,price
+1,Qlükoza,mmol/L,3.9,6.1,8
+2,Hemoqlobin,g/L,120,160,7
+3,Leykosit,10⁹/L,4,10,7
+4,Xolesterin,mmol/L,3,5.2,9
+5,Kreatinin,µmol/L,53,106,9
+6,ALT,U/L,5,40,8
+7,AST,U/L,5,40,8
+8,TSH,mIU/L,0.4,4,18
+9,Vitamin D,ng/mL,30,100,32
+10,CRP,mg/L,0,5,12
+11,Troponin I,ng/L,0,16,28
+12,HbA1c,%,4,5.7,20

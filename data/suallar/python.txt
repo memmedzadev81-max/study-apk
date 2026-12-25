@@ -1,0 +1,50 @@
+1 ¦ `len("data")` neçədir? ¦ 4 ¦ 5 ¦ 3 ¦ Mətnin simvollarının sayı. ¦ len("data")
+1 ¦ `x = [10, 20, 30]`, `x[0]` nədir? ¦ 10 ¦ 20 ¦ Xəta ¦ Python 0-dan sayır. ¦ [10,20,30][0]
+1 ¦ `[10, 20, 30][-1]` nə qaytarır? ¦ 30 ¦ 10 ¦ Xəta ¦ Mənfi indeks sondan sayır. ¦ [10,20,30][-1]
+1 ¦ `[1, 2, 3, 4][1:3]` nəticəsi? ¦ [2, 3] ¦ [2, 3, 4] ¦ [1, 2, 3] ¦ Sol sərhəd daxildir, sağ sərhəd yox. ¦ [1,2,3,4][1:3]
+1 ¦ `"5" + "3"` nədir? ¦ 53 ¦ 8 ¦ Xəta ¦ Bunlar mətndir, yapışdırılır. Toplamaq üçün `int()` ilə çevirin. ¦ "5" + "3"
+1 ¦ `int("5") + 3`? ¦ 8 ¦ 53 ¦ Xəta ¦ int mətni tam ədədə çevirir. ¦ int("5") + 3
+1 ¦ `7 // 2` neçədir? ¦ 3 ¦ 3.5 ¦ 1 ¦ `//` tam hissəni verir, `%` isə qalığı. ¦ 7 // 2
+1 ¦ `10 / 2` nəticəsinin tipi? ¦ float ¦ int ¦ str ¦ `/` həmişə onluq ədəd qaytarır: 5.0. ¦ type(10/2).__name__
+1 ¦ `==` ilə `=` fərqi? ¦ `==` müqayisə edir, `=` mənimsədir ¦ `==` mənimsədir, `=` müqayisə edir ¦ `=` ədədlər, `==` mətnlər üçündür ¦ Şərtdə `=` yazsanız, sintaksis xətası çıxır.
+1 ¦ `range(3)` hansı ədədləri verir? ¦ 0, 1, 2 ¦ 1, 2, 3 ¦ 0, 1, 2, 3 ¦ Son hədd daxil deyil. ¦ ", ".join(map(str, range(3)))
+1 ¦ Açar və dəyər cütlərini saxlayan tip? ¦ `dict` ¦ `list` ¦ `tuple` ¦ Məsələn: `{"Bakı": 120, "Gəncə": 45}`.
+1 ¦ `d.get("x", 0)`, belə açar yoxdur. Nəticə? ¦ 0 ¦ KeyError ¦ None ¦ `d["x"]` isə xəta verərdi. ¦ {}.get("x", 0)
+1 ¦ `import pandas as pd` sətrində `pd` nədir? ¦ Qısa ad ¦ Funksiya ¦ Fayl formatı ¦ Hamı eyni qısaltmanı işlədir, kod tanış görünür.
+1 ¦ CSV faylını DataFrame-ə oxuyan funksiya? ¦ `pd.read_csv` ¦ `pd.open_csv` ¦ `pd.load` ¦ Ayırıcı nöqtəli vergüldürsə, `sep=";"` yazın.
+1 ¦ `df.head()` nə göstərir? ¦ İlk beş sətri ¦ Sütun adlarını ¦ Statistikanı ¦ Datanı açan kimi bir göz atmaq üçündür.
+1 ¦ `df.shape` nə qaytarır? ¦ (sətir, sütun) ¦ (sütun, sətir) ¦ Yalnız sətir sayını ¦ Mötərizəsiz yazılır, çünki funksiya deyil.
+1 ¦ Sütun tiplərini və boş dəyərləri birdəfəyə göstərən? ¦ `df.info()` ¦ `df.tail()` ¦ `df.sum()` ¦ Non-Null sayı ümumi saydan azdırsa, boş dəyər var.
+1 ¦ `IndentationError` nəyə görədir? ¦ Sətrin əvvəlindəki boşluqlar səhvdir ¦ Mötərizə və ya dırnaq bağlanmayıb ¦ Dəyişən yaradılmadan işlədilib ¦ Python bloku boşluqla tanıyır. Dörd boşluq işlədin.
+2 ¦ `df[df["yas"] > 30]` nə edir? ¦ Yaşı 30-dan böyük sətirləri seçir ¦ yas sütununu silir ¦ TRUE və FALSE sütunu qaytarır ¦ İçindəki şərt məntiqi sıra verir, kənar mötərizə onunla süzür.
+2 ¦ pandas-da iki şərti necə birləşdirirsiniz? ¦ `(a > 1) & (b < 5)` ¦ `a > 1 and b < 5` ¦ `a > 1 && b < 5` ¦ `and` sıra ilə işləmir. Mötərizələr də mütləqdir.
+2 ¦ `loc` və `iloc` fərqi? ¦ `loc` ada, `iloc` mövqeyə görə seçir ¦ `loc` sətirləri, `iloc` yalnız sütunları seçir ¦ `loc` nüsxə verir, `iloc` cədvəli dəyişir ¦ `loc[0:2]` sonu daxil edir, `iloc[0:2]` etmir.
+2 ¦ Region üzrə satış cəmi? ¦ `df.groupby("region")["satis"].sum()` ¦ `df["satis"].groupby("region").count()` ¦ `df.groupby("satis")["region"].sum()` ¦ SQL-dəki GROUP BY-ın qarşılığıdır.
+2 ¦ `df.groupby("x")` boş açarları nə edir? ¦ Standart halda çıxarır ¦ "Boş" qrupu yaradır ¦ Xəta verir ¦ Cəm azalırsa, `dropna=False` yazıb baxın.
+2 ¦ İki DataFrame-i açar üzrə birləşdirən? ¦ `merge` ¦ `append` ¦ `melt` ¦ `how="left"` SQL-dəki LEFT JOIN kimidir.
+2 ¦ `merge`-də təkrar açarı tutan arqument? ¦ `validate="many_to_one"` ¦ `indicator="many_to_one"` ¦ `how="left", sort=True` ¦ Sağ cədvəldə açar təkrardırsa, dərhal xəta verir, sətirlər çoxalmır.
+2 ¦ Boş dəyərlərin sayını sütun üzrə göstərmək? ¦ `df.isna().sum()` ¦ `df.isna().count()` ¦ `df.dropna().sum()` ¦ `isna()` doğru və yalan verir, cəm doğruları sayır.
+2 ¦ `float("nan") == float("nan")`? ¦ False ¦ True ¦ Xəta ¦ NaN özünə belə bərabər deyil. `pd.isna(x)` işlədin. ¦ float("nan") == float("nan")
+2 ¦ Mətn tarixləri tarixə çevirən? ¦ `pd.to_datetime` ¦ `pd.date` ¦ `str.to_date` ¦ `errors="coerce"` yanlış yazılışları NaT edir, sonra onları sayın.
+2 ¦ `01/02/2026` tarixində təhlükə nədir? ¦ Gün və ayın yeri qarışa bilər ¦ pandas belə tarixi oxuya bilmir ¦ İl avtomatik 1926 kimi oxunur ¦ `dayfirst=True` və ya dəqiq `format` yazın.
+2 ¦ `[x**2 for x in [1, 2, 3]]` nəticəsi? ¦ [1, 4, 9] ¦ [2, 4, 6] ¦ [1, 2, 3] ¦ Siyahı ifadəsi dövrün qısa yazılışıdır. ¦ [x**2 for x in [1,2,3]]
+2 ¦ `df["ad"].value_counts()` nə verir? ¦ Hər dəyərin neçə dəfə rast gəldiyini ¦ Təkrarsız dəyərlərin ümumi sayını ¦ Hər sətirdəki simvol sayını ¦ Yazılış fərqlərini də tapır: "Bakı" və "baki".
+2 ¦ `df.describe()` standart halda hansı sütunları göstərir? ¦ Ədəd sütunlarını ¦ Bütün sütunları ¦ Mətn sütunlarını ¦ Mətn üçün `include="object"` yazın. min və max səhvləri tez göstərir.
+2 ¦ `df.drop_duplicates()` nəyi təkrar sayır? ¦ Bütün sütunları eyni olan sətirləri ¦ İlk sütunu eyni olan sətirləri ¦ Ən azı iki sütunu eyni olanları ¦ Yalnız müəyyən açara görə: `subset=["id"]`.
+2 ¦ `round(2.5)` Python-da neçədir? ¦ 2 ¦ 3 ¦ 2.5 ¦ Tam yarıda ən yaxın cüt ədədə yuvarlaqlaşır. Excel isə 3 verir. ¦ round(2.5)
+2 ¦ `0.1 + 0.2 == 0.3`? ¦ False ¦ True ¦ Xəta ¦ Onluq kəsrlər təxmini saxlanır. `math.isclose` işlədin. ¦ 0.1 + 0.2 == 0.3
+2 ¦ `sorted([3, 1, 2])` ilkin siyahını dəyişir? ¦ Xeyr, yeni siyahı qaytarır ¦ Bəli, siyahı yerində düzülür ¦ Bəli, və None qaytarır ¦ `.sort()` isə yerində dəyişir və None qaytarır.
+2 ¦ `len(set([1, 1, 2, 3]))`? ¦ 3 ¦ 4 ¦ 2 ¦ set təkrarları saxlamır. ¦ len(set([1,1,2,3]))
+2 ¦ Fayl olmaya bilər. Proqram dayanmasın deyə? ¦ `try` / `except FileNotFoundError` ¦ `if FileNotFoundError: continue` ¦ `while not file: open(file)` ¦ Boş `except:` yazmayın, başqa səhvləri də gizlədər.
+3 ¦ `a = [1, 2]; b = a; b.append(3)`. `a` nədir? ¦ [1, 2, 3] ¦ [1, 2] ¦ [3] ¦ İkisi eyni siyahının adıdır. Ayrı nüsxə üçün `a.copy()`. ¦ (lambda a: (a.append(3), a)[1])([1,2])
+3 ¦ `def f(x, y=[])` niyə təhlükəlidir? ¦ Siyahı çağırışlar arasında yadda qalır ¦ Boş siyahı standart dəyər ola bilməz ¦ `y` funksiyadan kənarda da görünür ¦ `y=None` yazıb içəridə yeni siyahı yaradın.
+3 ¦ Milyon sətirdə `for` əvəzinə nə işlətməli? ¦ Vektor əməliyyatı: `df.a * df.b` ¦ `df.iterrows()` ilə sətir-sətir ¦ `df.apply(f, axis=1)` ¦ Hesab daxildə C dilində gedir, adətən onlarla dəfə sürətlidir.
+3 ¦ `groupby().transform("mean")` nə qaytarır? ¦ İlkin sətir sayı qədər nəticə ¦ Hər qrupa bir sətir, ortası ilə ¦ Ortadan böyük olan sətirlər ¦ Hər sətri öz qrupunun ortası ilə müqayisə etmək üçündür. SQL-də pəncərə funksiyası kimidir.
+3 ¦ Geniş cədvəli (aylar sütunda) uzun edən? ¦ `melt` ¦ `pivot` ¦ `concat` ¦ `pivot_table` isə əks istiqamətdə işləyir.
+3 ¦ `SettingWithCopyWarning` nəyi bildirir? ¦ Dəyişiklik ilkin cədvələ düşməyə bilər ¦ Sütunun tipi avtomatik mətnə çevrildi ¦ Cədvəlin nüsxəsi yaddaşa sığmadı ¦ `df.loc[şərt, "sütun"] = dəyər` yazın.
+3 ¦ 5 GB CSV yaddaşa sığmır. Birinci addım? ¦ `usecols` və `chunksize` ilə oxumaq ¦ Faylı Excel-də açıb iki yerə bölmək ¦ `df.head()` ilə bütün faylı yükləmək ¦ Kateqoriya tipi və Parquet formatı da yaddaşa qənaət edir.
+3 ¦ Korrelyasiya matrisi üçün `df.corr()` standart metodu? ¦ Pearson ¦ Spearman ¦ Kendall ¦ Pearson xətti əlaqəni ölçür. Əyri, amma artan əlaqədə Spearman-a da baxın.
+3 ¦ Modeldə `train_test_split` niyə lazımdır? ¦ Görmədiyi datada yoxlamaq üçün ¦ Datanı iki dəfə öyrədib dəqiqliyi artırmaq üçün ¦ Kənar dəyərləri ayrı cədvələ çıxarmaq üçün ¦ Öyrəndiyi datada hər model yaxşı görünə bilər.
+3 ¦ `random_state=42` nə verir? ¦ Təkrar işlədəndə eyni nəticəni ¦ Modelin dəqiqliyini 42% artırır ¦ Təsadüfi 42 sətir seçir ¦ Ədədin özü vacib deyil, sabit qalması vacibdir.
+3 ¦ Analizi başqası təkrar işlədə bilsin. Ən vacibi? ¦ Mənbə, versiyalar və sıra ilə işləyən kod ¦ Hər xananın nəticəsinin ekran şəkli ¦ Bütün kodun şərhsiz bir xanada olması ¦ Göndərməzdən əvvəl Restart and Run All edin.
+3 ¦ `"satış" in "Aylıq Satış"` nə qaytarır? ¦ False ¦ True ¦ Xəta ¦ Böyük və kiçik hərf fərqlidir. Əvvəl hər ikisini `lower()` edin. ¦ "satış" in "Aylıq Satış"

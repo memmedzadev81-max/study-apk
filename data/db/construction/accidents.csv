@@ -1,0 +1,211 @@
+accident_id,project_id,worker_id,happened_on,severity,cause,days_lost
+1,29,63,2025-10-01,minor,elektrik,0
+2,8,471,2024-11-27,severe,əşya düşməsi,18
+3,22,488,2023-05-04,minor,yıxılma,28
+4,28,327,2025-04-10,minor,kəsik,5
+5,9,531,2024-06-24,moderate,əşya düşməsi,28
+6,44,120,2024-07-24,minor,əşya düşməsi,39
+7,23,199,2024-08-20,moderate,elektrik,36
+8,45,594,2026-09-16,minor,kəsik,0
+9,26,358,2024-02-05,minor,yıxılma,0
+10,31,446,2024-02-16,minor,əşya düşməsi,30
+11,45,373,2026-09-20,minor,kəsik,0
+12,32,376,2025-01-21,minor,texnika,0
+13,1,333,2024-04-01,severe,elektrik,37
+14,30,437,2024-11-21,minor,kəsik,27
+15,8,239,2024-08-26,minor,texnika,5
+16,18,368,2024-07-23,minor,elektrik,0
+17,37,124,2024-08-18,minor,əşya düşməsi,0
+18,42,177,2024-09-11,moderate,əşya düşməsi,0
+19,25,584,2025-08-04,minor,yıxılma,3
+20,11,239,2025-01-11,minor,əşya düşməsi,0
+21,16,408,2026-03-05,minor,əşya düşməsi,0
+22,38,247,2025-07-01,moderate,kəsik,0
+23,34,20,2024-04-29,moderate,kəsik,0
+24,27,416,2025-07-22,minor,kəsik,0
+25,39,440,2025-12-28,minor,texnika,6
+26,39,190,2025-11-09,severe,kəsik,24
+27,19,136,2026-02-14,moderate,texnika,0
+28,31,72,2024-02-14,minor,yıxılma,1
+29,30,62,2024-05-15,minor,texnika,0
+30,32,412,2025-08-05,minor,texnika,0
+31,40,583,2024-08-05,minor,kəsik,0
+32,14,88,2026-11-30,minor,kəsik,18
+33,13,405,2025-05-05,minor,yıxılma,0
+34,25,407,2026-05-08,severe,əşya düşməsi,0
+35,28,590,2024-04-15,minor,kəsik,0
+36,10,613,2023-10-24,minor,texnika,18
+37,44,107,2024-06-18,minor,əşya düşməsi,0
+38,48,407,2024-10-18,minor,kəsik,0
+39,2,160,2025-05-25,moderate,elektrik,26
+40,17,551,2025-11-14,minor,texnika,36
+41,28,204,2025-01-20,minor,yıxılma,0
+42,10,250,2024-10-16,minor,texnika,0
+43,25,240,2025-02-16,moderate,kəsik,0
+44,47,192,2024-04-04,minor,elektrik,0
+45,7,277,2025-02-24,minor,elektrik,33
+46,14,619,2026-07-30,minor,əşya düşməsi,0
+47,44,487,2024-01-23,minor,yıxılma,0
+48,18,524,2024-08-28,minor,elektrik,24
+49,17,450,2025-10-27,minor,yıxılma,0
+50,35,74,2024-01-29,moderate,əşya düşməsi,0
+51,14,609,2026-11-30,minor,əşya düşməsi,5
+52,15,44,2026-05-06,moderate,yıxılma,0
+53,10,221,2023-10-20,minor,elektrik,39
+54,33,454,2025-08-23,moderate,elektrik,17
+55,18,223,2023-12-04,minor,texnika,38
+56,24,466,2026-11-30,minor,əşya düşməsi,0
+57,36,616,2026-11-30,minor,əşya düşməsi,0
+58,29,300,2026-02-17,minor,kəsik,0
+59,15,447,2026-05-20,minor,elektrik,32
+60,40,55,2023-12-20,minor,texnika,0
+61,18,369,2025-03-31,minor,texnika,0
+62,25,193,2025-04-07,minor,kəsik,0
+63,16,81,2026-01-20,minor,elektrik,0
+64,20,387,2026-02-12,moderate,yıxılma,12
+65,4,358,2025-08-11,minor,elektrik,0
+66,12,227,2026-04-03,minor,kəsik,0
+67,16,299,2025-12-30,moderate,elektrik,28
+68,9,456,2024-03-15,minor,texnika,0
+69,36,198,2026-09-18,minor,elektrik,0
+70,6,178,2025-12-26,minor,elektrik,0
+71,13,250,2024-07-15,severe,yıxılma,0
+72,8,365,2024-07-19,minor,əşya düşməsi,28
+73,5,459,2026-08-23,minor,kəsik,28
+74,10,367,2023-12-25,minor,əşya düşməsi,19
+75,14,521,2026-11-30,minor,kəsik,3
+76,48,72,2024-07-31,moderate,yıxılma,17
+77,28,338,2024-05-20,minor,texnika,0
+78,4,433,2025-05-06,minor,kəsik,0
+79,40,608,2024-03-21,minor,texnika,35
+80,43,583,2026-11-30,minor,yıxılma,0
+81,14,468,2026-11-08,minor,yıxılma,38
+82,6,188,2025-08-29,minor,elektrik,35
+83,43,424,2026-03-12,minor,kəsik,13
+84,8,316,2024-11-29,minor,əşya düşməsi,0
+85,42,117,2024-12-28,minor,elektrik,12
+86,27,103,2025-08-27,minor,kəsik,37
+87,33,392,2025-11-16,minor,elektrik,0
+88,26,37,2023-10-02,minor,elektrik,0
+89,7,106,2024-12-01,minor,əşya düşməsi,33
+90,38,547,2025-02-21,minor,elektrik,16
+91,7,203,2024-11-18,minor,yıxılma,0
+92,40,251,2023-12-20,minor,texnika,0
+93,32,458,2025-08-29,moderate,əşya düşməsi,28
+94,34,512,2023-11-22,minor,yıxılma,37
+95,15,294,2026-04-14,moderate,kəsik,0
+96,38,103,2024-11-14,moderate,texnika,0
+97,13,81,2024-04-03,minor,kəsik,12
+98,46,473,2025-11-15,severe,əşya düşməsi,0
+99,23,464,2025-05-06,minor,texnika,10
+100,26,214,2023-07-22,minor,əşya düşməsi,0
+101,34,66,2023-09-10,minor,əşya düşməsi,38
+102,22,497,2023-10-18,moderate,texnika,0
+103,26,268,2023-06-19,moderate,elektrik,0
+104,41,124,2025-09-24,minor,yıxılma,0
+105,26,118,2023-06-01,moderate,kəsik,12
+106,31,117,2023-11-23,severe,texnika,0
+107,25,523,2025-11-27,minor,texnika,0
+108,39,523,2025-08-30,minor,yıxılma,9
+109,8,509,2024-08-22,minor,texnika,5
+110,20,590,2025-03-24,minor,texnika,29
+111,46,352,2026-07-13,minor,yıxılma,9
+112,25,300,2025-07-18,minor,yıxılma,0
+113,8,427,2024-12-14,minor,əşya düşməsi,4
+114,6,170,2026-01-03,minor,əşya düşməsi,0
+115,4,462,2025-10-15,minor,əşya düşməsi,0
+116,4,173,2025-04-22,minor,kəsik,24
+117,37,80,2024-10-03,minor,əşya düşməsi,0
+118,14,127,2026-08-25,minor,yıxılma,0
+119,43,437,2026-04-23,minor,yıxılma,40
+120,32,338,2025-02-14,minor,kəsik,0
+121,17,358,2025-10-25,minor,kəsik,0
+122,4,496,2025-11-13,minor,kəsik,0
+123,48,505,2024-07-14,minor,elektrik,0
+124,10,373,2023-09-14,moderate,əşya düşməsi,0
+125,1,233,2024-06-10,moderate,kəsik,16
+126,18,450,2024-08-07,minor,yıxılma,27
+127,43,152,2026-11-30,minor,kəsik,0
+128,39,315,2025-09-18,moderate,elektrik,24
+129,21,262,2025-04-23,minor,elektrik,0
+130,22,149,2023-10-11,minor,yıxılma,0
+131,23,586,2024-08-01,minor,texnika,0
+132,1,29,2023-11-18,minor,yıxılma,0
+133,32,468,2025-10-26,minor,texnika,0
+134,23,369,2024-07-25,minor,kəsik,0
+135,23,509,2024-12-08,moderate,elektrik,0
+136,28,434,2024-11-19,minor,əşya düşməsi,0
+137,24,407,2026-05-09,minor,yıxılma,0
+138,40,492,2024-08-17,severe,elektrik,8
+139,39,498,2026-02-27,minor,yıxılma,4
+140,22,115,2023-04-18,moderate,kəsik,28
+141,45,356,2026-09-25,minor,texnika,6
+142,25,126,2024-12-12,severe,yıxılma,0
+143,18,277,2024-10-18,minor,əşya düşməsi,0
+144,27,52,2026-02-22,minor,yıxılma,0
+145,14,405,2026-11-12,minor,kəsik,1
+146,39,140,2025-12-27,moderate,texnika,8
+147,45,618,2026-08-13,minor,texnika,0
+148,46,258,2026-04-10,minor,texnika,0
+149,35,577,2023-07-12,moderate,yıxılma,19
+150,16,61,2026-05-02,moderate,kəsik,0
+151,23,300,2025-04-08,minor,əşya düşməsi,1
+152,44,326,2024-06-22,minor,texnika,22
+153,21,53,2025-10-26,minor,texnika,35
+154,21,438,2025-12-30,minor,əşya düşməsi,9
+155,43,199,2025-09-16,minor,yıxılma,0
+156,21,153,2025-05-31,minor,elektrik,0
+157,34,409,2023-11-17,minor,elektrik,0
+158,36,207,2026-11-30,minor,texnika,32
+159,34,423,2024-06-12,moderate,yıxılma,0
+160,44,53,2024-05-26,minor,yıxılma,8
+161,8,423,2025-10-16,minor,texnika,0
+162,23,558,2024-07-09,minor,elektrik,0
+163,26,182,2024-02-23,minor,kəsik,0
+164,12,444,2025-07-17,minor,kəsik,0
+165,20,586,2025-11-27,minor,kəsik,0
+166,12,24,2025-11-19,minor,yıxılma,0
+167,23,596,2024-11-10,minor,elektrik,7
+168,33,332,2025-01-30,minor,yıxılma,0
+169,13,31,2025-03-21,severe,əşya düşməsi,0
+170,37,191,2024-07-10,minor,əşya düşməsi,0
+171,17,268,2026-08-18,moderate,texnika,0
+172,38,125,2025-10-29,minor,əşya düşməsi,0
+173,20,344,2025-12-26,minor,kəsik,31
+174,34,550,2024-06-25,minor,yıxılma,0
+175,33,337,2025-02-12,minor,texnika,33
+176,29,254,2025-05-11,minor,kəsik,0
+177,12,261,2026-01-19,moderate,texnika,3
+178,46,135,2026-03-21,minor,elektrik,0
+179,27,601,2025-07-15,moderate,kəsik,0
+180,26,18,2023-07-09,moderate,əşya düşməsi,0
+181,32,458,2024-08-08,moderate,texnika,5
+182,13,129,2024-04-08,minor,yıxılma,0
+183,45,242,2026-11-26,minor,yıxılma,0
+184,35,336,2024-05-06,moderate,texnika,0
+185,27,36,2025-11-06,minor,elektrik,0
+186,3,118,2025-02-25,moderate,elektrik,0
+187,25,18,2026-08-21,minor,elektrik,0
+188,38,406,2025-06-06,minor,kəsik,0
+189,13,156,2025-04-03,severe,əşya düşməsi,0
+190,38,421,2025-10-26,minor,əşya düşməsi,37
+191,46,75,2025-09-29,moderate,yıxılma,0
+192,47,251,2023-12-26,moderate,əşya düşməsi,16
+193,40,16,2023-12-16,minor,əşya düşməsi,0
+194,26,399,2024-05-27,moderate,yıxılma,37
+195,21,317,2025-05-18,moderate,texnika,0
+196,29,230,2025-09-08,minor,yıxılma,23
+197,26,538,2023-12-11,minor,yıxılma,0
+198,31,135,2024-01-02,minor,yıxılma,14
+199,13,333,2025-05-10,moderate,kəsik,0
+200,23,556,2024-10-19,minor,yıxılma,22
+201,1,506,2024-03-28,minor,texnika,36
+202,20,137,2025-04-25,severe,yıxılma,0
+203,37,592,2025-06-26,moderate,elektrik,0
+204,13,293,2024-07-27,minor,əşya düşməsi,0
+205,31,269,2023-10-15,severe,yıxılma,0
+206,16,317,2026-01-16,minor,texnika,0
+207,15,164,2026-03-29,minor,yıxılma,0
+208,6,587,2025-12-06,minor,elektrik,0
+209,34,98,2024-03-27,minor,kəsik,38
+210,1,271,2024-01-23,minor,elektrik,0

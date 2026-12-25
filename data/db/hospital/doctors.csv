@@ -1,0 +1,65 @@
+doctor_id,full_name,department_id,position,hired_on,base_salary
+1,Pərvin Süleymanova,1,həkim,2020-01-29,2700
+2,Kamran Əliyev,2,böyük həkim,2014-10-25,3500
+3,Leyla Əliyeva,3,həkim,2011-05-29,3200
+4,Nigar Nəsirova,4,baş həkim,2018-04-13,1300
+5,Arzu Kərimova,5,böyük həkim,2018-12-05,1300
+6,Leyla Süleymanova,6,baş həkim,2019-03-11,1500
+7,Aysel Tağıyeva,7,həkim,2021-05-29,2100
+8,Kamran Cəfərov,8,həkim,2012-11-06,2800
+9,Elçin Rzayev,1,həkim,2022-06-29,2800
+10,Vüsal Vəliyev,2,həkim,2010-10-14,2100
+11,Emin Əliyev,3,baş həkim,2021-07-06,1500
+12,Nicat Babayev,4,böyük həkim,2020-01-18,3000
+13,Rəşad Vəliyev,5,böyük həkim,2018-10-16,2700
+14,Lalə Süleymanova,6,baş həkim,2017-07-03,3700
+15,Samir Hüseynov,7,baş həkim,2019-08-17,3800
+16,Nərmin Nəsirova,8,həkim,2022-12-13,1400
+17,Ramin Qasımov,1,həkim,2017-03-30,2000
+18,Tural Kərimov,2,həkim,2018-03-22,2600
+19,Lalə Abbasova,3,həkim,2011-09-21,3400
+20,İlqar Səfərov,4,həkim,2012-08-13,1900
+21,Aytən Tağıyeva,5,böyük həkim,2018-11-29,3300
+22,Ceyhun Səfərov,6,həkim,2018-01-31,2900
+23,Samir Rzayev,7,böyük həkim,2008-06-17,1400
+24,Ülviyyə Məmmədova,8,böyük həkim,2013-01-04,2100
+25,Səbinə Mustafayeva,1,həkim,2012-09-15,2200
+26,Fidan Mustafayeva,2,böyük həkim,2010-10-07,2900
+27,Zaur Rzayev,3,böyük həkim,2023-06-27,2800
+28,Xədicə Qasımova,4,böyük həkim,2017-04-22,2700
+29,Gülnar Vəliyeva,5,həkim,2019-08-08,2800
+30,Ülviyyə Abbasova,6,böyük həkim,2023-12-22,2300
+31,Samir Əliyev,7,böyük həkim,2019-01-13,2100
+32,Rəşad Abbasov,8,böyük həkim,2013-11-11,1700
+33,Aytən Süleymanova,1,böyük həkim,2010-11-13,2900
+34,Orxan Abbasov,2,həkim,2014-02-12,3600
+35,Aynur Həsənova,3,böyük həkim,2015-09-28,3000
+36,Rauf Axundov,4,həkim,2011-08-08,2400
+37,Elçin Quliyev,5,həkim,2012-03-31,1900
+38,Rəşad Rzayev,6,həkim,2012-08-10,2400
+39,Vüsal Mustafayev,7,böyük həkim,2019-09-01,1600
+40,Orxan Rzayev,8,böyük həkim,2024-07-17,3000
+41,Murad Kərimov,1,böyük həkim,2009-05-09,3600
+42,Xədicə Nəsirova,2,böyük həkim,2020-03-30,3700
+43,Murad Əliyev,3,həkim,2011-10-23,2200
+44,Emin İsmayılov,4,böyük həkim,2024-06-05,1500
+45,Samir Babayev,5,həkim,2015-08-31,1400
+46,Pərvin Tağıyeva,6,həkim,2016-05-03,3000
+47,Leyla Rzayeva,7,böyük həkim,2016-11-05,2600
+48,Aysel Quliyeva,8,baş həkim,2009-05-24,2100
+49,Zəhra Səfərova,1,baş həkim,2015-02-04,3300
+50,Ülviyyə Səfərova,2,həkim,2025-02-17,2700
+51,Lalə Abbasova,3,baş həkim,2010-12-03,2800
+52,Emin Rzayev,4,həkim,2014-05-28,1500
+53,Şəbnəm Həsənova,5,həkim,2008-04-25,2800
+54,İlqar Babayev,6,həkim,2010-04-27,1700
+55,Elçin Nəsirov,7,böyük həkim,2012-10-08,2600
+56,Şəbnəm Cəfərova,8,həkim,2013-12-10,1300
+57,Orxan Babayev,1,həkim,2014-02-03,1400
+58,Pərvin Mirzəyeva,2,böyük həkim,2021-09-13,3300
+59,Leyla Qasımova,3,həkim,2015-09-30,2500
+60,Tural Məmmədov,4,həkim,2008-03-31,2500
+61,Rauf Cəfərov,5,həkim,2025-03-07,2000
+62,Kamran Tağıyev,6,həkim,2014-06-06,3800
+63,Dilarə Məmmədova,7,böyük həkim,2013-08-20,2600
+64,Fidan Quliyeva,8,böyük həkim,2023-12-04,1600

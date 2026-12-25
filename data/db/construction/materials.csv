@@ -1,0 +1,21 @@
+material_id,name,unit,base_price
+1,Beton B25,m³,115
+2,Beton B30,m³,128
+3,Armatur 12 mm,t,1250
+4,Armatur 16 mm,t,1230
+5,Sement M400,t,165
+6,Kərpic,min ədəd,240
+7,Qum,m³,18
+8,Çınqıl,m³,26
+9,Suvaq,kisə,7
+10,Alçıpan,lövhə,12
+11,Kabel 3x2.5,m,1.9
+12,Boru PPR 25,m,2.4
+13,Pəncərə bloku,ədəd,310
+14,Qapı,ədəd,260
+15,Fasad paneli,m²,48
+16,İzolyasiya,m²,9
+17,Bitum,t,680
+18,Asfalt,t,74
+19,Kafel,m²,17
+20,Boya,l,5.5

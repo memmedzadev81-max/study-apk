@@ -1,0 +1,33 @@
+subcategory_id,subcategory,category
+101,MP4&MP3,Audio
+104,Recording Pen,Audio
+106,Bluetooth Headphones,Audio
+201,Televisions,TV and Video
+202,VCD & DVD,TV and Video
+203,Home Theater System,TV and Video
+205,Car Video,TV and Video
+301,Laptops,Computers
+303,Desktops,Computers
+304,Monitors,Computers
+305,Projectors & Screens,Computers
+306,"Printers, Scanners & Fax",Computers
+308,Computers Accessories,Computers
+401,Digital Cameras,Cameras and camcorders
+402,Digital SLR Cameras,Cameras and camcorders
+405,Camcorders,Cameras and camcorders
+406,Cameras & Camcorders Accessories,Cameras and camcorders
+501,Home & Office Phones,Cell phones
+503,Touch Screen Phones,Cell phones
+504,Smart phones & PDAs,Cell phones
+602,Movie DVD,"Music, Movies and Audio Books"
+701,Boxed Games,Games and Toys
+702,Download Games,Games and Toys
+801,Washers & Dryers,Home Appliances
+802,Refrigerators,Home Appliances
+803,Microwaves,Home Appliances
+804,Water Heaters,Home Appliances
+805,Coffee Machines,Home Appliances
+806,Lamps,Home Appliances
+807,Air Conditioners,Home Appliances
+808,Fans,Home Appliances
+505,Cell phones Accessories,Cell phones

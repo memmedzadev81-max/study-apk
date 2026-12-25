@@ -1,0 +1,11 @@
+# Video dərslərin siyahısı. Hər sətir bir videodur:
+#   Mövzu | Başlıq | Link | Dərsin nömrəsi (istəyə görə)
+#
+# Mövzular: Excel, SQL, Power BI, Python, Statistika, Layihələr, AI
+# Link: YouTube linki (video "Unlisted" ola bilər, "Private" olmaz) və ya https ilə başlayan .mp4 / .webm faylı
+# Dərsin nömrəsini yazsanız, video həmin dərsin səhifəsində də görünür.
+# "#" ilə başlayan sətirlər oxunmur. Faylı yadda saxlayıb səhifəni F5 ilə yeniləyin.
+#
+# Nümunə:
+#   Excel | Excel mühiti | https://youtu.be/VIDEONUN_KODU | 1
+

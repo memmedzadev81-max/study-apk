@@ -1,0 +1,50 @@
+1 ¦ 60 AZN-ə alıb 100 AZN-ə satırsınız. Marja? ¦ 40% ¦ 66.7% ¦ 60% ¦ Marja satış qiymətinə bölünür: 40 / 100. 66.7% isə əlavədir (markup). ¦ str(round((100-60)/100*100))+"%"
+1 ¦ Mənfəətli şirkət niyə pulsuz qala bilər? ¦ Müştərilər ödəməyib, xərclər isə gözləmir ¦ Mənfəət həmişə vergidən sonra sıfırlanır ¦ Mənfəət varsa, hesabda da həmişə pul olur ¦ Mənfəət kağız üzərindədir, pul axını isə hesabdadır.
+1 ¦ Mağazanın icarəsi hansı xərcdir? ¦ Sabit ¦ Dəyişən ¦ Maya dəyəri ¦ Satış sıfır olsa da, icarə ödənilir.
+1 ¦ Sabit xərc 6 000, qiymət 50, dəyişən xərc 30 AZN. Zərərsizlik neçə ədəddir? ¦ 300 ¦ 120 ¦ 200 ¦ 6 000 / (50 − 30). ¦ round(6000/(50-30))
+1 ¦ Orta çek 40 AZN, gündə 150 çek var. Gündəlik dövriyyə? ¦ 6000 AZN ¦ 3750 AZN ¦ 190 AZN ¦ Dövriyyə = çek sayı × orta çek. ¦ str(40*150)+" AZN"
+1 ¦ Telefon alana qab təklif etmək nədir? ¦ Çarpaz satış ¦ Upsell ¦ Topdan satış ¦ Daha bahalı telefon təklif etsəydiniz, upsell olardı.
+1 ¦ B2B nə deməkdir? ¦ Şirkət şirkətə satır ¦ Şirkət fərdi alıcıya satır ¦ Alıcı alıcıya satır ¦ Satış dövrü adətən uzun, müştəri sayı az olur.
+1 ¦ Reklama 1 000 AZN xərclədiniz, 4 000 AZN dövriyyə gəldi. ROAS? ¦ 4 ¦ 3 ¦ 0.25 ¦ Dövriyyədir, mənfəət deyil. Marja 20%-dirsə, bu reklam zərərlidir. ¦ round(4000/1000)
+1 ¦ 5 000 AZN marketinq xərci 100 yeni müştəri gətirib. CAC? ¦ 50 AZN ¦ 500 AZN ¦ 20 AZN ¦ Satış komandasının maaşını da əlavə etsəniz, tam CAC alınır. ¦ str(round(5000/100))+" AZN"
+1 ¦ Ayın əvvəlində 1 000 abunəçi var idi, 50-si getdi. Churn? ¦ 5% ¦ 50% ¦ 0.5% ¦ Məxrəc dövrün əvvəlindəki saydır, yeni gələnlər daxil deyil. ¦ str(round(50/1000*100))+"%"
+1 ¦ KPI-nin mütləq nəyi olmalıdır? ¦ Sahibi və hədəfi ¦ Rəngi ¦ Üç onluq rəqəmi ¦ Sahibi olmayan göstəricini heç kim düzəltmir.
+1 ¦ SWOT-da hansı ikisi şirkətin xaricindəndir? ¦ İmkanlar və təhdidlər ¦ Güclü və zəif tərəflər ¦ Hamısı ¦ Güclü və zəif tərəflər sizin özünüzdədir.
+1 ¦ MVP nə üçündür? ¦ Fərziyyəni ucuz yoxlamaq ¦ Tam məhsulu buraxmaq ¦ İnvestoru heyran etmək ¦ Ən bahalı səhv heç kimə lazım olmayan məhsulu tam qurmaqdır.
+1 ¦ Abunə modelində əsas gəlir göstəricisi? ¦ MRR ¦ CTR ¦ OTIF ¦ Yeni, artan, azalan və itən hissələrə ayırıb baxın.
+1 ¦ Anbarda mal bitib, müştəri gedib. Bu harada görünür? ¦ Satış hesabatında görünmür ¦ Qaytarmalar hesabatında görünür ¦ Dövriyyədə mənfi rəqəm kimi ¦ İtən tələbi anbar qalığı ilə birlikdə baxıb təxmin etmək olar.
+1 ¦ Dövriyyə artıb, xalis mənfəət azalıb. Mümkündür? ¦ Bəli, xərclər daha tez artıb ¦ Xeyr, dövriyyə artırsa, mənfəət də artır ¦ Yalnız hesabatda səhv olanda ¦ Endirim, bahalı reklam və ya maya dəyərinin artması buna gətirir.
+1 ¦ OKR-də “KR” necə olmalıdır? ¦ Rəqəmlə ölçülən nəticə ¦ Görüləcək iş siyahısı ¦ Şirkətin şüarı ¦ “Sayt hazırla” işdir, “konversiya 2%-dən 3%-ə” nəticədir.
+2 ¦ Marja 20%-dir. 10% endirim verdiniz. Eyni mənfəət üçün satış neçə dəfə artmalıdır? ¦ 2 dəfə ¦ 1.1 dəfə ¦ 1.5 dəfə ¦ 100-dən 20 qazanırdınız, indi 90-a satıb 10 qazanırsınız. ¦ str(round(20/(20-10)))+" dəfə"
+2 ¦ LTV 300, CAC 100 AZN. Nisbət nəyi deyir? ¦ Müştəri xərcini üç dəfə qaytarır ¦ Müştəri üç aydan sonra gedir ¦ Hər müştəridə 100 AZN zərər var ¦ Geri qayıtma müddətinə də baxın: üç il gözləmək pul axınına ağır gələ bilər.
+2 ¦ CAC 60 AZN, müştəridən aylıq mənfəət 10 AZN. Neçə aya qayıdır? ¦ 6 ¦ 10 ¦ 50 ¦ Müştərilər orta hesabla dörd ay qalırsa, bu biznes işləmir. ¦ round(60/10)
+2 ¦ Kassada 200 000 AZN var, ayda 20 000 azalır. Runway? ¦ 10 ay ¦ 20 ay ¦ 12 ay ¦ Yeni pul axtarışı aylarla çəkir, ona görə son aya saxlamayın. ¦ str(round(200000/20000))+" ay"
+2 ¦ NPS: 60% 9–10 verib, 25% 0–6 verib. Nəticə? ¦ 35 ¦ 60 ¦ 85 ¦ 7–8 verənlər neytral sayılır və çıxılmır. ¦ round(60-25)
+2 ¦ Aylıq churn 5%-dir. Müştəri orta hesabla neçə ay qalır (sadə təxmin)? ¦ 20 ¦ 5 ¦ 12 ¦ 1 / churn. Churn sabit qalırsa, bu təxmin işləyir. ¦ round(1/0.05)
+2 ¦ Dövriyyə 15% artıb, amma üç yeni filial açılıb. Hansı göstərici həqiqəti deyir? ¦ Eyni mağaza satışı (like-for-like) ¦ Bütün filialların ümumi dövriyyəsi ¦ Bir filiala düşən orta işçi sayı ¦ Köhnə filiallar azala, ümumi rəqəm isə arta bilər.
+2 ¦ Layihəyə 80 000 AZN xərclənib, satmayacağı aydındır. Bitirmək üçün 40 000 lazımdır. Qərar nəyə baxmalıdır? ¦ Yalnız gələcək 40 000-in gətirəcəyinə ¦ Artıq xərclənmiş 80 000-in itməməsinə ¦ Layihənin cəmi 120 000 AZN-lik xərcinə ¦ Batmış xərc qayıtmır, ona görə qərara təsir etməməlidir.
+2 ¦ Anbar dövriyyəsi 12-dən 6-ya düşüb. Nə deməkdir? ¦ Mal anbarda iki dəfə çox qalır ¦ Mal anbardan iki dəfə tez çıxır ¦ Anbardakı mal iki dəfə azalıb ¦ Pul anbarda yatır, malın köhnəlmə riski artır.
+2 ¦ Qiymət 5% artıb, satılan say 10% azalıb. Elastiklik təxminən? ¦ -2 ¦ -0.5 ¦ 2 ¦ −10% / 5%. Mütləq qiyməti 1-dən böyükdür, tələb həssasdır. ¦ round(-10/5)
+2 ¦ Həmin halda (qiymət +5%, say −10%) dövriyyə? ¦ Təxminən 5.5% azalıb ¦ Təxminən 5% artıb ¦ Təxminən 15% azalıb ¦ 1.05 × 0.90 = 0.945. ¦ "Təxminən "+str(round((1-1.05*0.9)*100,1))+"% azalıb"
+2 ¦ Bir müştəri dövriyyənizin 70%-ini verir. Əsas risk? ¦ O getsə, biznes dayana bilər ¦ Onun sifarişlərinə daha çox vergi düşür ¦ Qalan müştərilər daha baha alır ¦ Buna müştəri konsentrasiyası deyilir. İlk 5 müştərinin payını izləyin.
+2 ¦ Malların 20%-i dövriyyənin 80%-ini verir. ABC-də onlar hansıdır? ¦ A ¦ B ¦ C ¦ A qrupunda mal çatışmazlığı ən bahalı səhvdir.
+2 ¦ Müştəriyə 60 gün möhlət verirsiniz, təchizatçıya 15 gündə ödəyirsiniz. Nəticə? ¦ Aradakı 45 günü siz maliyyələşdirirsiniz ¦ Təchizatçı sizə 45 günlük pulsuz kredit verir ¦ Mənfəətiniz hər ay 45 günlük artır ¦ Tez böyüyən şirkətdə bu boşluq da böyüyür.
+2 ¦ Əməliyyat üçün “vaxtında 95%, tam 90%” yazılıb. OTIF nə qədər ola bilər? ¦ 85% ilə 90% arası ¦ 90% ilə 95% arası ¦ Dəqiq 92.5%, orta ¦ Hər iki şərt eyni sifarişdə ödənməlidir, ona görə 90%-dən çox ola bilməz.
+2 ¦ Bazar 10%, siz 6% böyümüsünüz. Payınız? ¦ Azalıb ¦ Artıb ¦ Dəyişməyib ¦ Böyümək kifayət deyil, bazarla müqayisə edin.
+2 ¦ Marketinq “bizim sayəmizdə 100 satış”, satış şöbəsi də “bizim sayəmizdə 100” deyir. Cəmi 120 satış var. Problem? ¦ Atribusiya qaydası razılaşdırılmayıb ¦ 80 satış bazaya yazılmayıb, data itib ¦ İki şöbədən biri rəqəmi qəsdən şişirdib ¦ Eyni satış iki dəfə sayılır. Əvvəl vahid qayda lazımdır.
+2 ¦ Yeni xətt açmaq mənfəəti 30 000 artırar, amma eyni pul başqa layihədə 45 000 gətirərdi. 45 000 nədir? ¦ Əldən verilən fayda ¦ Batmış (sunk) xərc ¦ Əlavə (marjinal) gəlir ¦ Hər “bəli” başqa variantlara “yox” deməkdir.
+2 ¦ “Müştərilərimiz 18–65 yaşlı hər kəsdir”. Nə çatmır? ¦ Hədəf auditoriya seçimi ¦ Daha geniş yaş aralığı ¦ Loqotip ¦ Hamıya danışan mesaj heç kimə toxunmur. Datada ən gəlirli seqmentdən başlayın.
+3 ¦ Marja 30%-dir. Qiyməti 10% qaldırsanız, satışın neçə faizini itirsəniz, mənfəət eyni qalar? ¦ 25% ¦ 10% ¦ 30% ¦ Ədədə düşən qazanc 30-dan 40-a qalxır: 1 − 30/40. ¦ str(round((1-30/40)*100))+"%"
+3 ¦ Hər sifarişdə 2 AZN itirirsiniz, “həcmlə qazanarıq” deyirlər. Bu nə vaxt düz ola bilər? ¦ Bir sifarişin xərci həcmlə azalırsa ¦ Reklam büdcəsi satışla birlikdə artırsa ¦ Hər sifarişdəki itki sabit qalırsa ¦ Əks halda böyümə zərəri böyüdür. Xərc əyrisini hesablayıb göstərin.
+3 ¦ İki dəfə çox reklam verdiniz, yeni müştərinin CAC-i 50-dən 80-ə qalxdı. Əlavə müştərilərin CAC-i? (100 idi, 150 oldu) ¦ 140 AZN ¦ 80 AZN ¦ 65 AZN ¦ Xərc 5 000-dən 12 000-ə qalxıb: 7 000 / 50. Orta rəqəm son xərclənən pulun baha olduğunu gizlədir. ¦ str(round((150*80-100*50)/50))+" AZN"
+3 ¦ Mənfəət planı 100, fakt 80. Say plan üzrədir, qiymət aşağıdır. Fərq hansı amildəndir? ¦ Qiymət ¦ Həcm ¦ Mövsüm ¦ Plan və fakt fərqini həcm, qiymət və xərc hissələrinə ayırmaq söhbəti konkretləşdirir.
+3 ¦ Bir mağaza zərərlə işləyir. Bağlamazdan əvvəl nəyi hesablayırsınız? ¦ Bağlananda hansı xərclərin yox olacağını ¦ Mağazanın keçən ilki dövriyyəsinin həcmini ¦ Mərkəzi ofis xərcindən ona düşən payı ¦ Mərkəzi ofisin ona bölünən xərci qalacaq. Mağaza öz birbaşa xərcini örtürsə, bağlamaq zərəri artıra bilər.
+3 ¦ İcarə müqaviləsi: 1 000 AZN sabit və ya dövriyyənin 5%-i. Hansı dövriyyədə bərabərdir? ¦ 20000 AZN ¦ 5000 AZN ¦ 50000 AZN ¦ 1 000 / 0.05. Dövriyyə bundan aşağı gözlənilirsə, faizli variant ucuzdur. ¦ str(round(1000/0.05))+" AZN"
+3 ¦ 10 000 AZN bu gün, yoxsa bir ildən sonra 10 800? Pulunuz ildə 10% gətirə bilir. ¦ Bu gün 10 000 ¦ Bir ildən sonra 10 800 ¦ Fərq yoxdur ¦ 10 000 bir ilə 11 000 olar.
+3 ¦ Marketplace-də alıcı çox, satıcı azdır. Birinci nəyə pul xərclənməlidir? ¦ Satıcı cəlb etməyə ¦ Daha çox alıcıya ¦ Hər ikisinə bərabər ¦ İki tərəfli bazarda çatışmayan tərəf böyüməni saxlayır.
+3 ¦ Müştəri itkisi 5%-dən 4%-ə düşüb. Orta qalma müddəti (1 / churn) neçə faiz artıb? ¦ 25% ¦ 1% ¦ 20% ¦ 20 aydan 25 aya. Kiçik görünən dəyişiklik LTV-yə böyük təsir edir. ¦ str(round((25/20-1)*100))+"%"
+3 ¦ Satıcılara dövriyyəyə görə bonus verirsiniz. Gözlənilən yan təsir? ¦ Böyük endirimlər, marjanın azalması ¦ Satıcıların az endirim edib baha satması ¦ Çek sayının və dövriyyənin azalması ¦ Bonusu ümumi mənfəətə bağlamaq davranışı dəyişir.
+3 ¦ Yeni məhsul 100 000 gətirib, amma köhnə məhsul 60 000 azalıb. Real artım? ¦ 40000 AZN ¦ 100000 AZN ¦ 160000 AZN ¦ Buna kannibalizasiya deyilir. Marjaları da müqayisə edin. ¦ str(100000-60000)+" AZN"
+3 ¦ Yeni bazarın həcmini hesablayırsınız. Hansı yol daha etibarlıdır? ¦ Müştəri sayı × alış tezliyi × qiymət ¦ “Böyük bazarın cəmi 1%-ni alsaq” hesabı ¦ Ən böyük rəqibin reklam büdcəsinin iki misli ¦ 1%-in haradan gələcəyini heç kim izah edə bilmir.
+3 ¦ Hesabat: “Müştərilərin 80%-i bizdən razıdır”. Direktorun ən faydalı sualı? ¦ Narazı 20% dövriyyənin nə qədərini verir? ¦ Bu göstəricini nə vaxt 90%-ə çatdıracağıq? ¦ Anketi hansı şöbə və hansı proqramla hazırlayıb? ¦ Az adam, amma ən böyük müştərilər ola bilər.
+3 ¦ İki layihə: A ehtimal 50% ilə 100 000, B ehtimal 90% ilə 50 000 gətirir. Xərc eynidir. Gözlənilən dəyərə görə? ¦ A bir az yüksəkdir ¦ B yüksəkdir, ehtimalı çoxdur ¦ Bərabərdir, xərc eynidir ¦ 50 000 və 45 000. Şirkət uğursuzluğa dözə bilmirsə, B yenə də ağıllı seçim ola bilər.

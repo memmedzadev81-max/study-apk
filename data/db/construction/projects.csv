@@ -1,0 +1,49 @@
+project_id,name,project_type,client_id,manager_id,city,contract_value,started_on,planned_end,actual_end,status
+1,Yaşayış kompleksi 1,residential,19,12,Bakı,8732400,2023-04-20,2024-08-19,2024-09-30,finished
+2,Məktəb 2,school,9,1,Bakı,3636600,2025-01-13,2025-11-22,2026-01-24,finished
+3,Yaşayış kompleksi 3,residential,16,10,Gəncə,8504400,2024-03-02,2025-07-19,2025-07-26,finished
+4,Məktəb 4,school,31,7,Naxçıvan,4286400,2025-03-16,2025-12-21,2026-01-16,finished
+5,Yaşayış kompleksi 5,residential,29,8,Naxçıvan,7113600,2025-11-20,2027-06-17,,active
+6,Anbar 6,warehouse,18,12,Quba,2736000,2025-08-02,2026-04-11,2026-04-28,finished
+7,Ofis binası 7,office,25,7,Sumqayıt,6771600,2024-04-27,2025-08-10,2025-09-02,finished
+8,Yaşayış kompleksi 8,residential,26,3,Bakı,13326600,2024-07-09,2026-02-11,2026-07-11,finished
+9,Məktəb 9,school,2,8,Sumqayıt,3853200,2023-09-29,2024-07-10,2024-07-31,finished
+10,Ofis binası 10,office,6,12,Gəncə,7968600,2023-07-17,2024-10-23,2025-01-09,finished
+11,Anbar 11,warehouse,1,1,Bakı,3408600,2024-11-21,2025-08-12,2025-10-09,finished
+12,Məktəb 12,school,22,3,Bakı,3306000,2025-03-30,2026-04-14,2026-07-10,finished
+13,Yol 13,road,29,8,Lənkəran,9199800,2024-04-01,2025-06-09,2025-07-10,finished
+14,Yol 14,road,31,4,Bakı,19562400,2026-04-27,2027-10-14,,active
+15,Yaşayış kompleksi 15,residential,21,12,Sumqayıt,9758400,2025-05-04,2026-11-05,2026-11-23,finished
+16,Anbar 16,warehouse,26,4,Gəncə,2314200,2025-11-16,2026-08-27,2026-10-20,finished
+17,Yaşayış kompleksi 17,residential,32,2,Bakı,11377200,2025-03-10,2026-10-23,,active
+18,Yaşayış kompleksi 18,residential,19,6,Bakı,8025600,2023-09-17,2025-04-28,2025-05-21,finished
+19,Anbar 19,warehouse,9,5,Sumqayıt,2713200,2025-12-03,2026-07-08,2026-08-03,finished
+20,Yaşayış kompleksi 20,residential,29,1,Gəncə,11457000,2025-03-18,2026-07-02,2026-10-10,finished
+21,Ofis binası 21,office,30,13,Bakı,10180200,2025-04-11,2026-08-02,2026-09-14,finished
+22,Məktəb 22,school,15,9,Bakı,5654400,2023-03-23,2024-01-30,2024-02-13,finished
+23,Yaşayış kompleksi 23,residential,1,3,Bakı,10168800,2024-03-16,2025-09-09,2026-01-07,finished
+24,Məktəb 24,school,20,7,Bakı,2690400,2026-02-01,2027-02-20,,active
+25,Yaşayış kompleksi 25,residential,30,10,Şəki,7706400,2024-12-03,2026-08-28,2026-11-14,finished
+26,Yol 26,road,19,7,Sumqayıt,9564600,2023-05-21,2024-08-04,2024-09-13,finished
+27,Ofis binası 27,office,18,9,Bakı,8162400,2025-05-21,2026-05-18,2026-05-18,finished
+28,Yaşayış kompleksi 28,residential,12,14,Naxçıvan,10989600,2024-03-20,2025-05-30,2025-06-09,finished
+29,Ofis binası 29,office,32,9,Quba,4833600,2025-03-16,2026-04-06,2026-04-17,finished
+30,Yaşayış kompleksi 30,residential,17,3,Bakı,15367200,2023-12-31,2025-03-08,2025-06-25,finished
+31,Yol 31,road,23,13,Bakı,10875600,2023-08-31,2024-09-18,2024-12-22,finished
+32,Yol 32,road,27,14,Naxçıvan,14238600,2024-05-17,2025-11-07,2025-12-26,finished
+33,Ofis binası 33,office,27,5,Quba,7615200,2024-11-20,2026-03-31,2026-06-02,finished
+34,Məktəb 34,school,21,13,Lənkəran,3967200,2023-08-06,2024-07-21,2024-07-30,finished
+35,Yol 35,road,30,11,Bakı,9576000,2023-07-12,2024-09-13,2024-10-29,finished
+36,Yol 36,road,12,14,Gəncə,17088600,2025-12-20,2027-04-09,,active
+37,Yaşayış kompleksi 37,residential,6,2,Bakı,11468400,2024-05-06,2025-08-04,2025-11-25,finished
+38,Yaşayış kompleksi 38,residential,19,5,Şəki,7581000,2024-08-16,2026-03-17,2026-04-18,finished
+39,Anbar 39,warehouse,6,8,Gəncə,3226200,2025-08-20,2026-03-16,2026-04-02,finished
+40,Ofis binası 40,office,14,11,Bakı,4924800,2023-09-22,2024-10-28,2024-11-03,finished
+41,Yaşayış kompleksi 41,residential,14,9,Şəki,7888800,2025-02-04,2026-05-03,2026-06-11,finished
+42,Ofis binası 42,office,16,5,Bakı,10077600,2024-01-30,2025-02-25,2025-03-14,finished
+43,Yaşayış kompleksi 43,residential,3,7,Bakı,6828600,2025-06-06,2027-02-28,,active
+44,Yaşayış kompleksi 44,residential,24,12,Sumqayıt,14044800,2023-06-28,2024-09-16,2024-10-09,finished
+45,Məktəb 45,school,11,7,Şəki,5563200,2026-04-10,2027-01-16,,active
+46,Yol 46,road,1,12,Şəki,8299200,2025-09-20,2026-12-24,,active
+47,Yaşayış kompleksi 47,residential,2,12,Sumqayıt,7387200,2023-08-04,2024-10-23,2024-12-08,finished
+48,Yol 48,road,20,11,Gəncə,12825000,2024-05-20,2025-06-09,2025-08-03,finished

@@ -1,0 +1,158 @@
+@15
+S: Mağaza bütün məlumatı bir Excel vərəqində saxlayır: hər satışda müştərinin adı və telefonu təkrar yazılır. Müştəri nömrəsini dəyişəndə nə olur?
+T: musteri: musteri_id|ad|telefon;1|Aysel|050-111;2|Orxan|055-222
+T: sifaris: sifaris_id|musteri_id|mebleg;10|1|80;11|1|40;12|2|60
+A: Məlumatı iki cədvələ bölürük: müştəri bir dəfə yazılır, sifarişdə yalnız onun nömrəsi qalır.
+A: `musteri_id` müştəri cədvəlində primary key, sifariş cədvəlində foreign key-dir.
+A: Ad lazım olanda iki cədvəli bu nömrə ilə birləşdiririk.
+K sql: SELECT s.sifaris_id, m.ad, m.telefon, s.mebleg¶FROM sifaris s¶JOIN musteri m ON m.musteri_id = s.musteri_id¶ORDER BY s.sifaris_id;
+R: sifaris_id|ad|telefon|mebleg;10|Aysel|050-111|80;11|Aysel|050-111|40;12|Orxan|055-222|60
+N: Aysel nömrəsini dəyişsə, bir sətir düzəlir və hər iki sifarişdə yeni nömrə görünür.
+Y: Eyni məlumat iki yerdə yazılanda gec-tez fərqlənir: birini düzəldirsiniz, o birini unudursunuz. Bazanın əsas fikri hər faktı bir yerdə saxlamaqdır.
+Y: Foreign key həm də qoruyucudur. Olmayan 99 nömrəli müştəriyə sifariş yazmaq istəsəniz, baza icazə vermir. Excel-də belə səhv sakitcə qalar və ay sonunda "bu sifariş kimindir?" sualı yaranardı. Ada görə bağlamaq isə olmaz: iki Aysel ola bilər.
+@16
+S: Marketinq "müştərilərin gəldiyi şəhərlərin siyahısını" istəyir, menecer isə "10% endirimlə qiymətləri". Hər ikisi SELECT-dir.
+T: sifaris: id|seher|mebleg;1|Bakı|200;2|Gəncə|150;3|Bakı|50
+A: Birinci sual üçün yalnız `seher` sütunu lazımdır, təkrarları DISTINCT çıxarır.
+A: İkinci sualda yeni sütun hesablayırıq və ona AS ilə aydın ad veririk.
+A: Mənbə cədvəl dəyişmir: endirim yalnız nəticədə görünür.
+K sql: SELECT id, mebleg, mebleg * 0.9 AS endirimli¶FROM sifaris¶ORDER BY id;
+R: id|mebleg|endirimli;1|200|180.0;2|150|135.0;3|50|45.0
+N: Şəhər siyahısı üçün `SELECT DISTINCT seher FROM sifaris` iki sətir verərdi: Bakı və Gəncə.
+Y: `SELECT` datanı dəyişmir, ona baxır. Bu, analitik üçün rahatlıqdır: istədiyiniz qədər sınaq edin, heç nə pozulmur. Dəyişən əmrlər ayrıdır: UPDATE, INSERT, DELETE.
+Y: Niyə `SELECT *` yalnız tanışlıq üçündür? Birincisi, on lazımsız sütunu da gətirir və böyük cədvəldə yavaşdır. İkincisi, sabah cədvələ yeni sütun əlavə olunanda sizin hesabatın quruluşu da dəyişir. Lazım olan sütunların adını yazmaq hesabatı sabit edir və oxuyana nə istədiyinizi göstərir.
+@17
+S: Tapşırıq: "Bakı və Gəncədən 100 manatdan böyük sifarişləri ver". Sorğu işlədi, amma nəticədə 40 manatlıq sifariş də var.
+T: sifaris: id|seher|mebleg;1|Bakı|40;2|Bakı|300;3|Gəncə|250;4|Gəncə|60;5|Şəki|500
+A: Səhv variant: `seher = 'Bakı' OR seher = 'Gəncə' AND mebleg > 100`. AND əvvəl işləyir, ona görə məbləğ şərti yalnız Gəncəyə aid olur.
+A: Şəhər şərtlərini mötərizəyə alırıq və ya IN yazırıq.
+A: Nəticədə ən kiçik məbləğə baxırıq: 100-dən böyük olmalıdır.
+K sql: SELECT id, seher, mebleg¶FROM sifaris¶WHERE seher IN ('Bakı', 'Gəncə')¶  AND mebleg > 100¶ORDER BY id;
+R: id|seher|mebleg;2|Bakı|300;3|Gəncə|250
+N: İki sətir qaldı. Səhv variantda 1 nömrəli sifariş (40 AZN) də gələrdi, çünki "Bakı" şərti təkbaşına doğru idi.
+Y: `AND` vurmaya, `OR` toplamaya bənzəyir: 2 + 3 × 4 yazanda da əvvəl vurma işləyir. Mötərizə hər iki halda niyyətinizi açıq göstərir. Baza səhvinizi bilmir, çünki sorğu qrammatik cəhətdən düzgündür.
+Y: NULL olan sətirlər isə heç bir müqayisədən keçmir. Məbləği boş sifariş nə `> 100`, nə də `<= 100` şərtinə düşür. İki hissəni toplayanda ümumi sayı almırsınızsa, səbəb çox vaxt budur. Belə sətirləri ayrıca `IS NULL` ilə sayın.
+@18
+S: Rəhbər "satış necədir?" soruşur. Beş sifariş var, birinin statusu yazılmayıb.
+T: sifaris: id|region|mebleg|status;1|Bakı|200|paid;2|Gəncə|100|paid;3|Bakı|400|;4|Gəncə|50|new;5|Bakı|300|paid
+A: Region üzrə bölürük: GROUP BY region.
+A: Hər regionda say, cəm və orta hesablayırıq.
+A: COUNT(status) ilə COUNT(*) fərqindən boş statusların sayını görürük.
+K sql: SELECT region, COUNT(*) AS say, COUNT(status) AS statuslu,¶       SUM(mebleg) AS cem, ROUND(AVG(mebleg), 1) AS orta¶FROM sifaris¶GROUP BY region¶ORDER BY cem DESC;
+R: region|say|statuslu|cem|orta;Bakı|3|2|900|300.0;Gəncə|2|2|150|75.0
+N: Bakıda 3 sifariş, 900 AZN. 3 ilə 2-nin fərqi o deməkdir ki, bir sifarişin statusu yazılmayıb.
+Y: Aqreqat çox sətri bir rəqəmə sıxır. `GROUP BY` yazanda baza sətirləri qutulara yığır və hər qutudan bir sətir çıxarır. Ona görə SELECT-də `id` yazmaq olmaz: Bakı qutusunda üç fərqli id var, baza hansını göstərsin?
+Y: Sırasız nəticəyə arxalanmayın. `ORDER BY` yazmasanız, baza sətirləri istədiyi sıra ilə verir və bu gün gördüyünüz sıra sabah dəyişə bilər. "Ən böyük beş" kimi suallarda ORDER BY mütləqdir, çünki LIMIT yalnız ilk sətirləri götürür.
+@19
+S: "Ən azı iki ödənilmiş sifarişi olan müştəriləri tap." Burada iki şərt var və onlar fərqli yerə yazılır.
+T: sifaris: musteri|status|mebleg;Aysel|paid|100;Aysel|paid|50;Orxan|paid|300;Orxan|new|80;Leyla|new|20;Leyla|new|30
+A: "Ödənilmiş" bir sətrin xüsusiyyətidir, WHERE-ə gedir.
+A: "Ən azı iki" qrupun xüsusiyyətidir, qruplaşdırandan sonra bilinir, HAVING-ə gedir.
+A: Yoxlama: Orxanın iki sifarişi var, amma yalnız biri ödənilib. Nəticəyə düşməməlidir.
+K sql: SELECT musteri, COUNT(*) AS say, SUM(mebleg) AS cem¶FROM sifaris¶WHERE status = 'paid'¶GROUP BY musteri¶HAVING COUNT(*) >= 2;
+R: musteri|say|cem;Aysel|2|150
+N: Yalnız Aysel uyğundur. WHERE-i unutsaydıq, Orxan və Leyla da siyahıya düşərdi.
+Y: Bazanın iş sırasını təsəvvür edin: əvvəl sətirləri süzür (WHERE), sonra qutulara yığır (GROUP BY), sonra qutuları süzür (HAVING). WHERE işləyəndə hələ heç bir qutu yoxdur, ona görə orada COUNT yazmaq mümkün deyil.
+Y: `status = 'paid'` şərtini HAVING-də yazmaq olarmı? Status qruplaşdırılmayıbsa, xəta alarsınız. Ümumi qayda sadədir: sualı bir sətrə baxıb cavablandıra bilirsinizsə, WHERE; bir neçə sətrə baxmaq lazımdırsa, HAVING.
+@20
+S: Üç müştərimiz var. Rəhbər "hər müştərinin satışını" istəyir. INNER JOIN iki nəfər göstərir. Üçüncü hanı?
+T: musteri: id|ad;1|Aysel;2|Orxan;3|Leyla
+T: sifaris: sifaris_id|musteri_id|mebleg;10|1|100;11|1|50;12|2|70
+A: "Hər müştəri" sözü əsas cədvəlin müştəri olduğunu deyir. O, solda durmalıdır.
+A: LEFT JOIN Leylanı da saxlayır, sifariş tərəfi isə NULL olur.
+A: Sayda COUNT(*) yox, COUNT(s.sifaris_id) yazırıq. COUNT(*) Leylaya 1 yazardı, çünki sətir var.
+K sql: SELECT m.ad, COUNT(s.sifaris_id) AS say, COALESCE(SUM(s.mebleg), 0) AS cem¶FROM musteri m¶LEFT JOIN sifaris s ON s.musteri_id = m.id¶GROUP BY m.ad¶ORDER BY cem DESC;
+R: ad|say|cem;Aysel|2|150;Orxan|1|70;Leyla|0|0
+N: Leyla heç nə almayıb. Bu da cavabdır: ona xatırlatma göndərmək olar.
+Y: INNER JOIN "hər iki cədvəldə olanlar" deməkdir. Heç nə almayan müştəri sifariş cədvəlində yoxdur, ona görə səssizcə çıxır. Analitik üçün isə "almayanlar" bəzən ən maraqlı qrupdur.
+Y: Tapılmayanları axtarmaq üçün faydalı üsul var: LEFT JOIN edin və `WHERE s.sifaris_id IS NULL` yazın. Bu şərt yalnız cütü olmayanları saxlayır. Amma sağ cədvələ başqa şərt, məsələn, `s.mebleg > 50` yazsanız, NULL sətirlər düşür və LEFT JOIN-un mənası itir. Belə şərti ON hissəsinə qoyun.
+@21
+S: "Kateqoriyalar üzrə satış" lazımdır. Məbləğ sifarişdə, kateqoriya adı iki cədvəl uzaqdadır.
+T: sifaris: sid|mehsul_id|mebleg;1|7|300;2|8|40;3|7|200
+T: mehsul: mehsul_id|ad|kat_id;7|Masa|1;8|Lampa|2;9|Şam|2
+T: kat: kat_id|ad;1|Mebel;2|İşıq
+A: Yolu çəkirik: sifaris → mehsul → kat. Hər ox bir JOIN-dir.
+A: Birinci JOIN-dan sonra sətir sayı 3 qalmalıdır. Qaldı, deməli, açar təkrarlanmır.
+A: İki cədvəldə `ad` sütunu var, ona görə k.ad yazırıq.
+K sql: SELECT k.ad AS kateqoriya, COUNT(*) AS say, SUM(s.mebleg) AS satis¶FROM sifaris s¶JOIN mehsul m ON m.mehsul_id = s.mehsul_id¶JOIN kat k ON k.kat_id = m.kat_id¶GROUP BY k.ad¶ORDER BY satis DESC;
+R: kateqoriya|say|satis;Mebel|2|500;İşıq|1|40
+N: Cəm 540-dır, sifariş cədvəlinin cəmi də 540. JOIN heç nə itirməyib və çoxaltmayıb.
+Y: Hər JOIN iki risk gətirir: uyğunu olmayan sətir itə, açarı təkrar olan sətir çoxala bilər. Beş cədvəli birdən birləşdirəndə səhvin hansı addımda olduğunu tapmaq çətindir. Bir-bir əlavə edib sayı yoxlamaq isə hər addımı təsdiqləyir.
+Y: Qısa adlar (s, m, k) yalnız yazını qısaltmaq üçün deyil. Onlar sütunun haradan gəldiyini göstərir. Altı ay sonra sorğunu açanda `ad` yazısı heç nə demir, `k.ad` isə dərhal kateqoriya olduğunu bildirir.
+@22
+S: Sifarişləri "kiçik", "orta", "böyük" qruplarına bölürük. Birinin məbləği məlum deyil və o, "böyük" qrupuna düşüb.
+T: sifaris: id|mebleg;1|40;2|250;3|;4|900
+A: Birinci şərt boş dəyəri tutmalıdır, yoxsa o, ELSE-ə düşəcək.
+A: Sonra sərhədləri kiçikdən böyüyə yazırıq. İlk uyğun gələn şərt götürülür.
+A: Hər qrupu sayırıq, cəm 4 olmalıdır.
+K sql: SELECT id,¶       CASE WHEN mebleg IS NULL THEN 'məlum deyil'¶            WHEN mebleg < 100 THEN 'kiçik'¶            WHEN mebleg < 500 THEN 'orta'¶            ELSE 'böyük' END AS qrup¶FROM sifaris¶ORDER BY id;
+R: id|qrup;1|kiçik;2|orta;3|məlum deyil;4|böyük
+N: Üçüncü sifariş indi öz yerindədir. İlk sətir olmasaydı, "böyük" sayılacaqdı.
+Y: NULL ilə müqayisənin cavabı nə "hə", nə "yox"dur, "bilinmir"dir. CASE isə yalnız "hə" olan şərti götürür. Ona görə NULL bütün şərtlərdən keçib axırdakı ELSE-ə çatır.
+Y: Eyni məntiq riyaziyyatda da işləyir: `100 + NULL` yenə NULL-dur. Hesabda boş yerə 0 lazımdırsa, `COALESCE(mebleg, 0)` yazın, amma əvvəl özünüzə sual verin: bu boşluq həqiqətən sıfırdırmı? Endirim yazılmayıbsa, 0 düzgündür. Qiymət yazılmayıbsa, 0 yalandır. Qaydanı siz seçirsiniz və hesabatda qeyd edirsiniz.
+@23
+S: İki ilin satışını ay üzrə istəyirik. EXTRACT ilə yazılan hesabatda noyabr həm 2025, həm 2026-cı ili toplayıb.
+T: satis: tarix|mebleg;2025-11-03|100;2026-11-10|300;2026-11-25|50;2026-12-01|80
+A: Yalnız ayın nömrəsi ilə qruplaşdırsaq, 11-ci ay 450 AZN olar: iki il qarışır.
+A: DATE_TRUNC tarixi ayın birinə endirir və ili saxlayır.
+A: Nəticəni tarixə çeviririk ki, saat hissəsi görünməsin.
+K sql: SELECT DATE_TRUNC('month', tarix)::date AS ay, SUM(mebleg) AS cem¶FROM satis¶GROUP BY 1¶ORDER BY 1;
+R: ay|cem;2025-11-01|100;2026-11-01|350;2026-12-01|80
+N: Noyabr satışı bir ildə 100-dən 350-yə qalxıb. EXTRACT variantında bu artım görünməzdi.
+Y: Ayın nömrəsi iki fərqli suala cavab verir. "Hansı ay daha yaxşı satır?" mövsüm sualıdır, orada EXTRACT düzgündür. "Satış zamanla necə dəyişir?" isə trend sualıdır, orada il də lazımdır. Funksiyanı seçməzdən əvvəl hansı sual olduğunu müəyyən edin.
+Y: Mətn tərəfdə də eyni diqqət lazımdır. "Bakı" və "Bakı " baza üçün iki şəhərdir. `TRIM(seher)` ilə qruplaşdırın və sonda DISTINCT ilə qalan variantlara baxın. Funksiyaların adı bazadan bazaya dəyişir: burada yazılanlar PostgreSQL üçündür, MySQL-də DATE_FORMAT işlədilir.
+@24
+S: "Orta sifarişdən böyük olan sifarişləri göstər." Ortanı bilmədən süzgəc qurmaq olmur, deməli, iş iki addımdır.
+T: sifaris: id|mebleg;1|100;2|200;3|600;4|300
+A: Birinci addım: ortanı tapırıq. (100 + 200 + 600 + 300) / 4 = 300.
+A: İkinci addım: hər sifarişi bu rəqəmlə müqayisə edirik.
+A: Birinci addıma CTE ilə ad veririk ki, sorğu oxunsun.
+K sql: WITH o AS (¶    SELECT AVG(mebleg) AS orta FROM sifaris¶)¶SELECT s.id, s.mebleg, ROUND(s.mebleg - o.orta) AS ferq¶FROM sifaris s CROSS JOIN o¶WHERE s.mebleg > o.orta;
+R: id|mebleg|ferq;3|600|300
+N: Yalnız bir sifariş ortadan böyükdür. 300-lük sifariş ortaya bərabərdir, "böyük" deyil.
+Y: `WHERE mebleg > AVG(mebleg)` yazmaq təbii görünür, amma baza xəta verir. WHERE bir sətrə baxır, orta isə bütün sətirlərdən alınır. Hesabı əvvəl bitirib nəticəni hazır rəqəm kimi vermək lazımdır.
+Y: Eyni işi subquery ilə də görmək olar: `WHERE mebleg > (SELECT AVG(mebleg) FROM sifaris)`. Kiçik sorğuda bu, qısadır. Üç-dörd mərhələ olanda isə iç-içə mötərizələr oxunmur. CTE hər mərhələyə ad verir və siz hər birini ayrıca işlədib yoxlaya bilirsiniz. Seçimi sürət yox, oxunaqlılıq müəyyən edir.
+@25
+S: Hər müştərinin son sifarişini tapmaq lazımdır. GROUP BY son tarixi verir, amma həmin sifarişin məbləğini yox.
+T: sifaris: musteri|tarix|mebleg;Aysel|2026-10-01|100;Aysel|2026-11-05|40;Orxan|2026-09-12|70;Orxan|2026-11-20|90;Orxan|2026-11-01|10
+A: Sətirləri müştərilərə bölürük (PARTITION BY), hər bölmədə təzədən köhnəyə nömrələyirik.
+A: 1 nömrəli sətir həmin müştərinin son sifarişidir.
+A: Window nəticəsini WHERE-də birbaşa işlətmək olmur, əvvəl CTE-yə salırıq.
+K sql: WITH n AS (¶    SELECT *, ROW_NUMBER() OVER (PARTITION BY musteri ORDER BY tarix DESC) AS sira¶    FROM sifaris¶)¶SELECT musteri, tarix, mebleg¶FROM n¶WHERE sira = 1¶ORDER BY musteri;
+R: musteri|tarix|mebleg;Aysel|2026-11-05|40;Orxan|2026-11-20|90
+N: Hər müştəridən bir sətir qaldı və bütün sütunlar əlimizdədir.
+Y: GROUP BY qutudakı sətirləri əzib bir sətir edir, ona görə məbləğin hansı sifarişə aid olduğu itir. `MAX(tarix)` və `MAX(mebleg)` yazsanız, fərqli sifarişlərin rəqəmləri yan-yana düşər: Aysel üçün 5 noyabr və 100 AZN. Belə sifariş isə olmayıb.
+Y: Window funksiyası sətirləri əzmir, yanına yazır. Ona görə "hər qrupda birinci", "əvvəlki aydan fərq", "yığılan cəm" kimi suallar üçün yaranıb. `ORDER BY` pəncərənin içində sıranı müəyyən edir. İki sifariş eyni gündədirsə, sıraya ikinci sütun da əlavə edin, yoxsa hansının birinci olacağı təsadüfə qalar.
+@26
+S: Gəncə sifarişlərinin statusunu "paid" etmək lazımdır. Səhv etsək, bütün cədvəl dəyişəcək. Addımları təhlükəsiz qururuq.
+T: sifaris: id|seher|status;1|Bakı|new;2|Gəncə|new;3|Gəncə|new;4|Şəki|new
+A: Əvvəl eyni şərtlə SELECT: neçə sətir dəyişəcək? İki.
+A: BEGIN ilə əməliyyat açırıq, UPDATE edirik. Baza "UPDATE 2" yazmalıdır.
+A: Nəticəyə baxırıq. Düzdürsə COMMIT, şübhə varsa ROLLBACK.
+K sql: SELECT COUNT(*) AS deyisecek,¶       (SELECT COUNT(*) FROM sifaris) AS hamisi¶FROM sifaris¶WHERE seher = 'Gəncə';
+R: deyisecek|hamisi;2|4
+N: Sonra `BEGIN; UPDATE sifaris SET status = 'paid' WHERE seher = 'Gəncə';` yazırıq. "UPDATE 4" görsəydik, WHERE-i unutduğumuzu anlayıb ROLLBACK edərdik.
+Y: Excel-də Ctrl+Z var, bazada isə COMMIT-dən sonra geri düyməsi yoxdur. `BEGIN` müvəqqəti qaralama açır: dəyişikliyi yalnız siz görürsünüz, COMMIT yazana qədər başqaları köhnə datanı oxuyur.
+Y: SELECT ilə başlamağın ikinci faydası sayı əvvəlcədən bilməkdir. Gözlədiyiniz rəqəm 2, bazanın cavabı 4-dürsə, səhvi dəyişiklik qalıcı olmamış tutursunuz. Çox şirkətdə analitikə yalnız oxumaq icazəsi verilir. Bu, inamsızlıq deyil, eyni qoruma fikridir.
+@27
+S: İki hesabat fərqli "noyabr satışı" göstərir: 700 və 1 000 AZN. İkisi də səhvsiz işləyən sorğudandır.
+T: sifaris: id|tarix|status|mebleg;1|2026-11-02|paid|400;2|2026-11-15|paid|300;3|2026-11-20|cancelled|300;4|2026-10-30|paid|250
+A: Tərif: "satış" nədir? Rəhbərlə razılaşdıq: noyabrda verilmiş və ödənilmiş sifarişlər.
+A: Sorğuda hər iki rəqəmi yan-yana çıxarırıq ki, fərqin səbəbi görünsün.
+A: Yoxlama: hamısı minus ödənilən ləğv olunana bərabərdirmi? 1 000 − 700 = 300.
+K sql: SELECT SUM(mebleg) AS hamisi,¶       SUM(mebleg) FILTER (WHERE status = 'paid') AS odenilen,¶       SUM(mebleg) FILTER (WHERE status = 'cancelled') AS legv¶FROM sifaris¶WHERE tarix >= '2026-11-01' AND tarix < '2026-12-01';
+R: hamisi|odenilen|legv;1000|700|300
+N: Fərq ləğv olunan bir sifarişdir. Hesabata yazırıq: "Satış = ödənilmiş sifarişlər".
+Y: SQL suala dəqiq cavab verir, amma hansı sualı verdiyinizi yoxlamır. Eyni söz satış şöbəsi üçün "sifariş verildi", maliyyə üçün "pul gəldi" deməkdir. Tərifi sorğudan əvvəl bir cümlə ilə yazmaq mübahisələrin çoxunu bağlayır.
+Y: Eyni şərt bir neçə sorğuda təkrarlanırsa, onu bir yerdə saxlayın: CTE-də və ya VIEW-da. Onda tərif dəyişəndə bir sətir düzəlir. Hər sorğuda ayrıca yazsanız, biri mütləq köhnə qalacaq və iki hesabat yenə tutuşmayacaq.
+@28
+S: Sorğu 40 saniyə çəkir. İçində `WHERE EXTRACT(YEAR FROM tarix) = 2026` var, tarix sütununda isə indeks mövcuddur.
+T: satis: id|tarix|mebleg;1|2025-12-31|100;2|2026-01-01|200;3|2026-12-31|300;4|2027-01-01|400
+A: Funksiya hər sətrin tarixini dəyişir, indeks isə dəyişməmiş tarixlərə görə qurulub. Baza onu işlədə bilmir.
+A: Şərti aralığa çeviririk: 1 yanvardan növbəti 1 yanvara qədər.
+A: Sürətdən əvvəl nəticəni yoxlayırıq: iki variant eyni sətirləri verməlidir.
+K sql: SELECT COUNT(*) AS aralıq,¶       (SELECT COUNT(*) FROM satis WHERE EXTRACT(YEAR FROM tarix) = 2026) AS funksiya¶FROM satis¶WHERE tarix >= '2026-01-01' AND tarix < '2027-01-01';
+R: aralıq|funksiya;2|2
+N: Hər iki variant 2 sətir verir, sərhəd günləri də düz düşür. İndi yeni variantı arxayın işlətmək olar.
+Y: İndeks telefon kitabçası kimidir: soyada görə düzülüb. "Əliyev" axtarmaq asandır, "soyadının üçüncü hərfi i olan" axtarmaq üçün isə bütün kitabı oxumaq lazımdır. Sütunu funksiyaya salmaq məhz bunu edir.
+Y: İndeks pulsuz deyil. Hər yeni sətir yazılanda indeks də yenilənir və diskdə yer tutur. Ona görə hər sütuna yox, tez-tez axtarılan sütunlara qoyulur. Sürətləndirmədən əvvəl `EXPLAIN` ilə bazanın nə etdiyinə baxın: problem bəzən indeksdə yox, lazımsız JOIN-dadır. Qayda dəyişmir: əvvəl düzgün, sonra sürətli.

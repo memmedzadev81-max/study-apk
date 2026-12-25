@@ -1,0 +1,83 @@
+@58
+S: Anketdə dörd sütun var: müştəri nömrəsi, region, məmnunluq (1–5) və xərclənən məbləğ. Hamısından orta götürmək olarmı?
+A: Müştəri nömrəsi addır, sadəcə rəqəmlə yazılıb. Ortası mənasızdır.
+A: Region nominaldır: yalnız sayırıq, ən çox rast gələni deyirik.
+A: Məmnunluq ordinaldır: sırası var, amma 4 ilə 5 arasındakı məsafə 1 ilə 2 arasındakı ilə eyni olmaya bilər. Median və paylar daha dürüstdür. Məbləğdən isə orta götürmək olar.
+K py: from statistics import median, mode, mean¶region = ["Bakı", "Bakı", "Gəncə", "Bakı", "Şəki"]¶rey = [5, 5, 1, 4, 5]¶mebleg = [120, 80, 100, 60, 90]¶print("region:", mode(region))¶print("rəy medianı:", median(rey), "| 4-5 verənlər:", sum(r >= 4 for r in rey) / len(rey))¶print("orta məbləğ:", mean(mebleg))
+R: region: Bakı¶rəy medianı: 5 | 4-5 verənlər: 0.8¶orta məbləğ: 90
+N: "80% müştəri 4 və ya 5 verib, biri isə 1" cümləsi "orta rəy 4,0" yazısından daha çox şey deyir.
+Y: Növ hansı hesabın mənalı olduğunu müəyyən edir. Regionları 1, 2, 3 ilə kodlasanız, kompüter ortasını tapar: 1,6. Bu rəqəm heç bir şəhər deyil. Kompüter etiraz etmir, çünki o, yalnız rəqəm görür.
+Y: Praktikada çox şirkət rəyin ortasını işlədir və bu, zamanla müqayisə üçün faydalı ola bilər. Amma yanında paylanmanı da göstərin. Hamının 3 verdiyi xidmətlə yarısının 1, yarısının 5 verdiyi xidmətin ortası eynidir, vəziyyəti isə tamam başqadır.
+@59
+S: İki mağazanın gündəlik orta satışı eynidir: 100 AZN. Müdir "deməli, fərq yoxdur" deyir.
+A: Ortaları yoxlayırıq: doğrudan 100 və 100.
+A: Səpələnməyə baxırıq. Birincidə günlər 90–110, ikincidə 20–180 arasındadır.
+A: SD bunu bir rəqəmlə ifadə edir.
+K py: from statistics import mean, median, stdev¶a = [90, 95, 100, 105, 110]¶b = [20, 60, 100, 140, 180]¶for ad, x in [("A", a), ("B", b)]:¶    print(ad, "orta", mean(x), "median", median(x), "SD", round(stdev(x), 1))
+R: A orta 100 median 100 SD 7.9¶B orta 100 median 100 SD 63.2
+N: B mağazasında gün-gündən kəskin fərqlənir. Orada mal ehtiyatını və növbəni planlamaq daha çətindir.
+Y: Orta "mərkəz haradadır", SD isə "günlər ondan nə qədər uzaqlaşır" sualına cavab verir. Yalnız birini yazmaq çayın orta dərinliyini deyib ən dərin yerini gizlətmək kimidir.
+Y: SD hesablayanda fərqlər kvadrata yüksəldilir, ona görə uzaq dəyərlər daha çox təsir edir. Datada bir-iki nəhəng rəqəm varsa, SD də ortanın özü kimi şişir. Belə halda median və IQR yazın: onlar sıraya baxır, uzaq dəyərin nə qədər uzaq olduğuna yox. `stdev` nümunə üçündür (n − 1-ə bölür), `pstdev` isə bütün qrup əlinizdə olanda işlədilir.
+@60
+S: Çağrı mərkəzi yazır: "Orta gözləmə 4 dəqiqədir". Şikayətlər isə artır. On zəngə baxırıq.
+A: Dəyərləri sıralayırıq: çoxu 1–3 dəqiqədir, ikisi isə çox uzundur.
+A: Medianı və 90-cı percentili tapırıq.
+A: Paylanma sağa uzanır: orta mediandan böyükdür.
+K py: import numpy as np¶g = np.array([1, 1, 2, 2, 2, 2, 3, 3, 9, 15])¶print("orta", g.mean(), "median", np.median(g))¶print("90-cı percentil", round(np.percentile(g, 90), 1))¶print("5 dəqiqədən çox:", (g > 5).mean())
+R: orta 4.0 median 2.0¶90-cı percentil 9.6¶5 dəqiqədən çox: 0.2
+N: Tipik müştəri 2 dəqiqə gözləyir, amma hər beşincisi 5 dəqiqədən çox. Şikayət edənlər məhz onlardır.
+Y: Orta heç kimin yaşamadığı təcrübəni göstərə bilər: bu siyahıda 4 dəqiqə gözləyən yoxdur. Paylanmaya baxanda isə iki qrup görünür: tez cavab alanlar və çox gözləyənlər. Onların səbəbi də fərqlidir, bəlkə nahar vaxtı operator azdır.
+Y: Xidmət hədəfləri buna görə percentillə yazılır: "90% zəng 5 dəqiqəyə cavablanır". Bu hədəfi ortanı yaxşılaşdırıb aldatmaq olmur. Percentili hesablayanda proqramlar bir az fərqli qayda işlədə bilər, kiçik siyahıda nəticələr onda birlərlə fərqlənir. Böyük datada bu fərq itir.
+@61
+S: 200 ziyarətçidən 50-si reklam görüb. Görənlərdən 10 nəfər, görməyənlərdən 15 nəfər alıb. "Alanların çoxu reklam görməyib, reklam işləmir" deyirlər.
+T: say: Qrup|Ziyarətçi|Alan;Reklam görüb|50|10;Görməyib|150|15
+A: Hər qrupun öz məxrəcini götürürük: 10 / 50 və 15 / 150.
+A: Onların cümləsi isə başqa ehtimaldır: alanların içində reklam görənlər, 10 / 25.
+A: Reklamın təsiri üçün birinci lazımdır.
+K py: gorub, gormeyib = 10 / 50, 15 / 150¶print("P(alış | gördü) =", gorub)¶print("P(alış | görmədi) =", gormeyib)¶print("P(gördü | alış) =", 10 / (10 + 15))¶print("nisbət:", gorub / gormeyib)
+R: P(alış | gördü) = 0.2¶P(alış | görmədi) = 0.1¶P(gördü | alış) = 0.4¶nisbət: 2.0
+N: Reklam görənlər 2 dəfə tez-tez alır. Alanların 60%-nin reklam görməməsi isə sadəcə görməyənlərin üç dəfə çox olmasından irəli gəlir.
+Y: Hər ehtimalın gizli bir "nəyin içində?" sualı var. Məxrəc dəyişəndə eyni 10 nəfər həm 20%, həm 40%, həm də 5% (10 / 200) ola bilər. Üçü də doğrudur, amma üç fərqli suala cavabdır.
+Y: Buradan "reklam alışı artırır" nəticəsi hələ çıxmır. Bəlkə reklam onsuz da maraqlanan adamlara göstərilib. Ehtimallar əlaqəni göstərir. Səbəbi bilmək üçün reklamı təsadüfi seçilmiş yarıya göstərib müqayisə etmək lazımdır, bunu A/B testi dərsində görəcəksiniz.
+@62
+S: Orta çeki bilmək üçün neçə çek götürək? Çeklərin SD-si təxminən 20 AZN-dir.
+A: Standart xəta = SD / √n. Onu 25, 100 və 400 çek üçün hesablayırıq.
+A: Orta təxminən ±2 standart xəta dəqiqliyində olur.
+A: Lazımi dəqiqliyi biznes seçir: ±4 manat bizə kifayətdirsə, 100 çek bəsdir.
+K py: from math import sqrt¶sd = 20¶for n in [25, 100, 400]:¶    xeta = sd / sqrt(n)¶    print(n, "çek: xəta", xeta, "| təxminən ±", 2 * xeta)
+R: 25 çek: xəta 4.0 | təxminən ± 8.0¶100 çek: xəta 2.0 | təxminən ± 4.0¶400 çek: xəta 1.0 | təxminən ± 2.0
+N: 100-dən 400-ə keçmək 4 dəfə çox iş deməkdir, dəqiqlik isə yalnız 2 dəfə artır.
+Y: Nümunə böyüdükcə təsadüfi yüksək və aşağı çeklər bir-birini tarazlayır. Amma bu tarazlaşma getdikcə yavaşlayır, ona görə düsturda n yox, √n durur. İlk yüz çek çox şey öyrədir, onuncu yüz isə az.
+Y: Düstur yalnız təsadüfi seçimdə işləyir. 400 çekin hamısını şənbə axşamı götürsəniz, xəta 1 AZN yazılacaq, amma nəticə həftəni yox, şənbə axşamını təsvir edəcək. Yanlılıq nümunə böyüdükcə azalmır, sadəcə yanlış cavaba daha çox əmin olursunuz. Əvvəl necə seçdiyinizi yazın, sonra neçə dənə olduğunu.
+@63
+S: Yeni səhifə sınanır. Köhnədə 2 000 nəfərdən 200-ü, yenidə 2 000 nəfərdən 260-ı alıb. Fərq təsadüf ola bilərmi?
+T: test: Səhifə|Ziyarətçi|Alan;A (köhnə)|2000|200;B (yeni)|2000|260
+A: Faizlər: 10% və 13%. Fərq 3 faiz bəndi.
+A: Fərqin standart xətasını hesablayırıq, 95% interval = fərq ± 1,96 × xəta.
+A: İntervalın sıfırı əhatə edib-etmədiyinə baxırıq.
+K py: from math import sqrt¶pa, pb, n = 200 / 2000, 260 / 2000, 2000¶ferq = pb - pa¶xeta = sqrt(pa * (1 - pa) / n + pb * (1 - pb) / n)¶asagi, yuxari = ferq - 1.96 * xeta, ferq + 1.96 * xeta¶print(f"fərq {ferq:.1%}, interval {asagi:.1%} ... {yuxari:.1%}")
+R: fərq 3.0%, interval 1.0% ... 5.0%
+N: İnterval bütövlükdə sıfırdan yuxarıdır. Fərqin təsadüf olduğuna inanmaq çətindir, ən pis halda belə artım 1 bənd ətrafındadır.
+Y: İnterval p-value-dan daha faydalıdır, çünki pul dilində oxunur. Yeni səhifənin xərci yalnız 2 bəndlik artımda ödənirsə, 1 ilə 5 arası "bəlkə ödəyər, bəlkə yox" deməkdir. p-value isə yalnız "fərq sıfır deyil" deyərdi.
+Y: "95%" bu konkret intervalın düz olma ehtimalı kimi yox, metodun etibarlılığı kimi oxunur: belə testi çox dəfə təkrarlasaq, qurulan intervalların təxminən 95%-i həqiqi fərqi əhatə edər. Gündəlik dildə "ağlabatan aralıq" demək kifayətdir. İnterval genişdirsə, bu pis xəbər deyil, sadəcə data azdır.
+@64
+S: Reklam xərci ilə satış arasında əlaqə varmı? Beş aylıq rəqəm var, hər ikisi min AZN ilə.
+T: ay: Reklam|Satış;1|12;2|15;3|19;4|22;5|27
+A: r əlaqənin gücünü göstərir.
+A: Regresiya düsturu verir: satış = a + b × reklam. b 1 min AZN reklama düşən artımdır.
+A: Proqnozu yalnız 1–5 aralığında veririk, məsələn, 3,5 üçün.
+K py: import numpy as np¶x = np.array([1, 2, 3, 4, 5])¶y = np.array([12, 15, 19, 22, 27])¶b, a = np.polyfit(x, y, 1)¶print("r =", round(np.corrcoef(x, y)[0, 1], 3))¶print("satış =", round(a, 1), "+", round(b, 1), "* reklam")¶print("3.5 üçün:", round(a + b * 3.5, 2))
+R: r = 0.996¶satış = 7.9 + 3.7 * reklam¶3.5 üçün: 20.85
+N: Reklam 1 min AZN çox olan aylarda satış orta hesabla 3,7 min AZN çoxdur.
+Y: Cümləyə diqqət edin: "çox olan aylarda çoxdur", "reklam artırdı" yox. Bəlkə şirkət onsuz da güclü mövsümdə reklama çox pul ayırır. Onda reklamı yanvarda artırmaq eyni nəticəni verməyəcək.
+Y: 20 min üçün proqnoz 7,9 + 74 = 81,9 çıxar, amma biz 5-dən yuxarı heç nə görməmişik. Bazar doyur, müştəri sayı məhduddur, xətt əyilir. Aralıqdan kənar proqnoz riyaziyyat baxımından mümkün, həqiqətdə isə təxmindir. Beş nöqtə də çox azdır: qrafikə baxın, bir ay kənarda dursa, bütün xətt dəyişə bilər.
+@65
+S: Böyük saytda test bitdi: yeni düymə alışı 5,00%-dən 5,05%-ə qaldırdı, nəticə "statistik əhəmiyyətlidir". Tətbiq edək?
+A: İldə 1 000 000 ziyarət var. 0,05 bənd 500 əlavə alış deməkdir.
+A: Bir alışdan 4 AZN mənfəət qalır: 500 × 4 = 2 000 AZN.
+A: Dəyişikliyin xərci 15 000 AZN-dir. Müqayisə edirik.
+K py: ziyaret, ferq, menfeet, xerc = 1_000_000, 0.0005, 4, 15_000¶elave = ziyaret * ferq¶print("əlavə alış:", round(elave))¶print("illik fayda:", round(elave * menfeet), "AZN")¶print("neçə ilə ödəyir:", xerc / (elave * menfeet))
+R: əlavə alış: 500¶illik fayda: 2000 AZN¶neçə ilə ödəyir: 7.5
+N: Fərq realdır, amma özünü 7,5 ilə ödəyir. Tövsiyə: tətbiq etməyək, komandanın vaxtını başqa sınağa verək.
+Y: Nümunə çox böyük olanda ən kiçik fərq də "əhəmiyyətli" çıxır, çünki səs-küy azalır. Sözün gündəlik mənası burada aldadır: statistik əhəmiyyətli "böyük" yox, "sıfırdan fərqli" deməkdir. Bir də əks hal var: kiçik testdə vacib fərq əhəmiyyətsiz görünə bilər.
+Y: Statistikanın sonu həmişə qərardır. Beş hissə bir cümləyə belə sığır: "Alış 0,05 bənd artıb (nəticə), 1 milyon ziyarətdə ölçülüb (sübut), fərq realdır (əminlik), yalnız bir ay sınanıb (məhdudiyyət), xərci ödəmədiyi üçün tətbiq etməyi tövsiyə etmirik (tövsiyə)". Rəhbər üçün lazım olan budur.

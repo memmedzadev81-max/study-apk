@@ -1,0 +1,25 @@
+diagnosis_code,name,department_id
+I10,Arterial hipertenziya,1
+I21,Miokard infarktı,1
+I50,Ürək çatışmazlığı,1
+I48,Qulaqcıq fibrilyasiyası,1
+J18,Pnevmoniya,2
+E11,2-ci tip diabet,2
+J44,Xroniki bronxit (XOAX),2
+K29,Qastrit,2
+K35,Kəskin appendisit,3
+K80,Öddaşı xəstəliyi,3
+K40,Qasıq yırtığı,3
+J20,Kəskin bronxit,4
+A09,Kəskin qastroenterit,4
+O80,Normal doğuş,5
+O82,Qeysəriyyə əməliyyatı,5
+N92,Aybaşı pozuntusu,5
+I63,İşemik insult,6
+G40,Epilepsiya,6
+G43,Miqren,6
+S72,Bud sümüyü sınığı,7
+S82,Baldır sınığı,7
+S06,Baş-beyin travması,7
+C50,Süd vəzi xərçəngi,8
+C34,Ağciyər xərçəngi,8

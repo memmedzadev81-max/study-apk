@@ -1,0 +1,13 @@
+shop_id,name,city,area_m2,opened_on,monthly_rent
+1,Yasamal,Bakı,150,2024-04-24,1900
+2,Nərimanov,Bakı,360,2019-05-11,1900
+3,Xətai,Bakı,120,2016-05-17,1500
+4,Binəqədi,Bakı,300,2023-08-17,3600
+5,Xırdalan,Abşeron,330,2022-02-23,1800
+6,Sumqayıt mərkəz,Sumqayıt,210,2019-04-04,2700
+7,Sumqayıt 9-cu mkr,Sumqayıt,300,2020-10-09,2500
+8,Gəncə mərkəz,Gəncə,320,2023-04-16,4200
+9,Lənkəran,Lənkəran,90,2019-07-17,1000
+10,Şəki,Şəki,180,2024-05-17,3000
+11,Quba,Quba,350,2022-07-09,3300
+12,Şirvan,Şirvan,310,2020-12-11,3700

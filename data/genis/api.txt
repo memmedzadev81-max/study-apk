@@ -1,0 +1,40 @@
+@85
+S: Məzənnə xidmətindən cavab gəldi, status 200-dür. Amma hesabatda məzənnə yoxdur. Cavabın içinə baxırıq (nümunə cavabdır, rəqəmlər uydurmadır).
+A: Status 200 yalnız "sorğu çatdı və cavab var" deməkdir.
+A: Cavabın içində `ok` sahəsi var. False isə səbəbi yanında yazılır.
+A: Düzgün cavabda dəyəri və datanın tarixini götürürük.
+K py: import json¶sehv = json.loads('{"ok": false, "error": "valyuta kodu səhvdir"}')¶duz = json.loads('{"ok": true, "date": "2026-12-24", "rates": {"AZN": 1.7}}')¶for c in [sehv, duz]:¶    if not c["ok"]:¶        print("cavab var, data yoxdur:", c["error"])¶    else:¶        print(c["date"], "tarixinə:", c["rates"]["AZN"])
+R: cavab var, data yoxdur: valyuta kodu səhvdir¶2026-12-24 tarixinə: 1.7
+N: Real işdə `json.loads(...)` yerinə `requests.get(url, timeout=10).json()` yazılır, yoxlama isə eyni qalır.
+Y: API restorandakı ofisianta bənzəyir: siz mətbəxə girmirsiniz, menyudan sifariş verirsiniz və hazır yeməyi alırsınız. Status kodu ofisiantın gəldiyini bildirir. Boşqabda nə olduğuna isə özünüz baxmalısınız.
+Y: `timeout=10` niyə yazılır? Yazmasanız, server susanda proqramınız saatlarla gözləyə bilər. Tarixə baxmaq da adət olmalıdır: bazar günü məzənnə dəyişmir, xidmət cümənin rəqəmini qaytarır. Cavab düzgündür, amma "bugünkü məzənnə" yazsanız, səhv olar. Hesabatda sorğunun vaxtını yox, datanın öz tarixini göstərin. Hər xidmətin sahə adları fərqlidir, sənədinə baxın.
+@86
+S: Sifarişlər JSON ilə gəldi, müştərinin adı və şəhəri iç lüğətdədir. `DataFrame` yazanda bir sütunda bütöv lüğət qalır.
+A: Hər element bir sifarişdir, içində `musteri` lüğəti var.
+A: `json_normalize` onu `musteri.ad` və `musteri.seher` sütunlarına açır.
+A: Tarix mətn kimi gəlir, çeviririk və ayını götürürük.
+K py: import pandas as pd¶cavab = [{"id": 1, "tarix": "2026-11-05", "musteri": {"ad": "Aysel", "seher": "Bakı"}},¶         {"id": 2, "tarix": "2026-12-01", "musteri": {"ad": "Orxan"}}]¶df = pd.json_normalize(cavab)¶print(list(df.columns))¶df["ay"] = pd.to_datetime(df["tarix"]).dt.month¶print(df["ay"].tolist(), "şəhəri boş:", df["musteri.seher"].isna().sum())
+R: ['id', 'tarix', 'musteri.ad', 'musteri.seher']¶[11, 12] şəhəri boş: 1
+N: İki sifariş, dörd sütun. Orxanın şəhəri cavabda yox idi, cədvəldə boş kimi göründü.
+Y: Cədvəldə hər sətrin eyni sütunları var, JSON-da isə yox: bir müştəridə şəhər, o birində olmaya bilər. Cədvələ çevirəndə olmayan sahə boş olur və xəta çıxmır. Ona görə çevirəndən sonra boşları saymaq lazımdır. Bütün sütun boşdursa, bəlkə xidmət sahənin adını dəyişib.
+Y: Bir sifarişdə bir neçə məhsul siyahı şəklində gələndə başqa sual yaranır: bir sətir nə olsun, sifariş, yoxsa məhsul? `json_normalize(cavab, record_path="mehsullar", meta=["id"])` hər məhsula bir sətir verir. Onda sifariş sayını sətirlə yox, fərqli `id` ilə sayın. Bu, SQL-dəki sifariş sətirləri ilə eyni məsələdir.
+@87
+S: Xidmət 5 sifariş olduğunu deyir, siz isə 2 aldınız. Səbəb səhifələmədir. Serveri kiçik funksiya ilə təqlid edirik.
+A: Birinci cavabda `total` və `pages` var. Dövr bütün səhifələri gəzir.
+A: Arada bir dəfə 429 gəlir: gözləyib eyni səhifəni təkrar soruşuruq.
+A: Sonda yığılan sayı `total` ilə tutuşdururuq.
+K py: hamisi, cagiris = [101, 102, 103, 104, 105], 0¶def server(sehife):¶    global cagiris¶    cagiris += 1¶    if cagiris == 2:¶        return 429, None¶    return 200, {"total": 5, "pages": 3, "items": hamisi[(sehife - 1) * 2: sehife * 2]}¶¶yigilan, s, son = [], 1, 1¶while s <= son:¶    status, c = server(s)¶    if status == 429:¶        print("429, gözləyirik")  # real işdə: time.sleep(5)¶        continue¶    yigilan += c["items"]¶    son = c["pages"]¶    s += 1¶print(len(yigilan), "/", c["total"], "| sorğu sayı:", cagiris)
+R: 429, gözləyirik¶5 / 5 | sorğu sayı: 4
+N: Üç səhifə, bir təkrar: dörd sorğu. 5 / 5 tutuşur, data tamdır.
+Y: Səhifələmə olmasa, bir sorğu milyon sətir gətirərdi və həm server, həm sizin proqram ilişərdi. Təhlükəsi odur ki, birinci səhifə normal cədvəl kimi görünür: 100 sətir, düzgün sütunlar. Yuvarlaq say, məsələn, düz 100 və ya 1 000, həmişə şübhə yaratmalıdır.
+Y: Təkrar cəhdin də sərhədi olmalıdır: beş dəfə alınmadısa, dayanıb xəta verin, hər dəfə daha çox gözləyin. 401 və ya 404-də isə təkrar soruşmağın mənası yoxdur, səhv sizin sorğudadır. Açarı `os.environ["API_ACAR"]` ilə oxuyun. Kodda yazılan açar notebook-la birlikdə başqasına gedir və sizin adınızdan istifadə oluna bilər.
+@88
+S: Hər səhər məzənnəni cədvələ yazan kod bu gün iki dəfə işlədi. Cədvəldə iki eyni sətir olacaqmı?
+A: Götür: yeni sətir gəlir. Yoxla: dəyər rəqəmdir və ağlabatan aralıqdadır.
+A: Yaz: əvvəlki cədvələ əlavə edib tarix üzrə təkrarı silirik, sonuncunu saxlayırıq.
+A: Eyni işi iki dəfə çağırıb sətir sayının dəyişmədiyini göstəririk.
+K py: import pandas as pd¶def yaz(cedvel, tarix, mezenne):¶    if not 0.5 < mezenne < 5:¶        raise ValueError(f"şübhəli məzənnə: {mezenne}")¶    yeni = pd.DataFrame({"tarix": [tarix], "mezenne": [mezenne]})¶    return pd.concat([cedvel, yeni]).drop_duplicates("tarix", keep="last")¶¶c = pd.DataFrame({"tarix": ["2026-12-23"], "mezenne": [1.70]})¶c = yaz(c, "2026-12-24", 1.71)¶c = yaz(c, "2026-12-24", 1.71)¶print(len(c), "sətir, son yenilənmə:", c["tarix"].max())¶try:¶    yaz(c, "2026-12-25", 170)¶except ValueError as e:¶    print(e)
+R: 2 sətir, son yenilənmə: 2026-12-24¶şübhəli məzənnə: 170
+N: İki dəfə işləmək zərər vermədi, səhv dəyər isə cədvələ düşmədi. Rəqəmlər nümunədir.
+Y: Avtomatik iş mütləq nə vaxtsa iki dəfə işləyəcək: internet kəsildi, siz əl ilə təkrar başlatdınız. "Neçə dəfə işləsə də, nəticə eynidir" xüsusiyyəti olanda bundan qorxmağa ehtiyac qalmır. Olmayanda isə hər təkrar datanı pozur və səhəri əl ilə təmizləyirsiniz.
+Y: Yoxlama niyə yazmazdan əvvəldir? Çünki 1,70 əvəzinə 170 cədvələ düşsə, bütün hesabatlar onu oxuyacaq. Dayanmaq səhv yazmaqdan yaxşıdır, bir şərtlə: dayandığını kimsə bilməlidir. Buna görə Windows-un Task Scheduler-i və ya cron ilə qurulan işdə nəticəni kiçik jurnala yazın, hesabatda isə son yenilənmə tarixini görünən yerə qoyun. Tarix iki gün köhnədirsə, oxuyan özü xəbər verəcək.

@@ -1,0 +1,107 @@
+Pul və mühasibat ¦ Dövriyyə ¦ Revenue, turnover ¦ Satışdan gələn bütün pul, xərclər çıxılmadan ¦ 100 ədəd × 20 AZN = 2 000 AZN
+Pul və mühasibat ¦ Maya dəyəri ¦ COGS ¦ Satılan malı almaq və ya istehsal etmək üçün birbaşa xərc ¦ Çörəkdə un, maya, sobanın qazı
+Pul və mühasibat ¦ Ümumi mənfəət ¦ Gross profit ¦ Dövriyyədən maya dəyəri çıxılandan sonra qalan ¦ 2 000 − 1 200 = 800 AZN
+Pul və mühasibat ¦ Əməliyyat xərcləri ¦ OPEX ¦ İşi davam etdirmək üçün gündəlik xərclər ¦ İcarə, maaş, internet, reklam
+Pul və mühasibat ¦ Kapital xərcləri ¦ CAPEX ¦ İllərlə işləyəcək şeyə qoyulan pul ¦ Avadanlıq, bina, yük maşını
+Pul və mühasibat ¦ Əməliyyat mənfəəti ¦ EBIT ¦ Ümumi mənfəətdən əməliyyat xərcləri çıxılandan sonra qalan, faiz və vergidən əvvəl ¦ 800 − 500 = 300 AZN
+Pul və mühasibat ¦ EBITDA ¦ EBITDA ¦ Faiz, vergi və köhnəlmədən əvvəlki mənfəət. Şirkətləri müqayisə etmək üçün işlədilir ¦ Nağd pul demək deyil, borcu göstərmir
+Pul və mühasibat ¦ Xalis mənfəət ¦ Net profit ¦ Bütün xərclər, faiz və vergidən sonra qalan ¦ Sahibə və ya inkişafa gedən hissə
+Pul və mühasibat ¦ Marja ¦ Margin ¦ Mənfəətin satış qiymətində payı ¦ 60-a alıb 100-ə satmaq: marja 40%
+Pul və mühasibat ¦ Əlavə (üstəlik) ¦ Markup ¦ Mənfəətin maya dəyərinə nisbəti. Marja ilə qarışdırılır ¦ 60-a alıb 100-ə satmaq: əlavə 66,7%
+Pul və mühasibat ¦ Sabit xərc ¦ Fixed cost ¦ Satışın sayından asılı olmayan xərc ¦ İcarə satış olmasa da ödənilir
+Pul və mühasibat ¦ Dəyişən xərc ¦ Variable cost ¦ Hər əlavə ədədlə artan xərc ¦ Qablaşdırma, çatdırılma
+Pul və mühasibat ¦ Zərərsizlik nöqtəsi ¦ Break-even point ¦ Nə mənfəət, nə zərər olan satış sayı ¦ Sabit xərc / (qiymət − dəyişən xərc)
+Pul və mühasibat ¦ Pul axını ¦ Cash flow ¦ Hesaba girən və çıxan real pul ¦ Mənfəətli şirkət də pulsuz qala bilər
+Pul və mühasibat ¦ Debitor borc ¦ Accounts receivable ¦ Müştərilərin sizə olan borcu ¦ Mal verilib, pul 30 gündən sonra gələcək
+Pul və mühasibat ¦ Kreditor borc ¦ Accounts payable ¦ Sizin təchizatçılara olan borcunuz ¦ Mal alınıb, hələ ödənilməyib
+Pul və mühasibat ¦ Dövriyyə kapitalı ¦ Working capital ¦ Gündəlik iş üçün bağlı qalan pul ¦ Anbar + debitor − kreditor
+Pul və mühasibat ¦ Balans ¦ Balance sheet ¦ Müəyyən gündə nəyiniz var və nə qədər borcunuz var ¦ Aktiv = öhdəlik + kapital
+Pul və mühasibat ¦ Mənfəət və zərər hesabatı ¦ P&L ¦ Dövr ərzində gəlir, xərc və mənfəət ¦ Ay, rüb və ya il üçün
+Pul və mühasibat ¦ Köhnəlmə ¦ Depreciation ¦ Bahalı avadanlığın dəyərini illərə bölmək ¦ 12 000 AZN, 5 il: ildə 2 400 AZN
+Pul və mühasibat ¦ Likvidlik ¦ Liquidity ¦ Aktivi tez və itkisiz pula çevirmək imkanı ¦ Nağd pul ən likvid, bina az likviddir
+Pul və mühasibat ¦ Büdcə ¦ Budget ¦ Gələcək dövrün gəlir və xərc planı ¦ Faktla fərqi hər ay izlənir
+Satış ¦ Orta çek ¦ AOV ¦ Bir alışın orta məbləği ¦ Dövriyyə / çek sayı
+Satış ¦ Satış hunisi ¦ Sales funnel ¦ Müştərinin ilk maraqdan alışa qədər keçdiyi addımlar ¦ Baxdı → səbət → ödəniş
+Satış ¦ Konversiya ¦ Conversion rate ¦ Növbəti addımı atanların payı ¦ 1 000 girişdən 30 alış: 3%
+Satış ¦ Potensial müştəri ¦ Lead ¦ Maraq göstərən, amma hələ almayan ¦ Forma dolduran adam
+Satış ¦ Satış boru xətti ¦ Pipeline ¦ Danışıqda olan bütün sövdələşmələr və mərhələləri ¦ Məbləğ × bağlanma ehtimalı
+Satış ¦ Əlavə satış ¦ Upsell ¦ Eyni məhsulun daha bahalı variantını təklif etmək ¦ Böyük ölçü, geniş tarif
+Satış ¦ Çarpaz satış ¦ Cross-sell ¦ Yanına uyğun başqa məhsul təklif etmək ¦ Telefona qab
+Satış ¦ Satış dövrü ¦ Sales cycle ¦ İlk əlaqədən ödənişə qədər vaxt ¦ Korporativ satışda aylarla çəkir
+Satış ¦ Kvota ¦ Quota ¦ Satıcının dövr üçün hədəfi ¦ Ayda 50 000 AZN
+Satış ¦ Pərakəndə ¦ Retail, B2C ¦ Son istehlakçıya satış ¦ Mağaza, onlayn sifariş
+Satış ¦ Topdan ¦ Wholesale ¦ Böyük həcmdə, adətən yenidən satana satış ¦ Marja kiçik, həcm böyük
+Satış ¦ B2B ¦ Business to business ¦ Şirkətin şirkətə satışı ¦ Mühasibat proqramı
+Satış ¦ Qaytarma payı ¦ Return rate ¦ Satılan malın neçə faizi geri qayıdır ¦ Geyimdə ölçü səbəbi çox olur
+Satış ¦ Eyni mağaza satışı ¦ Like-for-like ¦ Yalnız hər iki dövrdə açıq olan mağazaların müqayisəsi ¦ Yeni filiallar artımı şişirtməsin
+Marketinq ¦ Müştəri cəlb etmə xərci ¦ CAC ¦ Bir yeni müştəriyə düşən satış və marketinq xərci ¦ 5 000 AZN / 100 müştəri = 50 AZN
+Marketinq ¦ Reklamın gəlirliliyi ¦ ROAS ¦ Reklama xərclənən 1 AZN-ə neçə AZN dövriyyə gəlir ¦ 4 000 / 1 000 = 4
+Marketinq ¦ İnvestisiyanın gəlirliliyi ¦ ROI ¦ Qazancın xərcə nisbəti ¦ (1 500 − 1 000) / 1 000 = 50%
+Marketinq ¦ Klik payı ¦ CTR ¦ Reklamı görənlərin neçə faizi klikləyib ¦ 20 klik / 1 000 göstərmə = 2%
+Marketinq ¦ Klikin qiyməti ¦ CPC ¦ Bir klikə çəkilən xərc ¦ 100 AZN / 400 klik = 0,25 AZN
+Marketinq ¦ Min göstərmənin qiyməti ¦ CPM ¦ Reklamın 1 000 dəfə göstərilməsinin xərci ¦ Tanıtım kampaniyalarında işlədilir
+Marketinq ¦ Hədəf auditoriya ¦ Target audience ¦ Məhsulu almaq ehtimalı yüksək olan qrup ¦ 25–35 yaşlı valideynlər
+Marketinq ¦ Seqment ¦ Segment ¦ Ortaq xüsusiyyəti olan müştəri qrupu ¦ Tez-tez alan, amma az xərcləyənlər
+Marketinq ¦ Mövqeləndirmə ¦ Positioning ¦ Müştərinin beynində hansı yeri tutmaq istədiyiniz ¦ “Ən ucuz” və ya “ən etibarlı”
+Marketinq ¦ Təklifin dəyəri ¦ Value proposition ¦ Müştəri niyə məhz sizi seçməlidir, bir cümlə ilə ¦ “30 dəqiqəyə çatdırırıq”
+Marketinq ¦ Atribusiya ¦ Attribution ¦ Satışın hansı kanalın sayəsində olduğunu bölüşdürmək qaydası ¦ Son klik modeli birinci reklamı görmür
+Marketinq ¦ Üzvi trafik ¦ Organic traffic ¦ Ödənişli reklamsız gələn ziyarətçilər ¦ Axtarış, tövsiyə
+Marketinq ¦ Marketinq qarışığı ¦ 4P ¦ Məhsul, qiymət, yer və tanıtım birlikdə ¦ Biri dəyişəndə qalanlarına da baxın
+Müştəri ¦ Müştərinin ömürlük dəyəri ¦ LTV, CLV ¦ Müştərinin bütün dövrdə gətirdiyi mənfəət ¦ Aylıq mənfəət 10 AZN × 20 ay = 200 AZN
+Müştəri ¦ Müştəri itkisi ¦ Churn ¦ Dövr ərzində gedənlərin dövrün əvvəlindəki müştərilərə nisbəti ¦ 1 000 müştəridən 50-si: 5%
+Müştəri ¦ Saxlama ¦ Retention ¦ Qalan və ya qayıdan müştərilərin payı ¦ Kohortla ölçün
+Müştəri ¦ Tövsiyə indeksi ¦ NPS ¦ 9–10 verənlərin faizi minus 0–6 verənlərin faizi ¦ 50% − 20% = 30
+Müştəri ¦ Məmnunluq balı ¦ CSAT ¦ Konkret xidmətdən razı qalanların payı ¦ Zəngdən sonrakı qısa sual
+Müştəri ¦ Müştəri yolu ¦ Customer journey ¦ Məhsulu eşitməkdən təkrar alışa qədər bütün təmaslar ¦ Reklam → sayt → zəng → çatdırılma
+Müştəri ¦ RFM ¦ Recency, frequency, monetary ¦ Son alış, alış sayı və məbləğə görə qruplaşdırma ¦ Çox xərcləyib altı aydır gəlməyənlər
+Müştəri ¦ Loyallıq proqramı ¦ Loyalty program ¦ Təkrar alışa görə üstünlük vermək ¦ Bal, kart, pulsuz çatdırılma
+Müştəri ¦ Xidmət səviyyəsi razılaşması ¦ SLA ¦ Xidmətin hansı müddətdə və keyfiyyətdə göstəriləcəyi haqqında vəd ¦ Zəngə 30 saniyədə cavab
+Əməliyyat və logistika ¦ Anbar dövriyyəsi ¦ Inventory turnover ¦ Anbarın ildə neçə dəfə satılıb yeniləndiyi ¦ İllik maya dəyəri / orta anbar
+Əməliyyat və logistika ¦ Mal çatışmazlığı ¦ Stockout ¦ Tələb var, mal yoxdur ¦ İtən satış hesabatda görünmür
+Əməliyyat və logistika ¦ Təhlükəsizlik ehtiyatı ¦ Safety stock ¦ Gecikmə və tələb sıçrayışı üçün saxlanan əlavə mal ¦ Çox olsa, pul anbarda yatır
+Əməliyyat və logistika ¦ Çatdırılma müddəti ¦ Lead time ¦ Sifarişdən malın gəlməsinə qədər vaxt ¦ Ortadan başqa dəyişkənliyinə də baxın
+Əməliyyat və logistika ¦ Vaxtında və tam ¦ OTIF ¦ Vaxtında və tam miqdarda çatan sifarişlərin payı ¦ İki şərt eyni anda
+Əməliyyat və logistika ¦ Təchizat zənciri ¦ Supply chain ¦ Xammaldan müştəriyə qədər bütün yol ¦ Zavod → anbar → mağaza
+Əməliyyat və logistika ¦ Dar boğaz ¦ Bottleneck ¦ Bütün prosesin sürətini məhdudlaşdıran mərhələ ¦ Üç kassa var, biri açıqdır
+Əməliyyat və logistika ¦ Son kilometr ¦ Last mile ¦ Anbardan müştərinin qapısına qədər çatdırılma ¦ Adətən yolun ən baha hissəsi
+Əməliyyat və logistika ¦ ABC təhlili ¦ ABC analysis ¦ Malları dövriyyədəki payına görə üç qrupa bölmək ¦ A: az sayda mal, dövriyyənin çoxu
+Əməliyyat və logistika ¦ Silinmə ¦ Write-off, shrinkage ¦ Xarab olan, itən və ya vaxtı keçən mal ¦ Səbəbə görə ayrıca sayın
+Əməliyyat və logistika ¦ Standart əməliyyat qaydası ¦ SOP ¦ İşin addım-addım yazılmış qaydası ¦ Yeni işçi eyni nəticəni versin
+İnsanlar ¦ Kadr axını ¦ Turnover ¦ Dövr ərzində işdən çıxanların orta işçi sayına nisbəti ¦ 12 / 100 = 12%
+İnsanlar ¦ İşə alma müddəti ¦ Time to hire ¦ Vakansiyadan təklifin qəbuluna qədər vaxt ¦ Mərhələlər üzrə baxın
+İnsanlar ¦ Uyğunlaşma ¦ Onboarding ¦ Yeni işçinin işə alışma dövrü ¦ İlk 90 günün planı
+İnsanlar ¦ Əsas nəticələr metodu ¦ OKR ¦ Bir məqsəd və ona çatmağı göstərən 2–4 rəqəmli nəticə ¦ Məqsəd: sürətli dəstək. Nəticə: cavab 2 saat
+İnsanlar ¦ Məhsuldarlıq ¦ Productivity ¦ Bir işçiyə və ya saata düşən nəticə ¦ Dövriyyə / işçi sayı
+İnsanlar ¦ Maraqlı tərəf ¦ Stakeholder ¦ Qərardan təsirlənən və ya ona təsir edən hər kəs ¦ Sahib, işçi, müştəri, tənzimləyici
+Strategiya ¦ Biznes model ¦ Business model ¦ Şirkətin dəyər yaradıb pul qazanma üsulu ¦ Abunə, komissiya, reklam
+Strategiya ¦ SWOT ¦ SWOT ¦ Güclü, zəif tərəflər, imkanlar və təhdidlər ¦ Hər bəndin yanına sübut yazın
+Strategiya ¦ Porterin beş qüvvəsi ¦ Five forces ¦ Bazarda rəqabəti müəyyən edən beş amil ¦ Rəqib, yeni gələn, əvəzedici, alıcı, təchizatçı
+Strategiya ¦ PESTEL ¦ PESTEL ¦ Siyasi, iqtisadi, sosial, texnoloji, ekoloji və hüquqi mühit ¦ Yeni ölkəyə çıxmazdan əvvəl
+Strategiya ¦ Bazar payı ¦ Market share ¦ Sizin satışın bütün bazarda payı ¦ Bazarın sərhədini necə çəkdiyinizi yazın
+Strategiya ¦ Bazarın həcmi ¦ TAM, SAM, SOM ¦ Bütün bazar, çata bildiyiniz hissə, real ala biləcəyiniz hissə ¦ Hər səviyyə əvvəlkindən kiçikdir
+Strategiya ¦ Rəqabət üstünlüyü ¦ Competitive advantage ¦ Rəqibin asan təkrarlaya bilmədiyi şey ¦ Şəbəkə, data, brend, xərc
+Strategiya ¦ Miqyas effekti ¦ Economies of scale ¦ Həcm artdıqca bir ədədin xərcinin azalması ¦ Sabit xərc daha çox ədədə bölünür
+Strategiya ¦ Şəbəkə effekti ¦ Network effect ¦ İstifadəçi artdıqca məhsulun hər kəsə daha faydalı olması ¦ Mesaj tətbiqi, elan saytı
+Strategiya ¦ Əldən verilən fayda ¦ Opportunity cost ¦ Seçmədiyiniz ən yaxşı variantın dəyəri ¦ Pul depozitdə nə gətirərdi
+Strategiya ¦ Batmış xərc ¦ Sunk cost ¦ Artıq xərclənmiş və qayıtmayan pul. Yeni qərara təsir etməməlidir ¦ “O qədər pul qoymuşuq” arqument deyil
+Strategiya ¦ Qiymət həssaslığı ¦ Price elasticity ¦ Qiymət 1% dəyişəndə tələb neçə faiz dəyişir ¦ −2: qiymət 5% artsa, tələb təxminən 10% azalar
+Strategiya ¦ Diversifikasiya ¦ Diversification ¦ Gəliri bir neçə məhsul və ya bazara yaymaq ¦ Bir müştəri dövriyyənin 70%-idirsə, risk böyükdür
+Məhsul və startap ¦ Minimum işlək məhsul ¦ MVP ¦ Əsas fərziyyəni yoxlamağa bəs edən ən sadə versiya ¦ Sayt əvəzinə forma və əl ilə xidmət
+Məhsul və startap ¦ Məhsulun bazara uyğunluğu ¦ Product-market fit ¦ Müştərilərin məhsula həqiqi ehtiyacı olduğunu göstərən vəziyyət ¦ Retention əyrisi sıfıra düşmür
+Məhsul və startap ¦ Vahid iqtisadiyyatı ¦ Unit economics ¦ Bir müştəri və ya sifarişdən qazanc və xərc ¦ Hər sifarişdə −2 AZN varsa, böyümək zərəri artırır
+Məhsul və startap ¦ Aylıq təkrar gəlir ¦ MRR ¦ Abunələrdən hər ay gələn gəlir ¦ 200 abunəçi × 15 AZN = 3 000 AZN
+Məhsul və startap ¦ Pul yandırma sürəti ¦ Burn rate ¦ Hər ay ehtiyatdan azalan pul ¦ Xərc 30 000, gəlir 10 000: 20 000 AZN
+Məhsul və startap ¦ Pulun çatacağı müddət ¦ Runway ¦ Mövcud pulla neçə ay yaşamaq olar ¦ 200 000 / 20 000 = 10 ay
+Məhsul və startap ¦ Ödənişin geri qayıtma müddəti ¦ Payback period ¦ Xərcin mənfəətlə örtülməsi üçün lazım olan vaxt ¦ CAC 60, aylıq mənfəət 10: 6 ay
+Məhsul və startap ¦ Freemium ¦ Freemium ¦ Əsas hissə pulsuz, əlavə imkanlar ödənişli ¦ Pulsuzdan ödənişliyə keçid payını izləyin
+Məhsul və startap ¦ Aktiv istifadəçi ¦ DAU, MAU ¦ Gündə və ya ayda məhsuldan istifadə edən fərqli adamlar ¦ “Aktiv” nə deməkdir, tərifini yazın
+Məhsul və startap ¦ İnvestisiya dövrü ¦ Funding round ¦ Şirkətin payı müqabilində pul cəlb etməsi ¦ Seed, Series A
+İdarəetmə ¦ Göstərici ¦ KPI ¦ Məqsədə nə qədər yaxın olduğunuzu göstərən əsas ölçü ¦ Sahibi, hədəfi və tarixi olmalıdır
+İdarəetmə ¦ Plan və fakt ¦ Plan vs actual ¦ Gözlənilənlə olanın fərqi və səbəbi ¦ Fərqi həcm və qiymətə ayırın
+İdarəetmə ¦ Kök səbəb ¦ Root cause ¦ Aradan qaldırılsa, problemin təkrarlanmayacağı səbəb ¦ “Niyə?” sualını ardıcıl verin
+İdarəetmə ¦ RACI ¦ RACI ¦ Kim edir, kim cavabdehdir, kimdən soruşulur, kimə xəbər verilir ¦ Hər işin bir cavabdehi olsun
+İdarəetmə ¦ Əhatə ¦ Scope ¦ Layihəyə nə daxildir və nə daxil deyil ¦ Yazılmayan əhatə özü böyüyür
+İdarəetmə ¦ Risk reyestri ¦ Risk register ¦ Risklər, ehtimalı, təsiri və cavab planı ¦ Ehtimal × təsir ilə sıralayın
+İdarəetmə ¦ Müqayisə bazası ¦ Benchmark ¦ Nəticəni tutuşdurduğunuz ölçü: rəqib, sahə və ya keçmiş ¦ Tərif eyni deyilsə, müqayisə aldadır
+İdarəetmə ¦ Biznes əsaslandırma ¦ Business case ¦ Layihənin xərci, faydası, riski və tövsiyə ¦ Bir səhifə çox vaxt bəs edir
+İdarəetmə ¦ Ssenari təhlili ¦ Scenario analysis ¦ Pis, orta və yaxşı halda nəticəni hesablamaq ¦ Hansı fərziyyə nəticəni ən çox dəyişir?

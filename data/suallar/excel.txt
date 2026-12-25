@@ -1,0 +1,50 @@
+1 ¦ `=SUM(A1:A3)`, xanalarda 10, 20 və "30" (mətn) var. Nəticə? ¦ 30 ¦ 60 ¦ #VALUE! ¦ SUM aralıqdakı mətni səssizcə ötürür. Ona görə mətn kimi yazılmış rəqəm ən təhlükəli səhvlərdəndir.
+1 ¦ `$A1` yazılışında nə sabit qalır? ¦ Sütun ¦ Sətir ¦ Hər ikisi ¦ `$` işarəsi özündən sonrakını bağlayır: burada A sütununu.
+1 ¦ `=$B$1*A2` düsturunu bir sətir aşağı köçürdünüz. Nə alınır? ¦ `=$B$1*A3` ¦ `=$B$2*A3` ¦ `=$B$1*A2` ¦ B1 iki tərəfdən bağlıdır, A2 isə nisbidir və sürüşür.
+1 ¦ Boş olmayan bütün xanaları hansı funksiya sayır? ¦ `COUNTA` ¦ `COUNT` ¦ `COUNTBLANK` ¦ COUNT yalnız rəqəmləri, COUNTA isə mətn daxil dolu xanaları sayır.
+1 ¦ `#DIV/0!` nə deməkdir? ¦ Sıfıra və ya boş xanaya bölmə ¦ Axtarılan dəyər tapılmayıb ¦ Funksiyanın adı səhvdir ¦ Boş xana bölmədə sıfır sayılır. Məxrəci IF ilə yoxlayın.
+1 ¦ `#N/A` ən çox nə vaxt çıxır? ¦ Axtarış funksiyası dəyəri tapmayanda ¦ Düstur öz xanasına istinad edəndə ¦ Bölmədə məxrəc sıfır olanda ¦ Səbəb çox vaxt artıq boşluq və ya mətn kimi yazılmış rəqəmdir.
+1 ¦ `#NAME?` xətasının adi səbəbi? ¦ Funksiyanın adı səhv yazılıb ¦ Axtarılan dəyər siyahıda yoxdur ¦ Sütunun eni rəqəmə çatmır ¦ Dırnaqsız yazılmış mətn də bu xətanı verir.
+1 ¦ `#REF!` nəyi göstərir? ¦ İstinad edilən xana silinib ¦ Xanadakı tarix mənfi alınıb ¦ Mətn ədəd kimi toplanıb ¦ Sətir və ya sütunu silməzdən əvvəl ondan asılı düsturlara baxın.
+1 ¦ Xanada `#####` görünür. Nə etməli? ¦ Sütunu genişləndirmək ¦ Düsturu yenidən yazmaq ¦ Faylı bərpa etmək ¦ Dəyər yerindədir, sadəcə sığmır. Mənfi tarix də belə görünə bilər.
+1 ¦ `=IF(A1>=50,"Keçdi","Qaldı")`, A1 = 50. Nəticə? ¦ Keçdi ¦ Qaldı ¦ TRUE ¦ `>=` bərabərliyi də daxil edir. Sərhəd dəyərini həmişə yoxlayın.
+1 ¦ `=ROUND(2.345,1)` nəticəsi? ¦ 2.3 ¦ 2.4 ¦ 2.35 ¦ İkinci onluq rəqəm 4-dür, ona görə aşağı yuvarlaqlaşır. ¦ ROUND(2.345,1)
+1 ¦ `=LEFT("Bakı-01",4)` nə qaytarır? ¦ Bakı ¦ Bakı- ¦ -01 ¦ LEFT soldan verilən sayda simvol götürür. ¦ LEFT("Bakı-01",4)
+1 ¦ `=LEN(" ab ")` neçədir? ¦ 4 ¦ 2 ¦ 3 ¦ Boşluqlar da simvoldur. Uyğun gəlməyən kodların səbəbini LEN ilə tapmaq olar. ¦ LEN(" ab ")
+1 ¦ Filtr qoyanda gizlənən sətirlər silinirmi? ¦ Xeyr, yalnız görünmür ¦ Bəli, birdəfəlik ¦ Yalnız faylı saxlayanda ¦ Filtri götürəndə hamısı qayıdır.
+1 ¦ Filtrdən sonra yalnız görünən sətirlərin cəmi? ¦ `SUBTOTAL(109,…)` ¦ `SUMIF(A:A,">0")` ¦ `SUMPRODUCT(A:A)` ¦ SUM gizli sətirləri də toplayır. SUBTOTAL filtrə uyğunlaşır.
+1 ¦ Datanı Table-a çevirməyin (Ctrl+T) əsas üstünlüyü? ¦ Yeni sətirdə düsturlar özü genişlənir ¦ Fayl iki dəfə az yer tutur və tez açılır ¦ Təkrar sətirlər avtomatik silinir ¦ `Satış[Məbləğ]` kimi istinadlar da oxunaqlı olur.
+1 ¦ `=AVERAGE(A1:A4)`, xanalar: 10, 20, boş, 30. Nəticə? ¦ 20 ¦ 15 ¦ 60 ¦ AVERAGE boş xananı saymır: 60 / 3. Yerində 0 yazılsaydı, 15 olardı.
+1 ¦ Excel vərəqində ən çox neçə sətir ola bilər? ¦ 1 048 576 ¦ 65 536 ¦ 10 000 000 ¦ 65 536 köhnə `.xls` formatının həddi idi. Daha çox data üçün Power Query və ya SQL lazımdır.
+1 ¦ Ən tez-tez rast gəlinən kateqoriyanı necə tapırsınız? ¦ PivotTable: kateqoriya Rows-da, sayı Values-da ¦ PivotTable: kateqoriya Values-da, Average ilə ¦ Kateqoriya sütununa `MAX` yazmaqla ¦ Mətni ortalamaq olmur, saymaq olur.
+1 ¦ İki xananın mətnini birləşdirən operator? ¦ `&` ¦ `+` ¦ `%` ¦ `=A1&" "&B1` aralarına boşluq da qoyur.
+2 ¦ `VLOOKUP`-ın son arqumentində `FALSE` nə deməkdir? ¦ Yalnız dəqiq uyğunluq ¦ Təxmini uyğunluq ¦ Böyük və kiçik hərf fərqi ¦ Yazmasanız, TRUE sayılır və sıralanmamış datada səhv sətri qaytara bilər.
+2 ¦ `VLOOKUP` nəyi edə bilmir? ¦ Soldakı sütundan dəyər qaytarmaq ¦ Başqa vərəqdəki cədvəldə axtarmaq ¦ Mətn olan dəyəri tapmaq ¦ Bunun üçün `XLOOKUP` və ya `INDEX` + `MATCH` işlədin.
+2 ¦ `=MATCH(30,{10,20,30},0)` nə qaytarır? ¦ 3 ¦ 30 ¦ TRUE ¦ MATCH dəyəri yox, onun sırasını qaytarır. INDEX həmin sıra ilə dəyəri götürür.
+2 ¦ `XLOOKUP`-ın dördüncü arqumenti nə üçündür? ¦ Tapılmayanda göstəriləcək dəyər ¦ Axtarışın aşağıdan yuxarı getməsi ¦ Qaytarılacaq sütunun nömrəsi ¦ Ayrıca IFERROR yazmağa ehtiyac qalmır.
+2 ¦ Region "Bakı" və ay "May" üzrə satış cəmi? ¦ `SUMIFS` ¦ `SUMIF` ¦ `COUNTIFS` ¦ SUMIF bir, SUMIFS bir neçə şərt qəbul edir.
+2 ¦ `SUMIFS`-də cəmlənən aralıq hansı yerdədir? ¦ Birinci ¦ Sonuncu ¦ Fərqi yoxdur ¦ SUMIF-də isə sonuncudur. Bu fərq tez-tez səhv salır.
+2 ¦ Şərtdə A1-dəki rəqəmdən böyük olanları necə yazırsınız? ¦ `">"&A1` ¦ `>A1` ¦ `">A1"` ¦ `">A1"` yazanda Excel A1-i xana yox, mətn kimi oxuyur.
+2 ¦ `=TRIM("  Əli   Həsənov ")` nəticəsi? ¦ `Əli Həsənov` ¦ `ƏliHəsənov` ¦ `Əli   Həsənov` ¦ Kənar boşluqları silir, sözlərin arasında bir boşluq saxlayır. ¦ TRIM("  Əli   Həsənov ")
+2 ¦ Veb-saytdan köçürülən mətndə TRIM boşluğu silmir. Səbəb? ¦ Bu, ayrılmaz boşluqdur, kodu 160 ¦ TRIM yalnız sondakı boşluqları silir ¦ Mətn başqa şriftlə yazılıb ¦ `SUBSTITUTE(A1,CHAR(160)," ")` ilə əvəz edin, sonra TRIM.
+2 ¦ Excel tarixi necə saxlayır? ¦ Gün sayan rəqəm kimi ¦ Mətn kimi ¦ Üç ayrı xana kimi ¦ Ona görə tarixləri çıxmaq olur: fərq günlərin sayıdır.
+2 ¦ `=DATE(2026,3,1)-DATE(2026,2,1)` neçədir? ¦ 28 ¦ 30 ¦ 31 ¦ 2026 uzun il deyil, fevral 28 gündür. ¦ DATE(2026,3,1)-DATE(2026,2,1)
+2 ¦ Ayın son gününü tapan funksiya? ¦ `EOMONTH` ¦ `MONTH` ¦ `DAY` ¦ `=EOMONTH(A1,0)` həmin ayın, `EOMONTH(A1,-1)` əvvəlki ayın son günüdür.
+2 ¦ Pivotda "Sum" əvəzinə "Count" çıxır. Ən çox rast gəlinən səbəb? ¦ Sütunda mətn və ya boş xana var ¦ Pivotun mənbəyində 1000-dən çox sətir var ¦ Sütunun adı Azərbaycan dilindədir ¦ Sütunu təmizləyin, sonra Value Field Settings-dən Sum seçin.
+2 ¦ Mənbədə rəqəmi dəyişdiniz, pivot dəyişmədi. Niyə? ¦ Pivotu Refresh etmək lazımdır ¦ Pivot yalnız bir dəfə qurulur ¦ Filtr mane olur ¦ Pivot datanın nüsxəsi ilə işləyir.
+2 ¦ Pivotda hər regionun payını faizlə göstərmək üçün? ¦ Show Values As → % of Grand Total ¦ Summarize Values By → Average ¦ Format Cells → Number → Percentage ¦ Faiz formatı yalnız görünüşü dəyişir, payı hesablamır.
+2 ¦ 12 ayın satış meylini hansı qrafik yaxşı göstərir? ¦ Xətt ¦ Dairə ¦ Radar ¦ Xətt zaman üzrə dəyişməni bir baxışda göstərir.
+2 ¦ `=IFERROR(A1/B1,0)` nəyi gizlədə bilər? ¦ B1-in səhvən boş qaldığını ¦ A1-in mənfi ədəd olduğunu ¦ Nəticənin 1-dən böyük olduğunu ¦ Sıfır həqiqi nəticə kimi oxunur. Boş mətn və ya "yoxlanmayıb" daha dürüstdür.
+2 ¦ Təkrarları silməzdən əvvəl nə etməli? ¦ Nüsxə saxlayıb açar sütunları seçmək ¦ Datanı əlifba ilə sıralayıb boş sətirləri rəngləmək ¦ Yalnız ad sütununu seçib qalanını nəzərə almamaq ¦ Yalnız ada görə silsəniz, eyni adlı iki fərqli müştəri birləşər.
+2 ¦ `=COUNTIF(A:A,"*bank*")` nəyi sayır? ¦ İçində "bank" olan xanaları ¦ Yalnız "bank" yazılan xanaları ¦ Ulduz işarəsi olan xanaları ¦ `*` istənilən sayda simvolu əvəz edir.
+2 ¦ `=MOD(17,5)` neçədir? ¦ 2 ¦ 3 ¦ 3.4 ¦ MOD bölmənin qalığıdır: 17 = 5 × 3 + 2. ¦ MOD(17,5)
+3 ¦ `INDEX` + `MATCH` cütünün `VLOOKUP`-dan üstünlüyü? ¦ Arada sütun əlavə olunanda sınmır ¦ Axtarış sütunu sıralanmasa da, təxmini tapır ¦ Bir neçə vərəqi avtomatik birləşdirir ¦ VLOOKUP-da sütun nömrəsi əl ilə yazılır, sütun əlavə olunanda səhv sütunu göstərir.
+3 ¦ `=SUMPRODUCT({2,3},{10,20})` neçədir? ¦ 80 ¦ 35 ¦ 150 ¦ 2×10 + 3×20. Çəkili ortada bu cəmi çəkilərin cəminə bölürsünüz. ¦ SUMPRODUCT({2,3},{10,20})
+3 ¦ İki mağazanın orta çeki 10 və 30 AZN-dir. Ümumi orta çek 20-dir? ¦ Yalnız çek sayları bərabərdirsə ¦ Bəli, (10 + 30) / 2 = 20-dir ¦ Yalnız mağazalar eyni şəhərdədirsə ¦ Ortaların ortası çəkisizdir. Ümumi cəmi ümumi çek sayına bölün.
+3 ¦ `UNIQUE(A2:A100)` yazdınız, `#SPILL!` çıxdı. Səbəb? ¦ Yayılacağı xanalardan biri doludur ¦ A2:A100 aralığında boş xanalar var ¦ Aralıqda təkrar dəyər tapılmayıb ¦ Dinamik massiv aşağıya yayılır, yolunda boş yer olmalıdır.
+3 ¦ `LET` funksiyası nə üçündür? ¦ Düsturda aralıq nəticəyə ad vermək ¦ Xanaya başqalarının yaza bilməməsi üçün kilid qoymaq ¦ Düsturu seçilmiş vaxtda işə salmaq ¦ Eyni hesab bir dəfə aparılır, düstur həm sürətli, həm oxunaqlı olur.
+3 ¦ Power Query-nin düsturlardan əsas fərqi? ¦ Təmizləmə addımlarını yeni faylda təkrarlayır ¦ Mənbə faylın özünü dəyişib təmiz saxlayır ¦ Nəticəni hər ay e-poçtla göndərir ¦ Hər ay eyni faylı təmizləyirsinizsə, bir dəfə qurub Refresh edirsiniz.
+3 ¦ Hər ay ayrıca sütundadır (Yan, Fev, Mar…). Pivot üçün nə etməli? ¦ Power Query-də Unpivot ¦ Power Query-də Pivot Column ¦ Paste Special-da Transpose ¦ Analiz üçün hər müşahidə ayrıca sətir olmalıdır: məhsul, ay, satış.
+3 ¦ Fayl açılanda "00125" kodu 125 oldu. Necə qorumaq olar? ¦ İdxalda sütunu Text kimi seçmək ¦ Açandan sonra sütunu Text formatına salmaq ¦ Koda `VALUE` funksiyası tətbiq etmək ¦ İtən sıfırları geri qaytarmaq çətindir, çünki neçə olduğunu bilmirsiniz.
+3 ¦ Modeldə sərbəst parametrləri (vergi, kurs) harada saxlamalı? ¦ Ayrıca, adlandırılmış xanalarda ¦ Hər düsturun içində, birbaşa rəqəmlə ¦ Gizli vərəqdə, adsız xanalarda ¦ Kurs dəyişəndə bir xananı dəyişirsiniz, yüz düsturu yox.
+3 ¦ İki siyahıda uyğunluq tapılmır, gözlə baxanda isə eynidirlər. Birinci yoxlama? ¦ `=A1=B1` və hər ikisinin `LEN`-i ¦ Hər iki siyahını əlifba ilə sıralamaq ¦ Xanaların rəngini və şriftini tutuşdurmaq ¦ Uzunluq fərqlidirsə, gizli simvol var. Eynidirsə, tiplərə baxın: mətn və rəqəm.

@@ -1,0 +1,13 @@
+// Git dərslərinin terminalı: addımlar solda, terminal sağda. Yazılan əmrlər saxlanılır və səhifə açılanda yenidən işlədilir
+import {$,h,rich,store} from './ui.js';import {GIT,qur,et} from './git_sim.js';
+export function gitQur(el,n,cb){const L=GIT[n],K='git.'+n;let s,log,yaz=[],hi=0;const M=()=>store.get('mesq',{})[n]||[],qeyd=(i,v)=>{const a=store.get('mesq',{});(a[n]||=[])[i]=v;store.set('mesq',a)};
+ const cur=()=>{const m=M();for(let i=0;i<L.p.length;i++)if(!m[i])return i;return-1};
+ const isle=l=>{const r=et(s,l);log.push([l,r.o,r.x]);const i=cur();if(i>=0&&!r.x&&L.p[i].ok(s)){qeyd(i,1);cb?.();return true}};
+ const basla=c=>{s=qur(L.f,L.h);log=[];yaz=[...c];hi=c.length;for(const l of c){const r=et(s,l);log.push([l,r.o,r.x])}};basla(store.get(K,[]));
+ el.innerHTML='<div class="gtm"><ol class="gts"></ol><div><div class="gto" tabindex="0" role="log" aria-label="Terminal"></div><form class="gtf"><span aria-hidden="true">$</span><input aria-label="Əmr yazın" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Əmri yazıb Enter basın"></form><div class="bar"><button class="btn s" data-g="i">Əmri göstər</button><button class="btn s" data-g="y">Yenidən başla</button><span class="mut sm">help yazsanız, əmrlərin siyahısı çıxır. Heç nə internetə getmir.</span></div><p class="mut" data-g="n" aria-live="polite"></p></div></div>';
+ const O=$('.gto',el),I=$('input',el),N=$('[data-g="n"]',el);
+ const ciz=()=>{const c=cur(),m=M();$('.gts',el).innerHTML=L.p.map((p,i)=>`<li class="${m[i]?'ok':i===c?'on':''}"${i===c?' aria-current="step"':''}>${m[i]?'<span class="sr">Edilib: </span>':''}${rich(p.t)}</li>`).join('');O.innerHTML=log.map(([l,o,x])=>`<div><b>$ ${h(l)}</b>${o?`<pre${x?' class="x"':''}>${h(o)}</pre>`:''}</div>`).join('')||'<div class="mt">Birinci əmri aşağıda yazın.</div>';O.scrollTop=O.scrollHeight};ciz();
+ $('form',el).onsubmit=e=>{e.preventDefault();const l=I.value.trim();if(!l)return;I.value='';if(l==='clear'){log=[];return ciz()}yaz.push(l);hi=yaz.length;store.set(K,yaz.slice(-200));const d=isle(l);N.className=d?'good':'mut';N.textContent=d?(cur()<0?'Məşq bitdi. Bütün addımlar düzdür.':'Addım düzdür. Növbətiyə keçin.'):'';ciz()};
+ I.onkeydown=e=>{if(e.key==='ArrowUp'&&hi>0){e.preventDefault();I.value=yaz[--hi]}else if(e.key==='ArrowDown'){e.preventDefault();hi=Math.min(yaz.length,hi+1);I.value=yaz[hi]||''}};
+ $('[data-g="i"]',el).onclick=()=>{const c=cur();N.className='mut';N.innerHTML=c<0?'Bütün addımlar bitib.':'Belə yazılır: '+L.p[c].s.map(x=>`<code>${h(x)}</code>`).join(' sonra ');I.focus()};
+ $('[data-g="y"]',el).onclick=()=>{store.set(K,[]);const a=store.get('mesq',{});delete a[n];store.set('mesq',a);basla([]);N.textContent='';ciz();cb?.();I.focus()}}

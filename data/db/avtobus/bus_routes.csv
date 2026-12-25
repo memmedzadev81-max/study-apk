@@ -1,0 +1,37 @@
+route_id,code,from_place,to_place,route_type,length_km,fare
+1,X101,Maştağa,Binəqədi,qəsəbə,25,0.8
+2,X102,Hövsan,Xırdalan,qəsəbə,35,0.8
+3,X103,Gənclik,28 May,şəhər,12,0.6
+4,X104,Biləcəri,Xırdalan,qəsəbə,35,0.8
+5,X105,Biləcəri,Həzi Aslanov,şəhər,16,0.6
+6,X106,Əhmədli,Maştağa,qəsəbə,19,0.8
+7,X107,Badamdar,28 May,şəhər,15,0.6
+8,X108,Sumqayıt,Gənclik,qəsəbə,25,0.8
+9,X109,Hövsan,İnşaatçılar,qəsəbə,24,0.8
+10,X110,Elmlər,Maştağa,qəsəbə,23,0.8
+11,X111,Neftçilər,28 May,şəhər,17,0.6
+12,X112,Yasamal,Buzovna,qəsəbə,29,0.8
+13,X113,Koroğlu,Hövsan,qəsəbə,26,0.8
+14,X114,Neftçilər,İnşaatçılar,şəhər,16,0.6
+15,X115,Neftçilər,Zığ,şəhər,12,0.6
+16,X116,Biləcəri,Bayıl,şəhər,14,0.6
+17,X117,Binəqədi,Həzi Aslanov,şəhər,16,0.6
+18,X118,Zığ,28 May,ekspress,17,0.7
+19,X119,Buzovna,Neftçilər,qəsəbə,37,0.8
+20,X120,Binəqədi,Lökbatan,qəsəbə,23,0.8
+21,X121,Yasamal,Maştağa,qəsəbə,29,0.8
+22,X122,Gənclik,Maştağa,qəsəbə,22,0.8
+23,X123,Yasamal,Hövsan,qəsəbə,19,0.8
+24,X124,Xırdalan,Gənclik,qəsəbə,30,0.8
+25,X125,Bayıl,Elmlər,şəhər,8,0.6
+26,X126,Buzovna,Maştağa,qəsəbə,24,0.8
+27,X127,Maştağa,Nərimanov,qəsəbə,25,0.8
+28,X128,Hövsan,Maştağa,qəsəbə,30,0.8
+29,X129,Koroğlu,Gənclik,şəhər,14,0.6
+30,X130,Buzovna,Nərimanov,qəsəbə,37,0.8
+31,X131,Maştağa,İçərişəhər,qəsəbə,37,0.8
+32,X132,Sumqayıt,Xırdalan,qəsəbə,29,0.8
+33,X133,Bayıl,Həzi Aslanov,şəhər,12,0.6
+34,X134,Hövsan,Binəqədi,qəsəbə,23,0.8
+35,X135,Sumqayıt,Yasamal,qəsəbə,23,0.8
+36,X136,İçərişəhər,Xətai,ekspress,17,0.7

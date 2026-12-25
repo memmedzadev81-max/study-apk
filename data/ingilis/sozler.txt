@@ -1,0 +1,86 @@
+Hesabat ¦ report ¦ hesabat ¦ I sent the monthly [report] this morning. ¦ Aylıq hesabatı bu səhər göndərdim.
+Hesabat ¦ dashboard ¦ göstərici paneli ¦ The [dashboard] is updated every hour. ¦ Göstərici paneli hər saat yenilənir.
+Hesabat ¦ key figures ¦ əsas rəqəmlər ¦ Here are the [key figures] for May. ¦ May üzrə əsas rəqəmlər bunlardır.
+Hesabat ¦ summary ¦ qısa xülasə ¦ Please add a short [summary] at the top. ¦ Zəhmət olmasa, yuxarıya qısa xülasə əlavə edin.
+Hesabat ¦ findings ¦ tapıntılar, nəticələr ¦ Our main [findings] are on page two. ¦ Əsas tapıntılarımız ikinci səhifədədir.
+Hesabat ¦ recommendation ¦ tövsiyə ¦ My [recommendation] is to stop this campaign. ¦ Tövsiyəm bu kampaniyanı dayandırmaqdır.
+Hesabat ¦ target ¦ hədəf ¦ We reached 95% of the [target]. ¦ Hədəfin 95%-nə çatdıq.
+Hesabat ¦ benchmark ¦ müqayisə üçün etalon ¦ We use last year as a [benchmark]. ¦ Keçən ili etalon kimi götürürük.
+Hesabat ¦ breakdown ¦ hissələrə bölgü ¦ Can I see a [breakdown] by region? ¦ Region üzrə bölgüyə baxa bilərəm?
+Hesabat ¦ year over year ¦ keçən ilin eyni dövrü ilə müqayisədə ¦ Sales grew 8% [year over year]. ¦ Satış keçən ilin eyni dövrünə görə 8% artıb.
+Hesabat ¦ share ¦ pay ¦ Baku has the largest [share] of sales. ¦ Satışda ən böyük pay Bakınındır.
+Hesabat ¦ average ¦ orta ¦ The [average] order is 45 manats. ¦ Orta sifariş 45 manatdır.
+Artım və azalma ¦ increase ¦ artmaq, artım ¦ We expect sales to [increase] in December. ¦ Dekabrda satışın artacağını gözləyirik.
+Artım və azalma ¦ decrease ¦ azalmaq, azalma ¦ Costs started to [decrease] in spring. ¦ Xərclər yazda azalmağa başladı.
+Artım və azalma ¦ drop ¦ kəskin düşmə ¦ We noticed a [drop] in orders on Monday. ¦ Bazar ertəsi sifarişlərdə kəskin düşmə gördük.
+Artım və azalma ¦ steady ¦ sabit, dəyişmədən gedən ¦ Demand stayed [steady] all summer. ¦ Tələb bütün yay sabit qaldı.
+Artım və azalma ¦ slightly ¦ bir az, cüzi ¦ Prices went up [slightly]. ¦ Qiymətlər bir az qalxdı.
+Artım və azalma ¦ sharply ¦ kəskin ¦ Traffic fell [sharply] after the update. ¦ Yeniləmədən sonra ziyarət sayı kəskin düşdü.
+Artım və azalma ¦ peak ¦ ən yüksək nöqtə ¦ Sales reached their [peak] in March. ¦ Satış ən yüksək nöqtəsinə martda çatdı.
+Artım və azalma ¦ trend ¦ meyil, gediş ¦ The [trend] is clear: fewer returns every month. ¦ Meyil aydındır: qaytarmalar hər ay azalır.
+Artım və azalma ¦ growth ¦ böyümə ¦ Most of the [growth] came from new customers. ¦ Böyümənin çox hissəsi yeni müştərilərdən gəldi.
+Artım və azalma ¦ driven by ¦ səbəbi budur, bundan irəli gəlir ¦ The rise was [driven by] online orders. ¦ Artım onlayn sifarişlərdən irəli gəldi.
+Artım və azalma ¦ compared to ¦ müqayisədə ¦ Returns are lower [compared to] April. ¦ Qaytarmalar aprellə müqayisədə azdır.
+Artım və azalma ¦ account for ¦ təşkil etmək (payı) ¦ Three products [account for] half of revenue. ¦ Dövriyyənin yarısını üç məhsul təşkil edir.
+Data ilə iş ¦ data set ¦ məlumat toplusu ¦ This [data set] has two million rows. ¦ Bu məlumat toplusunda iki milyon sətir var.
+Data ilə iş ¦ source ¦ mənbə ¦ What is the [source] of this number? ¦ Bu rəqəmin mənbəyi nədir?
+Data ilə iş ¦ missing values ¦ boş qalan dəyərlər ¦ The city column has many [missing values]. ¦ Şəhər sütununda çoxlu boş dəyər var.
+Data ilə iş ¦ duplicate ¦ təkrar sətir ¦ I removed every [duplicate] before counting. ¦ Saymazdan əvvəl hər təkrar sətri sildim.
+Data ilə iş ¦ outlier ¦ kənar qiymət ¦ One [outlier] changed the average. ¦ Bir kənar qiymət ortanı dəyişdi.
+Data ilə iş ¦ accurate ¦ dəqiq ¦ Are these numbers [accurate]? ¦ Bu rəqəmlər dəqiqdir?
+Data ilə iş ¦ reliable ¦ etibarlı ¦ This source is not [reliable]. ¦ Bu mənbə etibarlı deyil.
+Data ilə iş ¦ clean the data ¦ datanı təmizləmək ¦ First, we need to [clean the data]. ¦ Əvvəlcə datanı təmizləməliyik.
+Data ilə iş ¦ join ¦ cədvəlləri birləşdirmək ¦ I will [join] the two tables by customer ID. ¦ İki cədvəli müştəri nömrəsinə görə birləşdirəcəyəm.
+Data ilə iş ¦ query ¦ sorğu ¦ This [query] takes ten minutes to run. ¦ Bu sorğu on dəqiqəyə işləyir.
+Data ilə iş ¦ up to date ¦ aktual, yenilənmiş ¦ Is this table [up to date]? ¦ Bu cədvəl aktualdır?
+Data ilə iş ¦ double-check ¦ bir daha yoxlamaq ¦ Let me [double-check] the total. ¦ İcazə verin, cəmi bir daha yoxlayım.
+Data ilə iş ¦ sample ¦ seçmə, nümunə ¦ The [sample] is too small to decide. ¦ Qərar vermək üçün seçmə çox kiçikdir.
+Data ilə iş ¦ assumption ¦ fərziyyə, qəbul etdiyimiz şərt ¦ This forecast has one big [assumption]. ¦ Bu proqnozun bir böyük fərziyyəsi var.
+Biznes ¦ revenue ¦ dövriyyə, gəlir ¦ Our [revenue] grew, but profit did not. ¦ Dövriyyəmiz artdı, mənfəət isə yox.
+Biznes ¦ profit ¦ mənfəət ¦ We made a small [profit] last quarter. ¦ Keçən rüb az mənfəət etdik.
+Biznes ¦ expenses ¦ xərclər ¦ Our biggest [expenses] are rent and salaries. ¦ Ən böyük xərclərimiz icarə və maaşlardır.
+Biznes ¦ margin ¦ marja ¦ The [margin] on coffee is high. ¦ Qəhvənin marjası yüksəkdir.
+Biznes ¦ forecast ¦ proqnoz ¦ The sales [forecast] was too optimistic. ¦ Satış proqnozu həddən artıq nikbin idi.
+Biznes ¦ churn ¦ müştəri itkisi ¦ Monthly [churn] is 3%. ¦ Aylıq müştəri itkisi 3%-dir.
+Biznes ¦ stakeholder ¦ işin nəticəsi ilə maraqlı tərəf ¦ Every [stakeholder] wants a different report. ¦ Hər maraqlı tərəf başqa hesabat istəyir.
+Biznes ¦ stock ¦ anbar qalığı ¦ We have no [stock] left in Ganja. ¦ Gəncədə anbar qalığımız bitib.
+Biznes ¦ supplier ¦ təchizatçı ¦ We changed our main [supplier]. ¦ Əsas təchizatçımızı dəyişdik.
+Biznes ¦ retention ¦ müştərini saxlama ¦ Good service improves [retention]. ¦ Yaxşı xidmət müştəri saxlamanı yaxşılaşdırır.
+Biznes ¦ launch ¦ işə salmaq, bazara çıxarmaq ¦ We will [launch] the new app in June. ¦ Yeni tətbiqi iyunda işə salacağıq.
+Biznes ¦ budget ¦ büdcə ¦ The marketing [budget] is fixed. ¦ Marketinq büdcəsi sabitdir.
+Komandada ¦ deadline ¦ son tarix ¦ The [deadline] is Friday at noon. ¦ Son tarix cümə günü günortadır.
+Komandada ¦ task ¦ tapşırıq ¦ This [task] should take two days. ¦ Bu tapşırıq iki günə başa gəlməlidir.
+Komandada ¦ priority ¦ prioritet, birinci görüləcək iş ¦ What is the top [priority] this week? ¦ Bu həftə birinci görüləcək iş nədir?
+Komandada ¦ on time ¦ vaxtında ¦ We finished the project [on time]. ¦ Layihəni vaxtında bitirdik.
+Komandada ¦ behind schedule ¦ qrafikdən geridə ¦ We are two days [behind schedule]. ¦ Qrafikdən iki gün geridəyik.
+Komandada ¦ in progress ¦ icradadır ¦ The analysis is still [in progress]. ¦ Analiz hələ icradadır.
+Komandada ¦ responsible for ¦ cavabdeh, məsul ¦ I am [responsible for] weekly reports. ¦ Həftəlik hesabatlara mən cavabdehəm.
+Komandada ¦ feedback ¦ rəy ¦ Thank you for your [feedback]. ¦ Rəyiniz üçün təşəkkür edirəm.
+Komandada ¦ requirement ¦ tələb ¦ This [requirement] is not clear to me. ¦ Bu tələb mənə aydın deyil.
+Komandada ¦ follow up ¦ ardınca yazmaq, xatırlatmaq ¦ I will [follow up] with them tomorrow. ¦ Sabah onlara yenidən yazacağam.
+Komandada ¦ delay ¦ gecikmə ¦ Sorry for the [delay]. ¦ Gecikmə üçün üzr istəyirəm.
+Komandada ¦ colleague ¦ həmkar ¦ My [colleague] will send you the file. ¦ Faylı sizə həmkarım göndərəcək.
+Komandada ¦ available ¦ boş, əlçatan ¦ Are you [available] at three? ¦ Saat üçdə boşsunuz?
+Komandada ¦ issue ¦ problem ¦ We found an [issue] with the import. ¦ İdxalda problem tapdıq.
+İclasda ¦ agenda ¦ iclasın gündəliyi ¦ The first point on the [agenda] is sales. ¦ Gündəliyin birinci məsələsi satışdır.
+İclasda ¦ could you clarify ¦ dəqiqləşdirə bilərsiniz? ¦ [Could you clarify] what you mean by active users? ¦ Aktiv istifadəçi dedikdə nəyi nəzərdə tutduğunuzu dəqiqləşdirə bilərsiniz?
+İclasda ¦ as you can see ¦ gördüyünüz kimi ¦ [As you can see], sales fell in June. ¦ Gördüyünüz kimi, iyunda satış düşüb.
+İclasda ¦ in other words ¦ başqa sözlə ¦ [In other words], we are losing old customers. ¦ Başqa sözlə, köhnə müştəriləri itiririk.
+İclasda ¦ it depends on ¦ bundan asılıdır ¦ [It depends on] the season. ¦ Mövsümdən asılıdır.
+İclasda ¦ get back to you ¦ sonra cavab vermək ¦ I will check and [get back to you] today. ¦ Yoxlayıb bu gün sizə cavab verəcəyəm.
+İclasda ¦ to sum up ¦ yekunlaşdırsaq ¦ [To sum up], we need more data. ¦ Yekunlaşdırsaq, bizə daha çox data lazımdır.
+İclasda ¦ next steps ¦ növbəti addımlar ¦ Let us agree on the [next steps]. ¦ Gəlin növbəti addımları razılaşdıraq.
+İclasda ¦ I am not sure ¦ əmin deyiləm ¦ [I am not sure], let me check the source. ¦ Əmin deyiləm, icazə verin mənbəyə baxım.
+İclasda ¦ point out ¦ diqqət çəkmək, qeyd etmək ¦ I want to [point out] one risk. ¦ Bir riskə diqqət çəkmək istəyirəm.
+İclasda ¦ agree ¦ razılaşmaq ¦ I [agree] with your idea. ¦ Fikrinizlə razıyam.
+İclasda ¦ repeat ¦ təkrar etmək ¦ Could you [repeat] the question, please? ¦ Sualı təkrar edə bilərsiniz, zəhmət olmasa?
+İş axtarışı ¦ vacancy ¦ boş iş yeri ¦ I am writing about the [vacancy] on your website. ¦ Saytınızdakı boş iş yeri ilə bağlı yazıram.
+İş axtarışı ¦ apply for ¦ müraciət etmək ¦ I would like to [apply for] this position. ¦ Bu vəzifəyə müraciət etmək istəyirəm.
+İş axtarışı ¦ experience ¦ təcrübə ¦ I have two years of [experience] in sales. ¦ Satışda iki illik təcrübəm var.
+İş axtarışı ¦ skills ¦ bacarıqlar ¦ My strongest [skills] are SQL and Excel. ¦ Ən güclü bacarıqlarım SQL və Excel-dir.
+İş axtarışı ¦ strength ¦ güclü tərəf ¦ My main [strength] is attention to detail. ¦ Əsas güclü tərəfim detallara diqqətdir.
+İş axtarışı ¦ weakness ¦ zəif tərəf ¦ One [weakness] I am working on is public speaking. ¦ Üzərində işlədiyim zəif tərəfim auditoriya qarşısında danışmaqdır.
+İş axtarışı ¦ achievement ¦ uğur, nailiyyət ¦ Tell me about your biggest [achievement]. ¦ Ən böyük uğurunuzdan danışın.
+İş axtarışı ¦ salary expectations ¦ maaş gözləntisi ¦ What are your [salary expectations]? ¦ Maaş gözləntiniz nə qədərdir?
+İş axtarışı ¦ entry-level ¦ başlanğıc səviyyə ¦ I am looking for an [entry-level] analyst job. ¦ Başlanğıc səviyyədə analitik işi axtarıram.
+İş axtarışı ¦ remote ¦ məsafədən ¦ Is this position fully [remote]? ¦ Bu iş tam məsafədəndir?
