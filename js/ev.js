@@ -1,5 +1,5 @@
 // Müəllim paneli (#/sinif) və şagirdin ev tapşırıqları (#/ev). Server hissəsi: evler.mjs
-import {$,$$,h,toast,store} from './ui.js';import {api,me,push,classPage} from './account.js';import {TASKS} from './tasks.js';import {lessons,SEC} from './learn.js';
+import {$,$$,h,toast,store} from './ui.js';import {api,me,push,classPage} from './account.js';import {TASKS} from './tasks.js';import {lessons,SEC} from './learn.js';import {sinifHtml} from './hefte.js';
 const DAY=864e5,gun=t=>new Date(t).toLocaleDateString('ru-RU'),vaxt=t=>new Date(t).toLocaleString('ru-RU').slice(0,17);
 const TL={sql:'SQL',py:'Python',excel:'Excel',bi:'Power BI'},qal=d=>Math.round((new Date(new Date(d).toDateString())-new Date(new Date().toDateString()))/DAY);
 const son=d=>{if(!d)return'Son tarix yoxdur';const n=qal(d);return`Son tarix: ${gun(d)} · `+(d<Date.now()?`${Math.max(1,-n)} gün keçib`:n===0?'bu gün':n===1?'sabah':n+' gün qalıb')};
@@ -28,10 +28,10 @@ export async function evPage(app){if(!me.user){app.innerHTML='<div class="pg"><h
  app.onclick=async e=>{const i=e.target.dataset.t;if(!i)return;const b=e.target.closest('.ev'),er=$('.err[role]',b),x=d.list.find(x=>x.id===+i),q=x.done.filter(v=>!v).length;if(q&&!confirm(`Hələ ${q} iş bitməyib. Yenə də təhvil verilsin?`))return;e.target.disabled=true;er.hidden=true;try{await api('evtehvil',{id:+i,text:$('textarea',b).value});store.set('evd.'+i,null);toast('Təhvil verildi');if(app.isConnected)await evPage(app)}catch(y){er.textContent=y.message;er.hidden=false;e.target.disabled=false}};
  if(d.list.some(x=>x.reply&&!x.seen))await api('evgordum',{}).catch(()=>{});d.list.forEach(x=>x.seen=1);evSay(d)}
 // ---------- müəllim ----------
-const TB=[['','Ümumi baxış'],['ev','Ev tapşırıqları'],['sagird','Şagirdlər']];
+const TB=[['','Ümumi baxış'],['ev','Ev tapşırıqları'],['hefte','Həftəlik'],['sagird','Şagirdlər']];
 export async function panelPage(app,a=''){if(me.user?.role!=='teacher'){location.hash='#/';return}const[tab,id]=a.split('-'),on=['yeni','duzelt'].includes(tab)?'ev':tab;
  app.innerHTML=`<div class="pg"><h1>Müəllim paneli</h1><div class="tabs vw">${TB.map(([k,t])=>`<a href="#/sinif/${k}" class="${k===on?'on':''}"${k===on?' aria-current="page"':''}>${t}</a>`).join('')}</div><div id="pn"><p class="mut">Yüklənir…</p></div></div>`;const R=$('#pn',app);
- if(tab==='sagird')return classPage(R);LS=await lessons();const d=await al();evSay(d);if(!R.isConnected)return;
+ if(tab==='sagird')return classPage(R);if(tab==='hefte'){try{const{students}=await api('hefte');if(R.isConnected)R.innerHTML='<h2 style="margin-top:0">Həftəlik hesabat</h2>'+sinifHtml(students)}catch(x){R.innerHTML=`<div class="err">${h(x.message)}</div>`}return}LS=await lessons();const d=await al();evSay(d);if(!R.isConnected)return;
  if(tab==='yeni'||tab==='duzelt'){const x=d.list.find(x=>x.id===+id);if(tab==='duzelt'&&!x){location.hash='#/sinif/ev';return}return forma(R,d,x)}
  if(tab==='ev'&&id){const x=d.list.find(x=>x.id===+id);if(!x){location.hash='#/sinif/ev';return}return bax(R,x)}
  if(tab==='ev'){R.innerHTML=`<p><a class="btn p" href="#/sinif/yeni">+ Yeni ev tapşırığı</a></p>${d.list.length?`<div class="list">${d.list.map(sira).join('')}</div>`:'<p class="mut">Hələ ev tapşırığı verməmisiniz. Dərs və ya tapşırıq seçin, son tarix qoyun, şagirdlər onu menyuda görəcək.</p>'}`;return}

@@ -1,8 +1,8 @@
 // Şəxsi yol: səviyyə testi, həftəlik plan, mövzunun praktik yekunu, seriya və nişanlar, dərsdə AI sualları
 import {$,$$,h,rich,store,toast} from './ui.js';import {bank,qur,sira} from './sual.js';import {TASKS} from './tasks.js';import {lessons,done,solved,SEC,TL} from './learn.js';import {sor} from './help.js';import {nusxeQutu} from './elave.js';
 export const MV=['excel','sql','powerbi','python','statistika'],LVL=['Başlanğıc','Əsas','Orta','Güclü'];
-const gunK=(t=Date.now())=>{const d=new Date(t);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`},geri=(k,n)=>{const d=new Date(k+'T12:00');d.setDate(d.getDate()-n);return gunK(d)};
-const haftaBas=(t=Date.now())=>{const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getTime()};
+export const gunK=(t=Date.now())=>{const d=new Date(t);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`},geri=(k,n)=>{const d=new Date(k+'T12:00');d.setDate(d.getDate()-n);return gunK(d)};
+export const haftaBas=(t=Date.now())=>{const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getTime()};
 // ---------- Səviyyə testi: hər mövzudan 4 sual, düz cavabdan sonra çətinləşir, səhvdən sonra asanlaşır ----------
 export const novbeti=(b,sec,cv,a=0)=>{let l=2;for(const[,ok,lv]of cv)l=ok?Math.min(3,lv+1):Math.max(1,lv-1);const w=new Set(cv.map(c=>c[0])),P=b.filter(x=>x.k===sec&&!w.has(x.id)).sort((p,q)=>Math.abs(p.l-l)-Math.abs(q.l-l)||p.n-q.n),E=P.filter(x=>x.l===P[0].l);return E[(a*4+cv.length)%E.length]};
 export const seviyye=cv=>{const p=cv.reduce((s,[,ok,l])=>s+(ok?l:0),0);return p>=8?3:p>=5?2:p>=2?1:0};
@@ -29,7 +29,8 @@ export async function planPage(app){
   const yaz=()=>{if(var1)store.set('plan',p);draw()};$('#per',app).onchange=e=>{p.per=+e.target.value;yaz()};$$('[data-r]',app).forEach(s=>s.onchange=()=>{p.r={...p.r,[s.dataset.r]:+s.value};yaz()});if($('#sax',app))$('#sax',app).onclick=()=>{var1=true;store.set('plan',p);toast('Plan yadda saxlandı');location.hash='#/'}};draw()}
 // ---------- Seriya: hansı günlərdə öyrənmisiniz ----------
 const ISH=['done','tasks','sual','mesq','rev','quiz','is','isg','stq','yekun','seviyye','sirala','musahibe','ing','ais','imt','bugun'];
-store.onact=k=>{if(!ISH.includes(k))return;const g=store.get('gunler',{}),t=gunK();if(!g[t]){g[t]=1;store.set('gunler',g)}};
+store.onact=k=>{if(!ISH.includes(k)||k==='bugun'&&!Object.keys(store.get(k,null)?.b||{}).length)return;// planı açmaq hələ öyrənmək deyil
+ const g=store.get('gunler',{}),t=gunK();if(!g[t]){g[t]=1;store.set('gunler',g)}};
 export const gunler=()=>{const s=new Set(Object.keys(store.get('gunler',{})));Object.values(done()).forEach(t=>s.add(gunK(t)));Object.values(solved()).forEach(x=>x?.at&&s.add(gunK(x.at)));return s};
 export const seriya=(S,t=gunK())=>{let k=S.has(t)?t:geri(t,1),n=0;while(S.has(k)){n++;k=geri(k,1)}let en=0;for(const x of S){if(S.has(geri(x,1)))continue;let m=1,y=x;while(S.has(y=geri(y,-1)))m++;en=Math.max(en,m)}return{n,en}};
 // [ad, izah, indiki say, lazım olan]
