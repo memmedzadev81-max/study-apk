@@ -1,8 +1,11 @@
 @85
 S: Məzənnə xidmətindən cavab gəldi, status 200-dür. Amma hesabatda məzənnə yoxdur. Cavabın içinə baxırıq (nümunə cavabdır, rəqəmlər uydurmadır).
 A: Status 200 yalnız "sorğu çatdı və cavab var" deməkdir.
+H: «'{"ok": false, "error": "valyuta kodu səhvdir"}'»=b «'{"ok": true, "date": "2026-12-24", "rates": {"AZN": 1.7}}'»=c
 A: Cavabın içində `ok` sahəsi var. False isə səbəbi yanında yazılır.
+H: «if not c["ok"]:¶        print("cavab var, data yoxdur:", c["error"])» R:1=no
 A: Düzgün cavabda dəyəri və datanın tarixini götürürük.
+H: «print(c["date"], "tarixinə:", c["rates"]["AZN"])» R:2=ok
 K py: import json¶sehv = json.loads('{"ok": false, "error": "valyuta kodu səhvdir"}')¶duz = json.loads('{"ok": true, "date": "2026-12-24", "rates": {"AZN": 1.7}}')¶for c in [sehv, duz]:¶    if not c["ok"]:¶        print("cavab var, data yoxdur:", c["error"])¶    else:¶        print(c["date"], "tarixinə:", c["rates"]["AZN"])
 R: cavab var, data yoxdur: valyuta kodu səhvdir¶2026-12-24 tarixinə: 1.7
 N: Real işdə `json.loads(...)` yerinə `requests.get(url, timeout=10).json()` yazılır, yoxlama isə eyni qalır.
@@ -11,8 +14,11 @@ Y: `timeout=10` niyə yazılır? Yazmasanız, server susanda proqramınız saatl
 @86
 S: Sifarişlər JSON ilə gəldi, müştərinin adı və şəhəri iç lüğətdədir. `DataFrame` yazanda bir sütunda bütöv lüğət qalır.
 A: Hər element bir sifarişdir, içində `musteri` lüğəti var.
+H: «{"id": 1, "tarix": "2026-11-05", "musteri": {"ad": "Aysel", "seher": "Bakı"}}»=a «{"id": 2, "tarix": "2026-12-01", "musteri": {"ad": "Orxan"}}»=b
 A: `json_normalize` onu `musteri.ad` və `musteri.seher` sütunlarına açır.
+H: «df = pd.json_normalize(cavab)» R:1
 A: Tarix mətn kimi gəlir, çeviririk və ayını götürürük.
+H: «df["ay"] = pd.to_datetime(df["tarix"]).dt.month» R:2
 K py: import pandas as pd¶cavab = [{"id": 1, "tarix": "2026-11-05", "musteri": {"ad": "Aysel", "seher": "Bakı"}},¶         {"id": 2, "tarix": "2026-12-01", "musteri": {"ad": "Orxan"}}]¶df = pd.json_normalize(cavab)¶print(list(df.columns))¶df["ay"] = pd.to_datetime(df["tarix"]).dt.month¶print(df["ay"].tolist(), "şəhəri boş:", df["musteri.seher"].isna().sum())
 R: ['id', 'tarix', 'musteri.ad', 'musteri.seher']¶[11, 12] şəhəri boş: 1
 N: İki sifariş, dörd sütun. Orxanın şəhəri cavabda yox idi, cədvəldə boş kimi göründü.
@@ -21,8 +27,11 @@ Y: Bir sifarişdə bir neçə məhsul siyahı şəklində gələndə başqa sual
 @87
 S: Xidmət 5 sifariş olduğunu deyir, siz isə 2 aldınız. Səbəb səhifələmədir. Serveri kiçik funksiya ilə təqlid edirik.
 A: Birinci cavabda `total` və `pages` var. Dövr bütün səhifələri gəzir.
+H: «while s <= son:» «son = c["pages"]¶    s += 1»
 A: Arada bir dəfə 429 gəlir: gözləyib eyni səhifəni təkrar soruşuruq.
+H: «if status == 429:¶        print("429, gözləyirik")  # real işdə: time.sleep(5)¶        continue» R:1
 A: Sonda yığılan sayı `total` ilə tutuşdururuq.
+H: «print(len(yigilan), "/", c["total"], "| sorğu sayı:", cagiris)» R:2=ok
 K py: hamisi, cagiris = [101, 102, 103, 104, 105], 0¶def server(sehife):¶    global cagiris¶    cagiris += 1¶    if cagiris == 2:¶        return 429, None¶    return 200, {"total": 5, "pages": 3, "items": hamisi[(sehife - 1) * 2: sehife * 2]}¶¶yigilan, s, son = [], 1, 1¶while s <= son:¶    status, c = server(s)¶    if status == 429:¶        print("429, gözləyirik")  # real işdə: time.sleep(5)¶        continue¶    yigilan += c["items"]¶    son = c["pages"]¶    s += 1¶print(len(yigilan), "/", c["total"], "| sorğu sayı:", cagiris)
 R: 429, gözləyirik¶5 / 5 | sorğu sayı: 4
 N: Üç səhifə, bir təkrar: dörd sorğu. 5 / 5 tutuşur, data tamdır.
@@ -31,8 +40,11 @@ Y: Təkrar cəhdin də sərhədi olmalıdır: beş dəfə alınmadısa, dayanıb
 @88
 S: Hər səhər məzənnəni cədvələ yazan kod bu gün iki dəfə işlədi. Cədvəldə iki eyni sətir olacaqmı?
 A: Götür: yeni sətir gəlir. Yoxla: dəyər rəqəmdir və ağlabatan aralıqdadır.
+H: «if not 0.5 < mezenne < 5:¶        raise ValueError(f"şübhəli məzənnə: {mezenne}")» R:2=no
 A: Yaz: əvvəlki cədvələ əlavə edib tarix üzrə təkrarı silirik, sonuncunu saxlayırıq.
+H: «pd.concat([cedvel, yeni]).drop_duplicates("tarix", keep="last")»
 A: Eyni işi iki dəfə çağırıb sətir sayının dəyişmədiyini göstəririk.
+H: «c = yaz(c, "2026-12-24", 1.71)»* R:1=ok
 K py: import pandas as pd¶def yaz(cedvel, tarix, mezenne):¶    if not 0.5 < mezenne < 5:¶        raise ValueError(f"şübhəli məzənnə: {mezenne}")¶    yeni = pd.DataFrame({"tarix": [tarix], "mezenne": [mezenne]})¶    return pd.concat([cedvel, yeni]).drop_duplicates("tarix", keep="last")¶¶c = pd.DataFrame({"tarix": ["2026-12-23"], "mezenne": [1.70]})¶c = yaz(c, "2026-12-24", 1.71)¶c = yaz(c, "2026-12-24", 1.71)¶print(len(c), "sətir, son yenilənmə:", c["tarix"].max())¶try:¶    yaz(c, "2026-12-25", 170)¶except ValueError as e:¶    print(e)
 R: 2 sətir, son yenilənmə: 2026-12-24¶şübhəli məzənnə: 170
 N: İki dəfə işləmək zərər vermədi, səhv dəyər isə cədvələ düşmədi. Rəqəmlər nümunədir.

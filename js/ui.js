@@ -21,3 +21,5 @@ export const download=(name,text,type='text/plain')=>{const b=new Blob([text],{t
  // Telefon tətbiqində (APK) faylı Android özü yazır
  if(window.StudyApp){const r=new FileReader();r.onload=()=>window.StudyApp.save(name,r.result.split(',')[1]||'',type.split(';')[0]);r.readAsDataURL(b);return}
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+// Azərbaycan hərfləri olmadan yazılan söz də tapılsın: "musteri" = "müştəri"
+export const duz=s=>String(s).toLocaleLowerCase('az').replace(/[əıöüğşç]|i̇/g,c=>({ə:'e',ı:'i',ö:'o',ü:'u',ğ:'g',ş:'s',ç:'c'}[c]||'i'));

@@ -3,8 +3,11 @@ S: Mağaza bütün məlumatı bir Excel vərəqində saxlayır: hər satışda m
 T: musteri: musteri_id|ad|telefon;1|Aysel|050-111;2|Orxan|055-222
 T: sifaris: sifaris_id|musteri_id|mebleg;10|1|80;11|1|40;12|2|60
 A: Məlumatı iki cədvələ bölürük: müştəri bir dəfə yazılır, sifarişdə yalnız onun nömrəsi qalır.
+H: musteri:1=a sifaris:B1-B2=a musteri:2=b sifaris:B3=b
 A: `musteri_id` müştəri cədvəlində primary key, sifariş cədvəlində foreign key-dir.
+H: «m.musteri_id = s.musteri_id» musteri:A sifaris:B
 A: Ad lazım olanda iki cədvəli bu nömrə ilə birləşdiririk.
+H: «JOIN musteri m» sifaris:1-2=a musteri:1=a sifaris:3=b musteri:2=b R:1-2=a R:3=b
 K sql: SELECT s.sifaris_id, m.ad, m.telefon, s.mebleg¶FROM sifaris s¶JOIN musteri m ON m.musteri_id = s.musteri_id¶ORDER BY s.sifaris_id;
 R: sifaris_id|ad|telefon|mebleg;10|Aysel|050-111|80;11|Aysel|050-111|40;12|Orxan|055-222|60
 N: Aysel nömrəsini dəyişsə, bir sətir düzəlir və hər iki sifarişdə yeni nömrə görünür.
@@ -14,8 +17,11 @@ Y: Foreign key həm də qoruyucudur. Olmayan 99 nömrəli müştəriyə sifariş
 S: Marketinq "müştərilərin gəldiyi şəhərlərin siyahısını" istəyir, menecer isə "10% endirimlə qiymətləri". Hər ikisi SELECT-dir.
 T: sifaris: id|seher|mebleg;1|Bakı|200;2|Gəncə|150;3|Bakı|50
 A: Birinci sual üçün yalnız `seher` sütunu lazımdır, təkrarları DISTINCT çıxarır.
+H: sifaris:B
 A: İkinci sualda yeni sütun hesablayırıq və ona AS ilə aydın ad veririk.
+H: «mebleg * 0.9 AS endirimli» sifaris:C R:A-B=g R:C
 A: Mənbə cədvəl dəyişmir: endirim yalnız nəticədə görünür.
+H: «FROM sifaris» sifaris:*
 K sql: SELECT id, mebleg, mebleg * 0.9 AS endirimli¶FROM sifaris¶ORDER BY id;
 R: id|mebleg|endirimli;1|200|180.0;2|150|135.0;3|50|45.0
 N: Şəhər siyahısı üçün `SELECT DISTINCT seher FROM sifaris` iki sətir verərdi: Bakı və Gəncə.
@@ -25,8 +31,11 @@ Y: Niyə `SELECT *` yalnız tanışlıq üçündür? Birincisi, on lazımsız s�
 S: Tapşırıq: "Bakı və Gəncədən 100 manatdan böyük sifarişləri ver". Sorğu işlədi, amma nəticədə 40 manatlıq sifariş də var.
 T: sifaris: id|seher|mebleg;1|Bakı|40;2|Bakı|300;3|Gəncə|250;4|Gəncə|60;5|Şəki|500
 A: Səhv variant: `seher = 'Bakı' OR seher = 'Gəncə' AND mebleg > 100`. AND əvvəl işləyir, ona görə məbləğ şərti yalnız Gəncəyə aid olur.
+H: sifaris:1=no sifaris:2-3=ok sifaris:4-5=ds
 A: Şəhər şərtlərini mötərizəyə alırıq və ya IN yazırıq.
+H: «seher IN ('Bakı', 'Gəncə')» sifaris:B1-B4=a sifaris:5=ds
 A: Nəticədə ən kiçik məbləğə baxırıq: 100-dən böyük olmalıdır.
+H: «AND mebleg > 100» sifaris:2-3=ok sifaris:1,4,5=ds R:1-2=ok
 K sql: SELECT id, seher, mebleg¶FROM sifaris¶WHERE seher IN ('Bakı', 'Gəncə')¶  AND mebleg > 100¶ORDER BY id;
 R: id|seher|mebleg;2|Bakı|300;3|Gəncə|250
 N: İki sətir qaldı. Səhv variantda 1 nömrəli sifariş (40 AZN) də gələrdi, çünki "Bakı" şərti təkbaşına doğru idi.
@@ -36,8 +45,11 @@ Y: NULL olan sətirlər isə heç bir müqayisədən keçmir. Məbləği boş si
 S: Rəhbər "satış necədir?" soruşur. Beş sifariş var, birinin statusu yazılmayıb.
 T: sifaris: id|region|mebleg|status;1|Bakı|200|paid;2|Gəncə|100|paid;3|Bakı|400|;4|Gəncə|50|new;5|Bakı|300|paid
 A: Region üzrə bölürük: GROUP BY region.
+H: «GROUP BY region» sifaris:1,3,5=a sifaris:2,4=b
 A: Hər regionda say, cəm və orta hesablayırıq.
+H: «COUNT(*) AS say»=c «SUM(mebleg) AS cem, ROUND(AVG(mebleg), 1) AS orta»=c sifaris:C1,C3,C5=a sifaris:C2,C4=b R:A1-B1,D1-E1=a R:A2-B2,D2-E2=b
 A: COUNT(status) ilə COUNT(*) fərqindən boş statusların sayını görürük.
+H: «COUNT(*) AS say, COUNT(status) AS statuslu» sifaris:D3=no R:C=g R:B-C
 K sql: SELECT region, COUNT(*) AS say, COUNT(status) AS statuslu,¶       SUM(mebleg) AS cem, ROUND(AVG(mebleg), 1) AS orta¶FROM sifaris¶GROUP BY region¶ORDER BY cem DESC;
 R: region|say|statuslu|cem|orta;Bakı|3|2|900|300.0;Gəncə|2|2|150|75.0
 N: Bakıda 3 sifariş, 900 AZN. 3 ilə 2-nin fərqi o deməkdir ki, bir sifarişin statusu yazılmayıb.
@@ -47,8 +59,11 @@ Y: Sırasız nəticəyə arxalanmayın. `ORDER BY` yazmasanız, baza sətirləri
 S: "Ən azı iki ödənilmiş sifarişi olan müştəriləri tap." Burada iki şərt var və onlar fərqli yerə yazılır.
 T: sifaris: musteri|status|mebleg;Aysel|paid|100;Aysel|paid|50;Orxan|paid|300;Orxan|new|80;Leyla|new|20;Leyla|new|30
 A: "Ödənilmiş" bir sətrin xüsusiyyətidir, WHERE-ə gedir.
+H: «WHERE status = 'paid'» sifaris:1-3=ok sifaris:4-6=ds
 A: "Ən azı iki" qrupun xüsusiyyətidir, qruplaşdırandan sonra bilinir, HAVING-ə gedir.
+H: «GROUP BY musteri¶HAVING COUNT(*) >= 2» sifaris:1-2=a sifaris:3=b sifaris:4-6=ds
 A: Yoxlama: Orxanın iki sifarişi var, amma yalnız biri ödənilib. Nəticəyə düşməməlidir.
+H: «HAVING COUNT(*) >= 2» sifaris:1-2=a sifaris:3=no sifaris:4-6=ds R:1=a
 K sql: SELECT musteri, COUNT(*) AS say, SUM(mebleg) AS cem¶FROM sifaris¶WHERE status = 'paid'¶GROUP BY musteri¶HAVING COUNT(*) >= 2;
 R: musteri|say|cem;Aysel|2|150
 N: Yalnız Aysel uyğundur. WHERE-i unutsaydıq, Orxan və Leyla da siyahıya düşərdi.
@@ -59,8 +74,11 @@ S: Üç müştərimiz var. Rəhbər "hər müştərinin satışını" istəyir. 
 T: musteri: id|ad;1|Aysel;2|Orxan;3|Leyla
 T: sifaris: sifaris_id|musteri_id|mebleg;10|1|100;11|1|50;12|2|70
 A: "Hər müştəri" sözü əsas cədvəlin müştəri olduğunu deyir. O, solda durmalıdır.
+H: «FROM musteri m» musteri:*
 A: LEFT JOIN Leylanı da saxlayır, sifariş tərəfi isə NULL olur.
+H: «LEFT JOIN sifaris s ON s.musteri_id = m.id» musteri:1=a sifaris:1-2=a musteri:2=b sifaris:3=b musteri:3=no
 A: Sayda COUNT(*) yox, COUNT(s.sifaris_id) yazırıq. COUNT(*) Leylaya 1 yazardı, çünki sətir var.
+H: «COUNT(s.sifaris_id) AS say» sifaris:A1-A2=a sifaris:A3=b R:1=a R:2=b R:3=no
 K sql: SELECT m.ad, COUNT(s.sifaris_id) AS say, COALESCE(SUM(s.mebleg), 0) AS cem¶FROM musteri m¶LEFT JOIN sifaris s ON s.musteri_id = m.id¶GROUP BY m.ad¶ORDER BY cem DESC;
 R: ad|say|cem;Aysel|2|150;Orxan|1|70;Leyla|0|0
 N: Leyla heç nə almayıb. Bu da cavabdır: ona xatırlatma göndərmək olar.
@@ -72,8 +90,11 @@ T: sifaris: sid|mehsul_id|mebleg;1|7|300;2|8|40;3|7|200
 T: mehsul: mehsul_id|ad|kat_id;7|Masa|1;8|Lampa|2;9|Şam|2
 T: kat: kat_id|ad;1|Mebel;2|İşıq
 A: Yolu çəkirik: sifaris → mehsul → kat. Hər ox bir JOIN-dir.
+H: «ON m.mehsul_id = s.mehsul_id»=a «ON k.kat_id = m.kat_id»=b sifaris:B=a mehsul:A=a mehsul:C=b kat:A=b
 A: Birinci JOIN-dan sonra sətir sayı 3 qalmalıdır. Qaldı, deməli, açar təkrarlanmır.
+H: «JOIN mehsul m ON m.mehsul_id = s.mehsul_id» sifaris:1,3=a mehsul:1=a sifaris:2=b mehsul:2=b mehsul:3=ds
 A: İki cədvəldə `ad` sütunu var, ona görə k.ad yazırıq.
+H: «k.ad AS kateqoriya» sifaris:1,3=a mehsul:1=a kat:1=a sifaris:2=b mehsul:2=b kat:2=b mehsul:3=ds R:1=a R:2=b
 K sql: SELECT k.ad AS kateqoriya, COUNT(*) AS say, SUM(s.mebleg) AS satis¶FROM sifaris s¶JOIN mehsul m ON m.mehsul_id = s.mehsul_id¶JOIN kat k ON k.kat_id = m.kat_id¶GROUP BY k.ad¶ORDER BY satis DESC;
 R: kateqoriya|say|satis;Mebel|2|500;İşıq|1|40
 N: Cəm 540-dır, sifariş cədvəlinin cəmi də 540. JOIN heç nə itirməyib və çoxaltmayıb.
@@ -83,8 +104,11 @@ Y: Qısa adlar (s, m, k) yalnız yazını qısaltmaq üçün deyil. Onlar sütun
 S: Sifarişləri "kiçik", "orta", "böyük" qruplarına bölürük. Birinin məbləği məlum deyil və o, "böyük" qrupuna düşüb.
 T: sifaris: id|mebleg;1|40;2|250;3|;4|900
 A: Birinci şərt boş dəyəri tutmalıdır, yoxsa o, ELSE-ə düşəcək.
+H: «WHEN mebleg IS NULL THEN 'məlum deyil'» sifaris:3 R:3
 A: Sonra sərhədləri kiçikdən böyüyə yazırıq. İlk uyğun gələn şərt götürülür.
+H: «WHEN mebleg < 100 THEN 'kiçik'»=a «WHEN mebleg < 500 THEN 'orta'»=b sifaris:1=a sifaris:2=b R:1=a R:2=b
 A: Hər qrupu sayırıq, cəm 4 olmalıdır.
+H: «ELSE 'böyük'»=c sifaris:4=c R:4=c
 K sql: SELECT id,¶       CASE WHEN mebleg IS NULL THEN 'məlum deyil'¶            WHEN mebleg < 100 THEN 'kiçik'¶            WHEN mebleg < 500 THEN 'orta'¶            ELSE 'böyük' END AS qrup¶FROM sifaris¶ORDER BY id;
 R: id|qrup;1|kiçik;2|orta;3|məlum deyil;4|böyük
 N: Üçüncü sifariş indi öz yerindədir. İlk sətir olmasaydı, "böyük" sayılacaqdı.
@@ -94,8 +118,11 @@ Y: Eyni məntiq riyaziyyatda da işləyir: `100 + NULL` yenə NULL-dur. Hesabda 
 S: İki ilin satışını ay üzrə istəyirik. EXTRACT ilə yazılan hesabatda noyabr həm 2025, həm 2026-cı ili toplayıb.
 T: satis: tarix|mebleg;2025-11-03|100;2026-11-10|300;2026-11-25|50;2026-12-01|80
 A: Yalnız ayın nömrəsi ilə qruplaşdırsaq, 11-ci ay 450 AZN olar: iki il qarışır.
+H: satis:1-3=no
 A: DATE_TRUNC tarixi ayın birinə endirir və ili saxlayır.
+H: «DATE_TRUNC('month', tarix)» satis:1=a satis:2-3=b satis:4=c
 A: Nəticəni tarixə çeviririk ki, saat hissəsi görünməsin.
+H: «::date AS ay» satis:1=a satis:2-3=b satis:4=c R:1=a R:2=b R:3=c
 K sql: SELECT DATE_TRUNC('month', tarix)::date AS ay, SUM(mebleg) AS cem¶FROM satis¶GROUP BY 1¶ORDER BY 1;
 R: ay|cem;2025-11-01|100;2026-11-01|350;2026-12-01|80
 N: Noyabr satışı bir ildə 100-dən 350-yə qalxıb. EXTRACT variantında bu artım görünməzdi.
@@ -105,8 +132,11 @@ Y: Mətn tərəfdə də eyni diqqət lazımdır. "Bakı" və "Bakı " baza üç�
 S: "Orta sifarişdən böyük olan sifarişləri göstər." Ortanı bilmədən süzgəc qurmaq olmur, deməli, iş iki addımdır.
 T: sifaris: id|mebleg;1|100;2|200;3|600;4|300
 A: Birinci addım: ortanı tapırıq. (100 + 200 + 600 + 300) / 4 = 300.
+H: «SELECT AVG(mebleg) AS orta FROM sifaris» sifaris:B
 A: İkinci addım: hər sifarişi bu rəqəmlə müqayisə edirik.
+H: «WHERE s.mebleg > o.orta» sifaris:3=ok sifaris:1,2,4=ds
 A: Birinci addıma CTE ilə ad veririk ki, sorğu oxunsun.
+H: «WITH o AS (» «CROSS JOIN o» sifaris:3=ok sifaris:1,2,4=ds R:1=ok
 K sql: WITH o AS (¶    SELECT AVG(mebleg) AS orta FROM sifaris¶)¶SELECT s.id, s.mebleg, ROUND(s.mebleg - o.orta) AS ferq¶FROM sifaris s CROSS JOIN o¶WHERE s.mebleg > o.orta;
 R: id|mebleg|ferq;3|600|300
 N: Yalnız bir sifariş ortadan böyükdür. 300-lük sifariş ortaya bərabərdir, "böyük" deyil.
@@ -116,8 +146,11 @@ Y: Eyni işi subquery ilə də görmək olar: `WHERE mebleg > (SELECT AVG(mebleg
 S: Hər müştərinin son sifarişini tapmaq lazımdır. GROUP BY son tarixi verir, amma həmin sifarişin məbləğini yox.
 T: sifaris: musteri|tarix|mebleg;Aysel|2026-10-01|100;Aysel|2026-11-05|40;Orxan|2026-09-12|70;Orxan|2026-11-20|90;Orxan|2026-11-01|10
 A: Sətirləri müştərilərə bölürük (PARTITION BY), hər bölmədə təzədən köhnəyə nömrələyirik.
+H: «PARTITION BY musteri ORDER BY tarix DESC» sifaris:1-2=a sifaris:3-5=b
 A: 1 nömrəli sətir həmin müştərinin son sifarişidir.
+H: «WHERE sira = 1» sifaris:2=a sifaris:4=b sifaris:1,3,5=ds
 A: Window nəticəsini WHERE-də birbaşa işlətmək olmur, əvvəl CTE-yə salırıq.
+H: «WITH n AS (» «FROM n¶WHERE sira = 1» sifaris:2=a sifaris:4=b sifaris:1,3,5=ds R:1=a R:2=b
 K sql: WITH n AS (¶    SELECT *, ROW_NUMBER() OVER (PARTITION BY musteri ORDER BY tarix DESC) AS sira¶    FROM sifaris¶)¶SELECT musteri, tarix, mebleg¶FROM n¶WHERE sira = 1¶ORDER BY musteri;
 R: musteri|tarix|mebleg;Aysel|2026-11-05|40;Orxan|2026-11-20|90
 N: Hər müştəridən bir sətir qaldı və bütün sütunlar əlimizdədir.
@@ -127,8 +160,11 @@ Y: Window funksiyası sətirləri əzmir, yanına yazır. Ona görə "hər qrupd
 S: Gəncə sifarişlərinin statusunu "paid" etmək lazımdır. Səhv etsək, bütün cədvəl dəyişəcək. Addımları təhlükəsiz qururuq.
 T: sifaris: id|seher|status;1|Bakı|new;2|Gəncə|new;3|Gəncə|new;4|Şəki|new
 A: Əvvəl eyni şərtlə SELECT: neçə sətir dəyişəcək? İki.
+H: «WHERE seher = 'Gəncə'» sifaris:2-3=a R:A1=a
 A: BEGIN ilə əməliyyat açırıq, UPDATE edirik. Baza "UPDATE 2" yazmalıdır.
+H: sifaris:C2-C3
 A: Nəticəyə baxırıq. Düzdürsə COMMIT, şübhə varsa ROLLBACK.
+H: sifaris:2-3=ok sifaris:1,4=ds R:B1
 K sql: SELECT COUNT(*) AS deyisecek,¶       (SELECT COUNT(*) FROM sifaris) AS hamisi¶FROM sifaris¶WHERE seher = 'Gəncə';
 R: deyisecek|hamisi;2|4
 N: Sonra `BEGIN; UPDATE sifaris SET status = 'paid' WHERE seher = 'Gəncə';` yazırıq. "UPDATE 4" görsəydik, WHERE-i unutduğumuzu anlayıb ROLLBACK edərdik.
@@ -138,8 +174,11 @@ Y: SELECT ilə başlamağın ikinci faydası sayı əvvəlcədən bilməkdir. G�
 S: İki hesabat fərqli "noyabr satışı" göstərir: 700 və 1 000 AZN. İkisi də səhvsiz işləyən sorğudandır.
 T: sifaris: id|tarix|status|mebleg;1|2026-11-02|paid|400;2|2026-11-15|paid|300;3|2026-11-20|cancelled|300;4|2026-10-30|paid|250
 A: Tərif: "satış" nədir? Rəhbərlə razılaşdıq: noyabrda verilmiş və ödənilmiş sifarişlər.
+H: «WHERE tarix >= '2026-11-01' AND tarix < '2026-12-01'» sifaris:1-3=a sifaris:4=ds
 A: Sorğuda hər iki rəqəmi yan-yana çıxarırıq ki, fərqin səbəbi görünsün.
+H: «FILTER (WHERE status = 'paid') AS odenilen»=a «FILTER (WHERE status = 'cancelled') AS legv»=b sifaris:1-2=a sifaris:3=b sifaris:4=ds R:B1=a R:C1=b
 A: Yoxlama: hamısı minus ödənilən ləğv olunana bərabərdirmi? 1 000 − 700 = 300.
+H: R:A1 R:B1=a R:C1=b
 K sql: SELECT SUM(mebleg) AS hamisi,¶       SUM(mebleg) FILTER (WHERE status = 'paid') AS odenilen,¶       SUM(mebleg) FILTER (WHERE status = 'cancelled') AS legv¶FROM sifaris¶WHERE tarix >= '2026-11-01' AND tarix < '2026-12-01';
 R: hamisi|odenilen|legv;1000|700|300
 N: Fərq ləğv olunan bir sifarişdir. Hesabata yazırıq: "Satış = ödənilmiş sifarişlər".
@@ -149,8 +188,11 @@ Y: Eyni şərt bir neçə sorğuda təkrarlanırsa, onu bir yerdə saxlayın: CT
 S: Sorğu 40 saniyə çəkir. İçində `WHERE EXTRACT(YEAR FROM tarix) = 2026` var, tarix sütununda isə indeks mövcuddur.
 T: satis: id|tarix|mebleg;1|2025-12-31|100;2|2026-01-01|200;3|2026-12-31|300;4|2027-01-01|400
 A: Funksiya hər sətrin tarixini dəyişir, indeks isə dəyişməmiş tarixlərə görə qurulub. Baza onu işlədə bilmir.
+H: «EXTRACT(YEAR FROM tarix) = 2026» satis:B
 A: Şərti aralığa çeviririk: 1 yanvardan növbəti 1 yanvara qədər.
+H: «WHERE tarix >= '2026-01-01' AND tarix < '2027-01-01'» satis:2-3=ok satis:1,4=ds
 A: Sürətdən əvvəl nəticəni yoxlayırıq: iki variant eyni sətirləri verməlidir.
+H: satis:2-3=ok satis:1,4=ds R:1
 K sql: SELECT COUNT(*) AS aralıq,¶       (SELECT COUNT(*) FROM satis WHERE EXTRACT(YEAR FROM tarix) = 2026) AS funksiya¶FROM satis¶WHERE tarix >= '2026-01-01' AND tarix < '2027-01-01';
 R: aralıq|funksiya;2|2
 N: Hər iki variant 2 sətir verir, sərhəd günləri də düz düşür. İndi yeni variantı arxayın işlətmək olar.

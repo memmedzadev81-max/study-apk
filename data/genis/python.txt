@@ -1,8 +1,11 @@
 @42
 S: Notebook-da endirimi 10%-dən 20%-ə dəyişdiniz, amma son qiymət köhnə qaldı. Kod düzgündür, bəs niyə?
 A: Birinci hüceyrədə endirim yazılıb, ikincidə son qiymət hesablanıb.
+H: «endirim = 0.10¶son = qiymet * (1 - endirim)¶print("əvvəl:", son)» R:1
 A: Birincini dəyişib işlətdik, ikinciyə toxunmadıq. `son` hələ əvvəlki hesabın nəticəsidir.
+H: «endirim = 0.20¶print("endirim dəyişdi, son:", son)» R:2=no
 A: İkinci hüceyrəni də işlədəndən sonra dəyər yenilənir.
+H: «son = qiymet * (1 - endirim)¶print("yenidən hesablandı:", son)» R:3=ok
 K py: qiymet = 200¶endirim = 0.10¶son = qiymet * (1 - endirim)¶print("əvvəl:", son)¶endirim = 0.20¶print("endirim dəyişdi, son:", son)¶son = qiymet * (1 - endirim)¶print("yenidən hesablandı:", son)
 R: əvvəl: 180.0¶endirim dəyişdi, son: 180.0¶yenidən hesablandı: 160.0
 N: Python `son`-un hansı düsturdan yarandığını yadda saxlamır, yalnız dəyərini saxlayır.
@@ -11,8 +14,11 @@ Y: Notebook-da hüceyrələri istədiyiniz sıra ilə işlədə bilirsiniz, amma
 @43
 S: Fayldan iki məbləğ oxudunuz: "120" və "80". Topladınız, 12080 alındı.
 A: `type()` ilə baxırıq: hər ikisi `str`, yəni mətndir. Mətndə `+` yapışdırır.
+H: «print(a + b, type(a).__name__)» R:1=no
 A: `float()` ilə çevirib yenidən toplayırıq.
+H: «print(float(a) + float(b))» R:2=ok
 A: "95,5" kimi vergüllü yazı üçün əvvəl vergülü nöqtəyə çeviririk.
+H: «float(c.replace(",", "."))» R:3=ok
 K py: a, b, c = "120", "80", "95,5"¶print(a + b, type(a).__name__)¶print(float(a) + float(b))¶print(float(a) + float(b) + float(c.replace(",", ".")))
 R: 12080 str¶200.0¶295.5
 N: Cəm 295,5 AZN-dir. İlk nəticə xəta vermədi, sadəcə yanlış idi.
@@ -21,8 +27,11 @@ Y: Kəsr ədədlərdə bir xüsusiyyət də var: `0.1 + 0.2` dəqiq 0.3 vermir, 
 @44
 S: Müştəri statusu qaydası: 1 000 AZN-dən "gümüş", 5 000-dən "qızıl". 6 000 xərcləyən müştəri "gümüş" çıxır.
 A: Səhv variantda birinci şərt `x >= 1000` idi. 6 000 ona uyğundur, qalan şərtlərə baxılmır.
+H: «elif x >= 1000:»
 A: Böyük sərhədi yuxarı qoyuruq.
+H: «if x >= 5000:¶        return "qızıl"»=a «elif x >= 1000:¶        return "gümüş"»=b R:1=a
 A: Sərhədləri sınayırıq: 5 000, 4 999, 1 000, 999.
+H: «[6000, 5000, 4999, 1000, 999]» R:2=a R:3-4=b R:5=c
 K py: def status(x):¶    if x >= 5000:¶        return "qızıl"¶    elif x >= 1000:¶        return "gümüş"¶    return "adi"¶¶for x in [6000, 5000, 4999, 1000, 999]:¶    print(x, status(x))
 R: 6000 qızıl¶5000 qızıl¶4999 gümüş¶1000 gümüş¶999 adi
 N: Beş dəyərin hamısı qaydaya uyğundur, sərhədlər də daxil olmaqla.
@@ -31,8 +40,11 @@ Y: Niyə məhz 5 000 və 4 999 sınanır? Çünki 3 000 üçün `>` ilə `>=` ey
 @45
 S: Beş günlük satışdan həm cəmi, həm də neçə günün planı (200) keçdiyini tapmaq lazımdır.
 A: Dövrdən əvvəl iki qutu açırıq: `cem = 0` və `gun = 0`.
+H: «cem = 0¶gun = 0»
 A: Dövr hər günü götürür: cəmə əlavə edir, planı keçibsə, sayğacı bir artırır.
+H: «for s in satis:¶    cem += s¶    if s > 200:¶        gun += 1»
 A: Çap dövrdən sonra, girintisiz yazılır ki, bir dəfə çıxsın.
+H: «print("cəm:", cem, "| planı keçən gün:", gun)¶print("yoxlama:", sum(satis))» R:1 R:2=ok
 K py: satis = [150, 220, 200, 90, 310]¶cem = 0¶gun = 0¶for s in satis:¶    cem += s¶    if s > 200:¶        gun += 1¶print("cəm:", cem, "| planı keçən gün:", gun)¶print("yoxlama:", sum(satis))
 R: cəm: 970 | planı keçən gün: 2¶yoxlama: 970
 N: Dövrün cəmi hazır `sum()` ilə tutuşur. 200-ə bərabər gün "keçən" sayılmayıb.
@@ -41,8 +53,11 @@ Y: Cəm üçün hazır `sum()` varsa, dövr niyə lazımdır? Çünki hər sual 
 @46
 S: Sifarişlərdən üç şey istəyirik: neçə fərqli müştəri var, hər müştəri nə qədər xərcləyib, sonuncu sifariş kimindir.
 A: Sifarişlərin sırası vacibdir, ona görə onlar siyahıdadır. Sonuncu element `[-1]`.
+H: «[("Aysel", 100), ("Orxan", 40), ("Aysel", 60)]»=a «sifaris[-1][0]»=a R:3=a
 A: Fərqli müştərilər üçün set: təkrarları özü atır.
+H: «{ad for ad, _ in sifaris}»=b R:1=b
 A: Müştəri → cəm üçün lüğət. `get(ad, 0)` müştəri ilk dəfə görünəndə 0-dan başlayır.
+H: «cem = {}¶for ad, m in sifaris:¶    cem[ad] = cem.get(ad, 0) + m»=c R:2=c
 K py: sifaris = [("Aysel", 100), ("Orxan", 40), ("Aysel", 60)]¶print("fərqli müştəri:", len({ad for ad, _ in sifaris}))¶cem = {}¶for ad, m in sifaris:¶    cem[ad] = cem.get(ad, 0) + m¶print(cem)¶print("sonuncu:", sifaris[-1][0])
 R: fərqli müştəri: 2¶{'Aysel': 160, 'Orxan': 40}¶sonuncu: Aysel
 N: Bir data, üç sual, üç fərqli qab. Lüğətin cəmi 200, sifarişlərin cəmi də 200.
@@ -51,8 +66,11 @@ Y: Set sıranı saxlamır, ona görə `set(x)[0]` xəta verir. Tuple isə dəyi�
 @47
 S: Artım faizini on yerdə hesablayırsınız. Bir gün keçən ayın satışı 0 oldu və kod dayandı.
 A: Hesabı bir funksiyaya yığırıq: `artim(kecen, indi)`.
+H: «def artim(kecen, indi):» «return round((indi - kecen) / kecen * 100, 1)»
 A: Sıfır halını ayrıca həll edirik: faiz mənasızdır, `None` qaytarırıq.
+H: «if kecen == 0:¶        return None»
 A: `assert` ilə üç hal sınayırıq: artım, azalma, sıfır.
+H: «assert artim(200, 250) == 25.0¶assert artim(200, 150) == -25.0¶assert artim(0, 50) is None» R:1=ok
 K py: def artim(kecen, indi):¶    if kecen == 0:¶        return None¶    return round((indi - kecen) / kecen * 100, 1)¶¶assert artim(200, 250) == 25.0¶assert artim(200, 150) == -25.0¶assert artim(0, 50) is None¶print(artim(800, 1000), artim(0, 50))
 R: 25.0 None
 N: Üç sınaq da keçdi: `assert` səssizdirsə, hər şey qaydasındadır.
@@ -61,8 +79,11 @@ Y: Niyə 0 yox, `None`? Sıfır "dəyişiklik olmayıb" deməkdir, halbuki satı
 @48
 S: CSV-də məbləğlərdən biri "yoxdur" yazılıb. Kod `float("yoxdur")` sətrində dayanır və heç nə saxlanmır.
 A: Sətirləri bir-bir oxuyuruq, `try` ilə çevirməyə cəhd edirik.
+H: «for s in csv.DictReader(io.StringIO(metn)):¶    try:¶        yaxsi.append(float(s["mebleg"]))»
 A: Alınmayan sətri atmırıq, ayrıca siyahıya yazırıq.
+H: «except ValueError:¶        pis.append(s["id"])»
 A: Sonda sayı tutuşdururuq: yaxşı + pis = hamısı.
+H: «print(len(yaxsi), "düz,", len(pis), "pis:", pis)¶print("cəm:", sum(yaxsi))» R:1-2
 K py: import csv, io¶metn = "id,mebleg\n1,100\n2,yoxdur\n3,250\n"¶yaxsi, pis = [], []¶for s in csv.DictReader(io.StringIO(metn)):¶    try:¶        yaxsi.append(float(s["mebleg"]))¶    except ValueError:¶        pis.append(s["id"])¶print(len(yaxsi), "düz,", len(pis), "pis:", pis)¶print("cəm:", sum(yaxsi))
 R: 2 düz, 1 pis: ['2']¶cəm: 350.0
 N: 350 AZN hesablandı və 2 nömrəli sətrin problemli olduğu bilinir. Real işdə `io.StringIO` əvəzinə `open("satis.csv", encoding="utf-8")` yazılır.
@@ -71,8 +92,11 @@ Y: `except` yanında səhvin adını yazın. Tək `except:` hər şeyi, hətta s
 @49
 S: Beş filialın satışına 10% hədəf əlavə etmək və 300-dən böyükləri saymaq lazımdır. Bir filialın datası gəlməyib.
 A: Massivdə vurma hər elementə birdən aid olur, dövr lazım deyil.
+H: «s * 1.1» «(s > 300).sum()» R:1-2
 A: Boş dəyər `nan` kimi yazılır. Adi `mean` onu görüb `nan` qaytarır.
+H: «np.nan» «s.mean()» R:3=no
 A: `nanmean` boşu keçir, `isnan().sum()` neçə boş olduğunu sayır.
+H: «np.nanmean(s)» «np.isnan(s).sum()» R:3=ok
 K py: import numpy as np¶s = np.array([200, 350, np.nan, 400, 250])¶print(np.round(s * 1.1, 1))¶print("300-dən böyük:", (s > 300).sum())¶print(s.mean(), np.nanmean(s), "boş:", np.isnan(s).sum())
 R: [220. 385.  nan 440. 275.]¶300-dən böyük: 2¶nan 300.0 boş: 1
 N: Orta 300 AZN-dir, amma 5 filialdan 4-ü üzrə. Bu qeydi hesabata yazmaq lazımdır.
@@ -82,8 +106,11 @@ Y: `nan`-ın ortanı pozması nöqsan deyil, xəbərdarlıqdır: "burada bilməd
 S: Yeni fayl açılıb. İlk iki dəqiqədə nə bilmək olar?
 T: df: region|mebleg;Bakı|100;Gəncə|250;Bakı|;Şəki|400
 A: `shape` ilə ölçü: gözlədiyimiz qədər sətir varmı?
+H: «print(df.shape)» df:* R:1
 A: `isna().sum()` ilə boşlar, sonra `describe` ilə ən kiçik və ən böyük dəyər.
+H: «print(df.isna().sum().to_dict())¶print(df["mebleg"].min(), df["mebleg"].max(), df["mebleg"].mean())» df:B3=no R:2-3
 A: `loc` və `iloc` fərqini eyni sərhədlə yoxlayırıq.
+H: «df.loc[0:2]»=a «df.iloc[0:2]»=b df:1-2=b df:3=a R:4
 K py: print(df.shape)¶print(df.isna().sum().to_dict())¶print(df["mebleg"].min(), df["mebleg"].max(), df["mebleg"].mean())¶print(len(df.loc[0:2]), len(df.iloc[0:2]))
 R: (4, 2)¶{'region': 0, 'mebleg': 1}¶100.0 400.0 250.0¶3 2
 N: 4 sətir, 1 boş məbləğ. Orta 250 AZN-dir, o da 3 dəyərdən hesablanıb, 4-dən yox.
@@ -93,8 +120,11 @@ Y: `loc` ad üzrə işləyir və adların arasında "sonuncudan əvvəlki" anlay
 S: Region sütununda üç yazılış, məbləğdə isə mətn var. Təmizləməni sayla sübut edirik.
 T: df: region|mebleg;Bakı|100;bakı |200;Gəncə|səhv;Gəncə|50;Gəncə|50
 A: Region: boşluğu silib baş hərfi böyüdürük. Fərqli yazılış sayı azalmalıdır.
+H: «df["region"].str.strip().str.capitalize()» df:A1-A2=a R:1
 A: Məbləğ: çevrilməyənlər boş olur, neçə olduğunu sayırıq.
+H: «pd.to_numeric(df["mebleg"], errors="coerce")» df:B3=no R:2
 A: Son iki sətir eynidir. Silməzdən əvvəl soruşuruq: bu, təkrar yazıdır, yoxsa iki ayrı alış?
+H: «df.duplicated().sum()» df:4-5=b R:3
 K py: print("əvvəl:", df["region"].nunique(), "region")¶df["region"] = df["region"].str.strip().str.capitalize()¶df["mebleg"] = pd.to_numeric(df["mebleg"], errors="coerce")¶print("sonra:", df["region"].nunique(), "region,", df["mebleg"].isna().sum(), "boş")¶print("təkrar:", df.duplicated().sum(), "| cəm:", df["mebleg"].sum())
 R: əvvəl: 3 region¶sonra: 2 region, 1 boş¶təkrar: 1 | cəm: 400.0
 N: Region 3-dən 2-yə düşdü, 1 məbləğ oxunmadı, 1 şübhəli təkrar qaldı.
@@ -105,8 +135,11 @@ S: "Hər regionda neçə sifariş var və region müdiri kimdir?" Bir cədvəld�
 T: df: region|mebleg;Bakı|300;Bakı|100;Gəncə|250;Şəki|80
 T: mudir: region|ad;Bakı|Nərgiz;Gəncə|Tural
 A: groupby ilə region üzrə say və cəm. Hər region bir sətir olur.
+H: «df.groupby("region")["mebleg"].agg(say="count", cem="sum")» df:1-2=a df:3=b df:4=c
 A: `how="left"` ilə müdirin adını gətiririk. Şəkinin müdiri siyahıda yoxdur, amma sətir qalmalıdır.
+H: «n.merge(mudir, on="region", how="left")» df:1-2=a df:3=b df:4=c mudir:1=a mudir:2=b R:1=g R:2=a R:3=b R:4=c
 A: Yoxlama: birləşmədən əvvəl 3 sətir, sonra da 3; cəm 730.
+H: «print(len(n), len(r), r["cem"].sum())» R:5=ok
 K py: n = df.groupby("region")["mebleg"].agg(say="count", cem="sum").reset_index()¶r = n.merge(mudir, on="region", how="left")¶r["ad"] = r["ad"].fillna("yoxdur")¶print(r.to_string(index=False))¶print(len(n), len(r), r["cem"].sum())
 R: region  say  cem     ad¶  Bakı    2  400 Nərgiz¶ Gəncə    1  250  Tural¶  Şəki    1   80 yoxdur¶3 3 730
 N: Heç bir region itmədi. Şəkinin müdiri yazılmayıb, bunu kadrlardan soruşuruq.
@@ -116,8 +149,11 @@ Y: Əvvəl yığıb sonra birləşdirmək də düşünülmüş sıradır. Müdir
 S: Tarix sütunu "05.11.2026" kimidir. Format yazılmayanda proqram onu 11 may kimi oxuya bilər.
 T: df: tarix|mebleg;05.11.2026|100;20.11.2026|300;01.12.2026|50
 A: Formatı açıq yazırıq: gün, ay, il.
+H: «format="%d.%m.%Y"» df:A
 A: Ən kiçik və ən böyük tarixə baxırıq: data doğrudan noyabr və dekabrdır?
+H: «print(df["tarix"].min().date(), "-", df["tarix"].max().date())» df:A1=a df:A3=b R:1
 A: Ay üzrə cəm. Dekabrda yalnız bir gün var, müqayisə etmirik.
+H: «df.set_index("tarix")["mebleg"].resample("MS").sum()» df:1-2=a df:3=b R:2=a R:3=b
 K py: df["tarix"] = pd.to_datetime(df["tarix"], format="%d.%m.%Y")¶print(df["tarix"].min().date(), "-", df["tarix"].max().date())¶ay = df.set_index("tarix")["mebleg"].resample("MS").sum()¶for t, m in ay.items():¶    print(t.strftime("%Y-%m"), m)
 R: 2026-11-05 - 2026-12-01¶2026-11 400¶2026-12 50
 N: Noyabr 400, dekabr 50 AZN-dir. "Satış 8 dəfə düşdü" yazmaq olmaz: dekabrın cəmi bir günü var.
@@ -126,8 +162,11 @@ Y: `resample` boş dövrləri də göstərir. Oktyabr və dekabr satışı olub 
 @54
 S: Çatdırılma günlərini araşdırırıq. Orta 6 gündür, amma müştərilərin çoxu "2-3 günə gəldi" deyir.
 A: Kvartilləri tapırıq: Q1 və Q3, onların fərqi IQR-dir.
+H: «q1, q3 = np.percentile(gun, [25, 75])»
 A: Sərhəd = Q3 + 1,5 × IQR. Ondan böyük olanları siyahıya alırıq.
+H: «serhed = q3 + 1.5 * (q3 - q1)» «gun[gun > serhed]» R:2
 A: Silmirik: hər birinin niyə uzandığına baxırıq.
+H: «27» «gun.mean()» «np.median(gun)» R:1
 K py: import numpy as np¶gun = np.array([2, 2, 3, 3, 3, 4, 4, 27])¶q1, q3 = np.percentile(gun, [25, 75])¶serhed = q3 + 1.5 * (q3 - q1)¶print("orta:", gun.mean(), "median:", np.median(gun))¶print("sərhəd:", serhed, "kənar:", gun[gun > serhed])
 R: orta: 6.0 median: 3.0¶sərhəd: 5.875 kənar: [27]
 N: Tipik çatdırılma 3 gündür. Bir sifariş 27 gün çəkib və ortanı iki dəfə qaldırıb.
@@ -137,8 +176,11 @@ Y: Müşahidəni belə yazın: "Sifarişlərin çoxu 2–4 günə çatır (media
 S: Region satışlarını qrafikə çəkirik. Sətirlər əlifba sırasındadır, ən böyük sütun ortada itib.
 T: df: region|mebleg;Bakı|600;Gəncə|250;Sumqayıt|320;Şəki|130
 A: Əvvəl datanı qrafik üçün hazırlayırıq: `sort_values`. Zolaq qrafikində ən böyük yuxarıda dursun deyə artan sıra lazımdır.
+H: «d = df.sort_values("mebleg")» df:B R:1
 A: Başlıq üçün ən böyüyün payını hesablayırıq.
+H: «pay = d["mebleg"].max() / d["mebleg"].sum() * 100» df:B1=a
 A: Sonra qrafik: `plt.barh(d["region"], d["mebleg"])`, oxun adı `plt.xlabel("Satış, AZN")`.
+H: «print(f"{d['region'].iloc[-1]} satışın {pay:.0f}%-ni verir")» R:2=ok
 K py: d = df.sort_values("mebleg")¶print(d["region"].tolist())¶pay = d["mebleg"].max() / d["mebleg"].sum() * 100¶print(f"{d['region'].iloc[-1]} satışın {pay:.0f}%-ni verir")
 R: ['Şəki', 'Gəncə', 'Sumqayıt', 'Bakı']¶Bakı satışın 46%-ni verir
 N: Son sətri `plt.title(...)` içinə qoyuruq. Data dəyişəndə başlıq da özü dəyişir.
@@ -148,8 +190,11 @@ Y: Region adları uzundursa, şaquli sütunların altında yazılar üst-üstə 
 S: AI region hesabatı üçün kod verdi. İşlədi, nəticə göstərdi. Düz olduğunu necə bilək?
 T: df: region|mebleg;Bakı|300;|120;Gəncə|180
 A: AI kodu: `df.groupby("region")["mebleg"].sum()`. Cəmini çıxarırıq.
+H: «ai = df.groupby("region")["mebleg"].sum()» df:1=a df:3=b df:2=ds
 A: Mənbənin cəmi ilə tutuşdururuq. Fərq var: regionu boş olan sətir itib.
+H: «print("mənbə:", df["mebleg"].sum(), "AI:", ai.sum())» df:2=no R:1=no
 A: Düzəldirik: boş regiona "məlum deyil" yazırıq və yoxlamanı kodda saxlayırıq.
+H: «df["region"].fillna("məlum deyil")» «assert n.sum() == df["mebleg"].sum()» df:2=ok R:2=ok
 K py: ai = df.groupby("region")["mebleg"].sum()¶print("mənbə:", df["mebleg"].sum(), "AI:", ai.sum())¶df["region"] = df["region"].fillna("məlum deyil")¶n = df.groupby("region")["mebleg"].sum()¶assert n.sum() == df["mebleg"].sum()¶print("düzəldi:", n.to_dict())
 R: mənbə: 600 AI: 480¶düzəldi: {'Bakı': 300, 'Gəncə': 180, 'məlum deyil': 120}
 N: AI kodu 120 AZN-i, yəni satışın 20%-ni səssizcə itirirdi.
@@ -158,8 +203,11 @@ Y: `assert` sətri kodda qalmalıdır. Bu ay boş region olmasa da, gələn ay o
 @57
 S: Notebook-u həmkara göndərdiniz. Onun kompüterində ilk hüceyrə xəta verdi: fayl tapılmadı.
 A: Kodda `C:\Users\men\Desktop\satis.csv` yazılmışdı. Bu yol yalnız sizdə var.
+H: «"satis_2026_11.csv"»
 A: Yolu layihə qovluğuna görə yazırıq və ayarları yuxarıda bir yerə yığırıq.
+H: «QOVLUQ = Path("data")¶FAYL = QOVLUQ / "satis_2026_11.csv"» R:1
 A: Fayl yoxdursa, anlaşılmayan xəta yox, aydın mesaj çıxır.
+H: «if not FAYL.exists():¶    print(f"{FAYL.name} tapılmadı. Onu '{QOVLUQ}' qovluğuna qoyun.")» R:2=ok
 K py: from pathlib import Path¶QOVLUQ = Path("data")¶FAYL = QOVLUQ / "satis_2026_11.csv"¶print(FAYL.as_posix())¶if not FAYL.exists():¶    print(f"{FAYL.name} tapılmadı. Onu '{QOVLUQ}' qovluğuna qoyun.")
 R: data/satis_2026_11.csv¶satis_2026_11.csv tapılmadı. Onu 'data' qovluğuna qoyun.
 N: Həmkarınız nə etməli olduğunu bir cümlədən bilir. Növbəti ay yalnız faylın adı dəyişir.

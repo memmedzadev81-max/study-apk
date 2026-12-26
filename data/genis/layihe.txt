@@ -2,8 +2,11 @@
 S: Baş həkim: "Narazılıq artıb, baxın görək nə olub". Əlimizdə iki ayın qəbul datası var. Üç göstərici üç fərqli hekayə danışır.
 T: qebul: ay|xeste|gelmedi|sikayet;Oktyabr|400|40|8;Noyabr|600|54|15
 A: Qərarı soruşuruq: "Cavaba görə nə dəyişəcək?" Cavab: "Əlavə operator götürək, ya yox".
+H: -
 A: Şikayət sayı artıb: 8-dən 15-ə. Amma xəstə də çoxalıb.
+H: «SELECT ay, sikayet» qebul:D=no qebul:B=b R:A-B
 A: 100 xəstəyə düşən şikayəti və gəlməmə faizini hesablayırıq.
+H: «ROUND(100.0 * sikayet / xeste, 1) AS sikayet_100»=a «ROUND(100.0 * gelmedi / xeste, 1) AS gelmeme_faiz»=b qebul:D=a qebul:C=b R:C=a R:D=b
 K sql: SELECT ay, sikayet,¶       ROUND(100.0 * sikayet / xeste, 1) AS sikayet_100,¶       ROUND(100.0 * gelmedi / xeste, 1) AS gelmeme_faiz¶FROM qebul¶ORDER BY sikayet;
 R: ay|sikayet|sikayet_100|gelmeme_faiz;Oktyabr|8|2.0|10.0;Noyabr|15|2.5|9.0
 N: Şikayət sayı 88% çox görünür, 100 xəstəyə düşən isə 2-dən 2,5-ə qalxıb. Gəlməmə azalıb. Problem var, amma "iki dəfə artıb" qədər deyil.
@@ -13,8 +16,11 @@ Y: Təsdiq üçün beş sətir kifayətdir: sual, qərar, göstərici, dövr, m�
 S: Reytinq faylı gəlib. Analizdən əvvəl bir sorğu ilə altı yoxlamanın əsaslarını edirik.
 T: rey: id|filial|ulduz|tarix;1|A|5|2026-11-02;2|A|4|2026-11-03;2|A|4|2026-11-03;3|B||2026-11-04;4|B||2026-11-05;5|B|9|2027-03-01
 A: Say və təkrar: COUNT(*) ilə COUNT(DISTINCT id) fərqi.
+H: «COUNT(*) - COUNT(DISTINCT id) AS tekrar»=a rey:2-3=a R:A1=g R:B1=a
 A: Boş və məntiq: ulduzu yazılmayanlar, 1–5 aralığından kənar olanlar.
+H: «COUNT(*) FILTER (WHERE ulduz IS NULL) AS bos»=b «COUNT(*) FILTER (WHERE ulduz NOT BETWEEN 1 AND 5) AS mentiqsiz»=c rey:C4-C5=b rey:C6=c R:C1=b R:D1=c
 A: Tarix: hesabat günündən (25 dekabr 2026) sonrakı yazılar.
+H: «COUNT(*) FILTER (WHERE tarix > '2026-12-25') AS gelecek»=d rey:D6=d R:E1=d
 K sql: SELECT COUNT(*) AS setir,¶       COUNT(*) - COUNT(DISTINCT id) AS tekrar,¶       COUNT(*) FILTER (WHERE ulduz IS NULL) AS bos,¶       COUNT(*) FILTER (WHERE ulduz NOT BETWEEN 1 AND 5) AS mentiqsiz,¶       COUNT(*) FILTER (WHERE tarix > '2026-12-25') AS gelecek¶FROM rey;
 R: setir|tekrar|bos|mentiqsiz|gelecek;6|1|2|1|1
 N: 6 sətirdən yalnız 2-si tam sağlamdır və ikisi də A filialındandır. B filialı haqqında hələ heç nə demək olmaz.
@@ -24,8 +30,11 @@ Y: Yoxlamanın nəticəsini hesabatın əvvəlində bir sətirlə verin: "6 sət
 S: Hipermarketin dövriyyəsi 10 000-dən 8 640 AZN-ə düşüb. Rəhbər reklam vermək istəyir. Əvvəl düşüşü hissələrə bölürük.
 T: ay: ad|cek|dovriyye;Oktyabr|500|10000;Noyabr|480|8640
 A: Dövriyyə = çek sayı × orta çek.
+H: «ROUND(1.0 * dovriyye / cek, 2) AS orta_cek» ay:B=a ay:C=b R:A-C=g R:D
 A: Çek sayı 500-dən 480-ə: −4%. Orta çek 20-dən 18-ə: −10%.
+H: «ROUND(100.0 * cek / 500 - 100, 1) AS cek_ferq»=a «ROUND(100.0 * dovriyye / cek / 20 - 100, 1) AS orta_ferq»=b ay:B=a R:E=a R:F=b
 A: Düşüşün çoxu orta çekdəndir: gələn var, amma az alır.
+H: R:F2=no
 K sql: SELECT ad, cek, dovriyye, ROUND(1.0 * dovriyye / cek, 2) AS orta_cek,¶       ROUND(100.0 * cek / 500 - 100, 1) AS cek_ferq,¶       ROUND(100.0 * dovriyye / cek / 20 - 100, 1) AS orta_ferq¶FROM ay ORDER BY cek DESC;
 R: ad|cek|dovriyye|orta_cek|cek_ferq|orta_ferq;Oktyabr|500|10000|20.00|0.0|0.0;Noyabr|480|8640|18.00|-4.0|-10.0
 N: 0,96 × 0,90 = 0,864, yəni dövriyyə 13,6% düşüb. Reklam adam gətirir, burada isə səbətin niyə kiçildiyini öyrənmək lazımdır.
@@ -35,8 +44,11 @@ Y: Növbəti addım orta çeki də bölməkdir: çekdə məhsul sayı azalıb, y
 S: Direktor: "Müştərilərimiz qayıtmır". İki aylıq kohortu yan-yana qururuq: sentyabrda və oktyabrda ilk dəfə alanlar.
 T: alis: musteri|ay;1|2026-09-01;1|2026-10-01;1|2026-11-01;2|2026-09-01;3|2026-09-01;3|2026-10-01;4|2026-09-01;5|2026-10-01;5|2026-11-01;6|2026-10-01;6|2026-11-01;7|2026-10-01
 A: Hər müştərinin ilk ayı onun kohortudur.
+H: «MIN(ay) AS ilk» alis:1,4,5,7=a alis:8,10,12=b R:A1-B1=a R:A2-B2=b
 A: Hər alış üçün ilk aydan neçə ay keçdiyini tapırıq.
+H: «FILTER (WHERE a.ay = (k.ilk + INTERVAL '1 month')::date) AS ay1» alis:2,6=a alis:9,11=b R:C1=a R:C2=b
 A: Fərqli müştəriləri sayırıq. Oktyabr kohortunun ikinci ayı (dekabr) datada yoxdur, boş qalır.
+H: «WHEN (k.ilk + INTERVAL '2 month')::date <= '2026-11-01'» alis:3=a R:D1=a R:D2=no
 K sql: WITH k AS (SELECT musteri, MIN(ay) AS ilk FROM alis GROUP BY musteri)¶SELECT k.ilk AS kohort,¶       COUNT(DISTINCT a.musteri) FILTER (WHERE a.ay = k.ilk) AS ay0,¶       COUNT(DISTINCT a.musteri) FILTER (WHERE a.ay = (k.ilk + INTERVAL '1 month')::date) AS ay1,¶       CASE WHEN (k.ilk + INTERVAL '2 month')::date <= '2026-11-01'¶            THEN COUNT(DISTINCT a.musteri) FILTER (WHERE a.ay = (k.ilk + INTERVAL '2 month')::date) END AS ay2¶FROM k JOIN alis a USING (musteri)¶GROUP BY k.ilk ORDER BY 1;
 R: kohort|ay0|ay1|ay2;2026-09-01|4|2|1;2026-10-01|3|2|
 N: Sentyabrda gələn 4 nəfərdən 2-si (50%), oktyabrda gələn 3 nəfərdən 2-si (67%) növbəti ay qayıdıb. Bu, yaxşılaşma ola bilər, amma 7 müştəri nəticə üçün azdır.
@@ -47,8 +59,11 @@ S: Tikinti layihəsində büdcə 1 000, xərc 900 olmalıdır. Sizin sorğu isə
 T: budce: merhele|mebleg;Bünövrə|600;Bünövrə|400
 T: xerc: merhele|mebleg;Bünövrə|500;Bünövrə|400
 A: İki cədvəldə də mərhələyə iki sətir düşür. Birbaşa JOIN 2 × 2 = 4 sətir verir.
+H: «(SELECT SUM(b2.mebleg) FROM budce b2 JOIN xerc x2 USING (merhele)) AS sehv_plan» budce:*=no R:E1=no
 A: Hər tərəfi mərhələ üzrə bir sətrə yığırıq.
+H: «SELECT merhele, SUM(mebleg) AS plan FROM budce GROUP BY merhele»=a «SELECT merhele, SUM(mebleg) AS fakt FROM xerc GROUP BY merhele»=b budce:*=a xerc:*=b
 A: Sonra birləşdiririk və cəmi mənbə ilə tutuşdururuq.
+H: «FROM b LEFT JOIN x USING (merhele)» budce:*=a xerc:*=b R:A1=g R:B1=a R:C1=b R:D1
 K sql: WITH b AS (SELECT merhele, SUM(mebleg) AS plan FROM budce GROUP BY merhele),¶     x AS (SELECT merhele, SUM(mebleg) AS fakt FROM xerc GROUP BY merhele)¶SELECT b.merhele, b.plan, x.fakt, b.plan - x.fakt AS qaliq,¶       (SELECT SUM(b2.mebleg) FROM budce b2 JOIN xerc x2 USING (merhele)) AS sehv_plan¶FROM b LEFT JOIN x USING (merhele);
 R: merhele|plan|fakt|qaliq|sehv_plan;Bünövrə|1000|900|100|2000
 N: Düzgün plan 1 000-dir. Birbaşa JOIN hər büdcə sətrini xərc sətirlərinin sayı qədər təkrarladı.
@@ -58,8 +73,11 @@ Y: Bunun üçün hər cədvəldə "bir sətir nədir?" sualını yazın. Büdcə
 S: Onlayn mağazada səbətdən ödənişə keçid düşüb. Rəhbər reklam büdcəsini artırmaq istəyir. Kəsik cihaz üzrədir.
 T: huni: cihaz|sebet|odenis;Telefon|600|180;Kompüter|400|280
 A: Ümumi keçid: 460 / 1 000 = 46%.
+H: huni:B-C R:A-C
 A: Cihaz üzrə bölürük: telefon və kompüter ayrıca.
+H: «ROUND(100.0 * odenis / sebet, 0) AS faiz» huni:1=a huni:2=b R:D1=a R:D2=b
 A: Telefon kompüter qədər işləsəydi, neçə ödəniş əlavə olardı?
+H: «ROUND(0.7 * sebet - odenis, 0) AS itki» R:E=g R:E1
 K sql: SELECT cihaz, sebet, odenis,¶       ROUND(100.0 * odenis / sebet, 0) AS faiz,¶       ROUND(0.7 * sebet - odenis, 0) AS itki¶FROM huni ORDER BY faiz;
 R: cihaz|sebet|odenis|faiz|itki;Telefon|600|180|30|240;Kompüter|400|280|70|0
 N: Problem telefondadır: 30%-ə qarşı 70%. Fərq bağlansa, 240-a qədər əlavə ödəniş mümkündür. Bu yuxarı həddir, telefonda alış adətən onsuz da bir az azdır.
@@ -69,8 +87,11 @@ Y: Növbəti sual "nə vaxtdan?"dır. Telefonun faizini gün-gün çəkin. Düz 
 S: Test bitib: A-da 5 060 nəfər, B-də 4 940 nəfər olub. Alanlar 506 və 593. Nəticəyə etibar edək?
 T: test: Qrup|Nəfər|Alan;A|5060|506;B|4940|593
 A: Əvvəl bölgü: plan 50/50 idi. Gözlənən 5 000, sapma 60. Təsadüfi sapmanın ölçüsü √10000 / 2 = 50, yəni 1,2 qat. 2-dən kiçikdir, normaldır.
+H: «print("bölgü sapması:", (na - (na + nb) / 2) / (sqrt(na + nb) / 2))» test:B R:1
 A: Faizlər və fərq.
+H: «pa, pb = a / na, b / nb» test:1=a test:2=b R:2
 A: Fərqin 95% intervalı.
+H: «print(f"interval {pb - pa - 1.96 * x:.1%} ... {pb - pa + 1.96 * x:.1%}")» R:3=ok
 K py: from math import sqrt¶na, nb, a, b = 5060, 4940, 506, 593¶print("bölgü sapması:", (na - (na + nb) / 2) / (sqrt(na + nb) / 2))¶pa, pb = a / na, b / nb¶x = sqrt(pa * (1 - pa) / na + pb * (1 - pb) / nb)¶print(f"A {pa:.1%}, B {pb:.1%}, fərq {pb - pa:.1%}")¶print(f"interval {pb - pa - 1.96 * x:.1%} ... {pb - pa + 1.96 * x:.1%}")
 R: bölgü sapması: 1.2¶A 10.0%, B 12.0%, fərq 2.0%¶interval 0.8% ... 3.2%
 N: Bölgü sağlamdır, interval sıfırdan yuxarıdır. B-ni tətbiq etmək olar, gözlənən artım 0,8–3,2 bənddir.
@@ -80,8 +101,11 @@ Y: Müddəti əvvəlcədən seçmək də eyni səbəbdəndir. Hər gün baxıb i
 S: Taksi şirkəti: "Bazar ertəsi sifariş 40% artdı!" Bu xəbərdir, yoxsa həftənin adi ritmi?
 T: gun: tarix|sifaris;2026-11-01|500;2026-11-02|680;2026-11-08|500;2026-11-09|700;2026-11-15|520;2026-11-16|714
 A: Bazar günü 500, bazar ertəsi 700: doğrudan 40% çoxdur. Amma hər həftə belədir.
+H: gun:3=a gun:4=b R:A-B
 A: Hər günü öz həftə günü ilə müqayisə edirik: PARTITION BY həftənin günü, LAG isə keçən həftə.
+H: «LAG(sifaris) OVER w AS kecen_hefte» «PARTITION BY EXTRACT(DOW FROM tarix) ORDER BY tarix» gun:1,3,5=a gun:2,4,6=b R:C1,C3,C5=a R:C2,C4,C6=b
 A: Fərqi faizlə yazırıq.
+H: «ROUND(100.0 * sifaris / LAG(sifaris) OVER w - 100, 1) AS ferq» R:D
 K sql: SELECT tarix, sifaris,¶       LAG(sifaris) OVER w AS kecen_hefte,¶       ROUND(100.0 * sifaris / LAG(sifaris) OVER w - 100, 1) AS ferq¶FROM gun¶WINDOW w AS (PARTITION BY EXTRACT(DOW FROM tarix) ORDER BY tarix)¶ORDER BY tarix;
 R: tarix|sifaris|kecen_hefte|ferq;2026-11-01|500||;2026-11-02|680||;2026-11-08|500|500|0.0;2026-11-09|700|680|2.9;2026-11-15|520|500|4.0;2026-11-16|714|700|2.0
 N: Həqiqi artım həftədə 2–4%-dir. 40% isə bazarla bazar ertəsinin adi fərqidir.
@@ -91,8 +115,11 @@ Y: Sonra hadisələrə baxın: bayram, yağış, konsert. Onlar bir günü qald�
 S: Abunə xidməti üçün noyabr churn-unu hesablayırıq. Üç nəfər üç cavab verir: 17% (1 / 6), 25% (1 / 4) və 33% (2 / 6).
 T: abune: id|baslama|bitme;1|2026-08-01|;2|2026-09-10|2026-11-12;3|2026-10-05|;4|2026-07-01|;5|2026-06-01|2026-09-30;6|2026-11-03|2026-11-25;7|2026-11-10|
 A: 1 noyabrda aktiv olanlar: noyabrdan əvvəl başlayıb, o vaxta qədər bitməyənlər.
+H: «WHERE baslama < '2026-11-01'¶  AND (bitme IS NULL OR bitme >= '2026-11-01')» abune:1-4=ok abune:5-7=ds R:A1=ok
 A: Onlardan noyabrda gedənlər. 6 nömrəli noyabrda gəlib getdiyi üçün bura düşmür.
+H: «COUNT(*) FILTER (WHERE bitme >= '2026-11-01' AND bitme < '2026-12-01') AS getdi» abune:2=no abune:1,3,4=ok abune:5-7=ds R:B1=no
 A: Churn = gedənlər / əvvəldə aktiv olanlar.
+H: «ROUND(100.0 * COUNT(*) FILTER (WHERE bitme >= '2026-11-01' AND bitme < '2026-12-01') / COUNT(*), 0) AS churn» R:C1
 K sql: SELECT COUNT(*) AS evvelde,¶       COUNT(*) FILTER (WHERE bitme >= '2026-11-01' AND bitme < '2026-12-01') AS getdi,¶       ROUND(100.0 * COUNT(*) FILTER (WHERE bitme >= '2026-11-01' AND bitme < '2026-12-01') / COUNT(*), 0) AS churn¶FROM abune¶WHERE baslama < '2026-11-01'¶  AND (bitme IS NULL OR bitme >= '2026-11-01');
 R: evvelde|getdi|churn;4|1|25
 N: 1 noyabrda 4 aktiv abunəçi vardı, biri getdi: churn 25%-dir.
@@ -102,8 +129,11 @@ Y: 6 nömrəli müştəri itməsin: onu ayrıca göstəricidə, "ilk ayda gedən
 S: Hesabatda yazılıb: "A şöbəsinin orta maaşı 1 200, B-ninki 1 800. A ədalətsizdir". Səviyyəyə görə bölürük.
 T: isci: sobe|seviyye|say|maas;A|kiçik|8|1000;A|böyük|2|2000;B|kiçik|2|1000;B|böyük|8|2000
 A: Şöbə üzrə orta: hər səviyyənin maaşını işçi sayı ilə çəkiləndiririk.
+H: «SUM(say * maas) / SUM(say) AS orta» isci:1-2=a isci:3-4=b R:A1-B1=a R:A2-B2=b
 A: Səviyyə daxilində müqayisə: kiçik 1 000 və 1 000, böyük 2 000 və 2 000.
+H: «MAX(maas) FILTER (WHERE seviyye = 'kiçik') AS kicik»=c «MAX(maas) FILTER (WHERE seviyye = 'böyük') AS boyuk»=d isci:1,3=c isci:2,4=d R:C=c R:D=d
 A: Fərqin mənbəyi tərkibdir: A-da kiçik, B-də böyük səviyyə çoxdur.
+H: «SUM(say) FILTER (WHERE seviyye = 'böyük') AS boyuk_say» isci:C2=a isci:C4=b R:E1=a R:E2=b
 K sql: SELECT sobe,¶       SUM(say * maas) / SUM(say) AS orta,¶       MAX(maas) FILTER (WHERE seviyye = 'kiçik') AS kicik,¶       MAX(maas) FILTER (WHERE seviyye = 'böyük') AS boyuk,¶       SUM(say) FILTER (WHERE seviyye = 'böyük') AS boyuk_say¶FROM isci GROUP BY sobe ORDER BY sobe;
 R: sobe|orta|kicik|boyuk|boyuk_say;A|1200|1000|2000|2;B|1800|1000|2000|8
 N: Eyni səviyyədə maaşlar eynidir. 600 AZN fərq tamamilə səviyyələrin payından yaranır.
@@ -113,8 +143,11 @@ Y: Amma iş burada bitmir. "Fərq səviyyədəndir" cavabı yeni sual açır: A-
 S: Marketinq hamıya 10% endirim göndərmək istəyir. RFM ilə müştəriləri ayırıb hərəsinə uyğun addım seçirik. Hesabat günü 1 dekabrdır.
 T: sifaris: musteri|tarix|mebleg;Aysel|2026-11-20|200;Aysel|2026-11-01|150;Aysel|2026-10-05|180;Orxan|2026-06-10|300;Orxan|2026-05-02|250;Leyla|2026-11-25|60
 A: R: son alışdan neçə gün keçib. F: sifariş sayı. M: ümumi məbləğ.
+H: «DATE '2026-12-01' - MAX(tarix) AS gun»=a «COUNT(*) AS say»=b «SUM(mebleg) AS cem»=c sifaris:B=a sifaris:C=c R:A=g R:B=a R:C=b R:D=c
 A: Sadə qayda: 90 gündən çox alış yoxdursa, "gedən"; 3 və daha çox sifariş varsa, "sadiq"; qalanı "yeni".
+H: «WHEN gun > 90 THEN 'gedən'»=a «WHEN say >= 3 THEN 'sadiq'»=b «ELSE 'yeni'»=c R:E1=a R:E2=b R:E3=c
 A: Hər seqmentə bir addım yazırıq.
+H: R:E
 K sql: WITH r AS (¶    SELECT musteri, DATE '2026-12-01' - MAX(tarix) AS gun,¶           COUNT(*) AS say, SUM(mebleg) AS cem¶    FROM sifaris GROUP BY musteri¶)¶SELECT *, CASE WHEN gun > 90 THEN 'gedən'¶               WHEN say >= 3 THEN 'sadiq' ELSE 'yeni' END AS seqment¶FROM r ORDER BY cem DESC;
 R: musteri|gun|say|cem|seqment;Orxan|174|2|550|gedən;Aysel|11|3|530|sadiq;Leyla|6|1|60|yeni
 N: Orxan ən çox xərcləyəndir, amma yarım ildir yoxdur: ona şəxsi xatırlatma. Ayselə yeni məhsul xəbəri, Leylaya ikinci alış təklifi.
@@ -124,8 +157,11 @@ Y: 90 gün qaydası hamı üçün eyni deyil. Çörək mağazasında iki həftə
 S: Xəstəxana panelində "ən çox gəlməmə hansı gündür?" sualına cavab lazımdır. Say və faiz fərqli gün göstərir.
 T: Qebul: No|XesteID|Gun|Gelmedi;1|11|1-Bazar ertəsi|1;2|12|1-Bazar ertəsi|0;3|11|1-Bazar ertəsi|1;4|13|1-Bazar ertəsi|0;5|14|1-Bazar ertəsi|0;6|15|1-Bazar ertəsi|0;7|16|5-Cümə|1;8|12|5-Cümə|0
 A: Qəbul sayı = sətir sayı, xəstə sayı = fərqli xəstə.
+H: «Qəbul = COUNTROWS(Qebul)¶Xəstə = DISTINCTCOUNT(Qebul[XesteID])» Qebul:1-6=a Qebul:7-8=b R:A1-C1=a R:A2-C2=b
 A: Gəlməmə faizi = gəlməyənlər / qəbul sayı.
+H: «Gəlmədi = SUM(Qebul[Gelmedi])¶Gəlməmə faizi = ROUND(DIVIDE([Gəlmədi], [Qəbul]), 2)» Qebul:D1,D3,D7=no R:D=g R:E
 A: Günün adının əvvəlinə nömrə yazılıb ki, əlifba yox, həftə sırası ilə düzülsün.
+H: Qebul:C R:A
 G: Qebul.Gun
 K dax: Qəbul = COUNTROWS(Qebul)¶Xəstə = DISTINCTCOUNT(Qebul[XesteID])¶Gəlmədi = SUM(Qebul[Gelmedi])¶Gəlməmə faizi = ROUND(DIVIDE([Gəlmədi], [Qəbul]), 2)
 R: Gun|Qəbul|Xəstə|Gəlmədi|Gəlməmə faizi;1-Bazar ertəsi|6|5|2|0.33;5-Cümə|2|2|1|0.5
@@ -137,8 +173,11 @@ S: Tikinti hesabatında ƏDV faizi 14 düsturun içinə yazılıb. Faizi "Ferziy
 T: Data: Mərhələ|Plan|Fakt;Bünövrə|1000|1100;Divar|2000|1900;Dam|1500|0
 T: Ferziyye: Ad|Dəyər;ƏDV|0.18;Hədd|0.05
 A: Hesabat yalnız Data və Ferziyye vərəqlərindən oxuyur, özündə rəqəm saxlamır.
+H: Data:* Ferziyye:*
 A: Fakt cəmi, ƏDV ilə cəm, başlanmış mərhələlər üzrə fərq.
+H: R:1-2
 A: Dam hələ başlamayıb (0), onu qənaət kimi göstərmirik.
+H: Data:4=ds R:3
 K xl: =SUM(Data!C2:C4)¶=SUM(Data!C2:C4)*(1+Ferziyye!B2)¶=SUM(Data!C2:C4)-SUMIFS(Data!B2:B4,Data!C2:C4,">0")¶=IF((Data!C2-Data!B2)/Data!B2>Ferziyye!B3,"diqqət","normal")
 R: 3000;3540;0;diqqət
 N: Başlanmış mərhələlər üzrə fərq sıfırdır: Bünövrə 100 artıq, Divar 100 az. Bünövrə 5%-lik həddi keçdiyi üçün işarələnir.
@@ -147,8 +186,11 @@ Y: Üç vərəq üç fərqli dəyişmə səbəbi deməkdir. Data yeni ödəniş 
 @80
 S: Rəhbərin 3 dəqiqəsi var. Siz isə iki həftə işləmisiniz və 14 qrafikiniz var. Telefon hunisinin nəticəsini bir səhifəyə sığdırırıq.
 A: Birinci cümlə nəticədir, etdiyiniz işin tarixçəsi yox.
+H: «NƏTİCƏ   Telefonda ödəniş düyməsi işləmir, ayda təxminən 7 200 AZN itiririk.»
 A: Sonra bir sübut: iki rəqəm, bir qrafik.
+H: «SÜBUT    Səbətdən ödənişə keçid: telefon 30%, kompüter 70% (1 000 səbət, noyabr).»
 A: Sonda əminlik və konkret təklif: kim, nə, nə vaxt.
+H: «ƏMİNLİK  Fərqə əminik. Səbəb düymədir, bu isə ehtimaldır, sınaqla yoxlanmalıdır.¶TƏKLİF   Texniki komanda çərşənbəyə qədər düyməni yoxlasın. Reklam büdcəsi hələlik artmasın.»
 K txt: NƏTİCƏ   Telefonda ödəniş düyməsi işləmir, ayda təxminən 7 200 AZN itiririk.¶SÜBUT    Səbətdən ödənişə keçid: telefon 30%, kompüter 70% (1 000 səbət, noyabr).¶ƏMİNLİK  Fərqə əminik. Səbəb düymədir, bu isə ehtimaldır, sınaqla yoxlanmalıdır.¶TƏKLİF   Texniki komanda çərşənbəyə qədər düyməni yoxlasın. Reklam büdcəsi hələlik artmasın.¶HESAB    240 itən ödəniş x 30 AZN orta çek
 V: print(240*30) => 7200
 N: Beş sətir, bir qərar. 14 qrafik əlavədə qalır, sual çıxsa, göstərirsiniz.

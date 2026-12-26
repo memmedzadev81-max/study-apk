@@ -1,8 +1,11 @@
 @81
 S: Qovluğunuzda "hesabat.sql", "hesabat_son.sql", "hesabat_son_2.sql" var. Hansı düzdür? Eyni işi Git ilə görürük.
 A: `git init` qovluğa yaddaş əlavə edir. Bir dəfə yazılır.
+H: «git init -q»
 A: Faylı yaradırıq, seçirik (`add`), izahla saxlayırıq (`commit`).
+H: «echo "SELECT * FROM orders;" > hesabat.sql¶git add hesabat.sql¶git commit -q -m "Hesabatın ilk variantı"» R:2
 A: Dəyişiklikdən sonra eyni iki addım təkrar olunur. Faylın adı isə dəyişmir.
+H: «echo "SELECT region, SUM(amount) FROM orders GROUP BY region;" > hesabat.sql¶git add hesabat.sql¶git commit -q -m "Region üzrə cəm əlavə olundu"» R:1
 K sh: git init -q¶echo "SELECT * FROM orders;" > hesabat.sql¶git add hesabat.sql¶git commit -q -m "Hesabatın ilk variantı"¶echo "SELECT region, SUM(amount) FROM orders GROUP BY region;" > hesabat.sql¶git add hesabat.sql¶git commit -q -m "Region üzrə cəm əlavə olundu"¶git log --format=%s
 R: Region üzrə cəm əlavə olundu¶Hesabatın ilk variantı
 N: Qovluqda bir fayl var, tarixçədə isə iki variant. Hər birinin yanında niyə dəyişdiyi yazılıb.
@@ -11,8 +14,11 @@ Y: Seçmək və saxlamaq niyə ayrıdır? Bir gündə iki iş görə bilərsiniz
 @82
 S: Sorğudan təsadüfən WHERE sətrini sildiniz. Həm də qovluqda parol olan `.env` faylı var. İkisini də həll edirik.
 A: `.gitignore`-a `.env` yazırıq. İndən sonra Git onu görmür.
+H: «echo ".env" > .gitignore» «git ls-files» R:1-2
 A: `git diff` nəyin dəyişdiyini göstərir: silinən sətir mənfi ilə başlayır.
+H: «git diff | grep "^-W"» R:3=no
 A: Dəyişiklik lazım deyil, `git restore` ilə son yaddaşa qayıdırıq.
+H: «git restore s.sql¶tail -1 s.sql» R:4=ok
 K sh: git init -q¶echo ".env" > .gitignore¶echo "PAROL=numune" > .env¶printf "SELECT * FROM orders\nWHERE status = 'paid';\n" > s.sql¶git add . && git commit -q -m "Ödənilən sifarişlər"¶git ls-files¶echo "SELECT * FROM orders" > s.sql¶git diff | grep "^-W"¶git restore s.sql¶tail -1 s.sql
 R: .gitignore¶s.sql¶-WHERE status = 'paid';¶WHERE status = 'paid';
 N: `.env` tarixçəyə düşmədi, WHERE isə geri qayıtdı.
@@ -21,8 +27,11 @@ Y: Parol bir dəfə commit olunubsa, faylı silmək kömək etmir: köhnə commi
 @83
 S: Hesabat işləyir və hər gün istifadə olunur. Yeni hesab üsulunu sınamaq istəyirsiniz, amma işləyəni pozmaq olmaz.
 A: `git switch -c` yeni budaq yaradıb ora keçir.
+H: «git switch -q -c yeni-orta»
 A: Orada istədiyimiz qədər dəyişirik. `main` bundan xəbərsizdir.
+H: «echo "orta = cəm / sifariş" > hesab.txt¶git commit -q -am "Orta çek sifarişə görə"» «git switch -q main¶echo "main: $(cat hesab.txt)"» R:1
 A: Sınaq uğurludursa, `main`-ə qayıdıb birləşdiririk.
+H: «git merge -q yeni-orta¶echo "birləşdi: $(cat hesab.txt)"» R:2=ok
 K sh: git init -q¶echo "orta = cəm / sətir" > hesab.txt¶git add . && git commit -q -m "İlk hesab"¶git switch -q -c yeni-orta¶echo "orta = cəm / sifariş" > hesab.txt¶git commit -q -am "Orta çek sifarişə görə"¶git switch -q main¶echo "main: $(cat hesab.txt)"¶git merge -q yeni-orta¶echo "birləşdi: $(cat hesab.txt)"
 R: main: orta = cəm / sətir¶birləşdi: orta = cəm / sifariş
 N: Budaqda işləyərkən `main` köhnə, işlək halda qaldı. Birləşdirəndən sonra yeniləndi.
@@ -31,8 +40,11 @@ Y: Conflict nə vaxt olur? İki nəfər eyni sətri fərqli dəyişəndə. Git h
 @84
 S: Layihəni GitHub-a göndərdiniz, amma işəgötürən köhnə variantı görür. Niyə? GitHub-ın yerinə adi qovluqla eyni vəziyyəti qururuq.
 A: `git remote add` uzaq yerin ünvanını yazır. Əsl işdə bura GitHub linki gəlir.
+H: «git remote add origin ../uzaq.git»
 A: Birinci commit göndərilir (`push`). İkinci commit isə yalnız kompüterdədir.
+H: «git push -q -u origin main»=a «git commit -q -am "Nəticə yazıldı"»=b
 A: `origin/main..main` göndərilməyənləri göstərir. Yenidən `push` edirik.
+H: «echo "göndərilməyib: $(git log origin/main..main --format=%s)"¶git push -q» R:1=no R:2=ok
 K sh: git init -q --bare uzaq.git¶git init -q is && cd is¶git remote add origin ../uzaq.git¶echo "# Satış təhlili" > README.md¶git add . && git commit -q -m "README" && git push -q -u origin main¶echo "Nəticə: Gəncədə ləğv çoxdur" >> README.md¶git commit -q -am "Nəticə yazıldı"¶echo "göndərilməyib: $(git log origin/main..main --format=%s)"¶git push -q¶echo "qaldı: $(git log origin/main..main --format=%s | wc -l | tr -d ' ')"
 R: göndərilməyib: Nəticə yazıldı¶qaldı: 0
 N: Commit kompüterdə saxlayır, push göndərir. İşəgötürən yalnız push-dan sonra yeni mətni görür.

@@ -1,0 +1,73 @@
+/* Ana səhifə, dərslərin və tapşırıqların siyahısı, tapşırıq səhifəsi, sifarişçinin mesajı.
+   Rənglər ders.css-dəki fənn dəyişənlərindən gəlir (--k, --kt, --kd, --kf, --ka, --kb, --kv). */
+
+/* ---------- başlıqdakı düymələr və göstəricilər ---------- */
+.dh .bar{margin-top:26px;gap:12px}.dh .btn{background:var(--kf);border-color:var(--kf);color:var(--kd);font-size:17px;font-weight:600;padding:11px 24px}.f-powerbi>.dh .btn{color:#ffe26a}.dh .btn:hover{filter:brightness(.94)}
+.dh .btn.bos{background:none;color:var(--kf);border-color:var(--kf)}.dh .btn.bos:hover{background:#ffffff1f;filter:none}
+.an .dhi{padding-top:42px;padding-bottom:44px}.dhr:last-child{margin-bottom:0}
+.stx{background:color-mix(in srgb,var(--kd) 84%,#000);color:var(--kf)}.stx>div{max-width:1200px;margin:0 auto;padding:0 40px;display:flex;overflow-x:auto;scrollbar-width:none}.stx>div::-webkit-scrollbar{display:none}
+.stx a{color:inherit;text-decoration:none;white-space:nowrap;font-size:15px;padding:11px 20px;border-right:1px solid color-mix(in srgb,var(--kf) 22%,transparent)}.stx a:first-child{padding-left:0}.stx a:last-child{border:0}.stx b{font:600 16.500px var(--dsp);margin-left:6px;font-variant-numeric:tabular-nums}.stx a:hover{text-decoration:underline;text-underline-offset:4px}.stx a:focus-visible{outline-color:var(--kf);outline-offset:-4px}
+
+.vp>section,.vp #tl>section{margin:0 0 52px}.vp>section>h2:first-child,.vp #tl>section>h2{margin-top:0}.an .vp #asl{margin:0 0 52px}.an .vp #asl:empty{display:none}
+
+/* ---------- bu günün planı: üç xana, növbəti addım çərçivədə ---------- */
+.bgn{min-height:158px}.bgb{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin:0 0 14px}.bgb h2{margin:0!important}.bgb p{margin:0;color:var(--mut);font-size:16px}
+.gn3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--sf);border:1px solid var(--ln)}.gn3 li{position:relative;border-left:1px solid var(--ln)}.gn3 li:first-child{border-left:0}
+.gn3 a{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 14px;padding:16px 18px 18px;color:var(--ink);text-decoration:none;height:100%;align-content:start}.gn3 a:hover{background:var(--kt)}.gn3 b{grid-row:1/3;width:34px;height:34px;display:grid;place-items:center;font:600 17px var(--dsp);background:var(--bg);color:var(--mut);border-radius:4px}
+.gn3 span{font-size:15px;color:var(--mut);display:flex;justify-content:space-between;gap:10px}.gn3 small{font-size:14px}.gn3 strong{font-weight:600;font-size:16.500px;line-height:1.400;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gn3 .cu{box-shadow:0 0 0 2.500px var(--k);z-index:1}.gn3 .cu b{background:var(--kb);color:var(--kv)}.gn3 .ok b{background:var(--oks);color:var(--ok)}.gn3 .ok strong{color:var(--mut)}
+.gn3 .cu::after,.dl .cu::after{content:"";position:absolute;right:-6px;bottom:-6px;width:9px;height:9px;background:var(--k);border:2px solid var(--sf)}
+
+/* yeni şagird: dərsin beş vərəqi */
+.gn5{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--sf);border:1px solid var(--ln)}.gn5 li{padding:14px 16px 18px;border-left:1px solid var(--ln);display:grid;gap:4px;align-content:start}.gn5 li:first-child{border-left:0}.gn5 b{font:600 17px var(--dsp);color:var(--k)}.gn5 span{font-size:15px;line-height:1.450;color:var(--mut)}
+
+.tkv{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;justify-content:space-between;background:var(--kt);padding:18px 22px;margin:0 0 44px;border-left:5px solid var(--k)}.tkv>div:first-child{flex:1 1 320px}.tkv h3{font-size:19px;margin:0 0 4px}.tkv p{margin:0;max-width:62ch}
+
+/* ---------- yol xəritəsi ---------- */
+.mzk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mzk a{background:var(--kd);color:var(--kf);text-decoration:none;padding:16px 18px 18px;display:grid;gap:14px;align-content:space-between;outline-offset:3px}.mzk a>span{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.mzk strong{font:600 21px/1.200 var(--dsp)}.mzk b{font:600 16px var(--dsp);white-space:nowrap;font-variant-numeric:tabular-nums}.mzk .xr{max-height:150px}.mzk a:hover{box-shadow:0 0 0 2.500px var(--sf),0 0 0 5px var(--k)}
+.gece .mzk .f-python{box-shadow:inset 0 0 0 1px #3a4966}
+
+/* ---------- sifarişçinin mesajı ---------- */
+.msj{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px 16px;align-items:start}.msj>i{width:52px;height:52px;display:grid;place-items:center;background:var(--kd);color:var(--kf);font:600 19px var(--dsp);border-radius:50%}
+.msb{position:relative;background:var(--sf);border:1px solid var(--ln);border-radius:4px 16px 16px 16px;padding:14px 20px 16px;max-width:760px}.msb b{display:block;font-size:15px;font-weight:600;color:var(--k);margin-bottom:3px}.msb p{margin:0;font-size:18px;line-height:1.500}
+.msa{grid-column:2;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:16.500px}.msa strong{font-weight:600}.msa .btn{margin-left:auto}
+.dh .msj.ust{grid-template-columns:44px minmax(0,1fr);gap:0 12px}.dh .msj.ust>i{width:44px;height:44px;font-size:16px;background:var(--ka);color:var(--kd)}.f-powerbi .dh .msj.ust>i{background:#1f1a00;color:#ffe26a}.dh .msb{border:0;color:var(--ink)}
+
+/* ---------- dərslərin cədvəli ---------- */
+.dl{background:var(--sf);border:1px solid var(--ln)}.dl>*{position:relative;display:grid;grid-template-columns:54px minmax(0,1fr) minmax(0,1.150fr) 108px;color:inherit;text-decoration:none;border-top:1px solid var(--ln)}.dl>:first-child{border-top:0}
+.dl>*>*{padding:13px 16px;min-width:0}.dl b{background:var(--bg);border-right:1px solid var(--ln);color:var(--mut);font:600 15px var(--dsp);display:grid;place-items:center;padding:0}
+.dlb{background:var(--kt);color:var(--k)}.dlb>*{padding-top:8px;padding-bottom:8px;font:600 15px var(--dsp)}.dlb b{background:none}
+.dl a strong{font-weight:600;font-size:16.500px;line-height:1.400}.dl a>span{color:var(--mut);font-size:15.500px;line-height:1.450;border-left:1px solid var(--ln)}.dl a>span code{background:none;padding:0;color:var(--k)}.dl em{font-style:normal;font-size:15px;color:var(--mut);display:flex;gap:6px;align-items:center;justify-content:flex-end;white-space:nowrap}.dl em.ok{color:var(--ok);font-weight:600}
+.dl a:hover{background:var(--kt)}.dl .ok>b{color:var(--ok)}.dl .cu{box-shadow:0 0 0 2.500px var(--k);z-index:1}.dl .cu>b{background:var(--kb);color:var(--kv)}.dl em.cu{color:var(--k);font-weight:650;box-shadow:none}.dl em.cu::after{display:none}.dl .ye strong{color:var(--k)}
+.vq a:not(.btn){position:relative;padding:10px 15px;font:600 16px/1.300 var(--dsp);color:var(--mut);white-space:nowrap;border-right:1px solid var(--ln);text-decoration:none}.vq a:not(.btn):last-child{border-right:0}.vq a:not(.btn):hover{color:var(--ink);background:var(--kt)}
+.vq [aria-current],.vq [aria-pressed=true]{color:var(--k)!important;background:var(--kt);box-shadow:0 0 0 2.500px var(--k);z-index:1}.vq [aria-current]::after,.vq [aria-pressed=true]::after{content:"";position:absolute;right:-6px;bottom:-6px;width:9px;height:9px;background:var(--k);border:2px solid var(--sf)}
+.vq [data-tl]{position:relative;border:0;border-right:1px solid var(--ln);background:none;cursor:pointer;padding:10px 20px;font:600 16.500px/1.300 var(--dsp);color:var(--mut);white-space:nowrap}.vq [data-tl]:last-child{border-right:0}.vq [data-tl]:hover{color:var(--ink);background:var(--kt)}
+
+/* ---------- tapşırıqların siyahısı ---------- */
+.txr{display:grid;gap:10px}.txr p{display:flex;justify-content:space-between;margin:0 0 4px;font-size:15px}.txr b{font:600 15.500px var(--dsp)}.txr>div>div{display:flex;flex-wrap:wrap;gap:2px}.txr i{width:8px;height:8px;background:var(--q);opacity:.36}.txr .d{opacity:1}.txr .f-sql{--q:#a9ceff}.txr .f-python{--q:#ffd43b}.txr .f-excel{--q:#a5ecc1}.txr .f-powerbi{--q:#ffb38a}
+.tqf{margin:0 0 26px;gap:12px 22px}.tqf label{display:flex;gap:8px;align-items:center}
+.tqb{display:flex;align-items:baseline;gap:12px;margin:0 0 12px}.tqb span{font:600 16px var(--dsp);color:var(--mut)}#tl .tqb{margin-top:0}.tq{background:var(--sf);border:1px solid var(--ln);margin:0 0 44px}.tq+p{margin:-28px 0 44px}
+.tq a{display:grid;grid-template-columns:22px minmax(0,1fr) auto 92px;gap:16px;align-items:center;padding:13px 18px;border-top:1px solid var(--ln);color:var(--ink);text-decoration:none}.tq a:first-child{border-top:0}.tq a:hover{background:var(--kt)}.tq strong{display:block;font-weight:600;font-size:16.500px;line-height:1.400}.tq small{display:block;font-size:15px;line-height:1.450;color:var(--mut)}.tq .al{background:var(--kt);color:var(--k)!important}.tq em{font-style:normal;font-size:15px;color:var(--mut)}.tq .ok strong{color:var(--mut)}
+
+/* ---------- tapşırıq səhifəsi ---------- */
+.tph .dhi{grid-template-columns:minmax(0,1.150fr) minmax(0,1fr);align-items:end}.tph h1{margin:0;font-size:clamp(28px,3.700cqi,42px)}
+.tpv .vz{max-width:74ch}.tpv .cb{margin:0}.smd{margin:0 0 26px}.smd summary{cursor:pointer;font-weight:600;padding:4px 0 10px;color:var(--mut)}.smx{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid var(--ln)}.smx b{font:600 16px var(--mono);overflow-wrap:anywhere}.smx p{margin:0;display:flex;flex-wrap:wrap;gap:6px}.smx code{background:var(--sf);border:1px solid var(--ln);padding:2px 8px;font-size:14.500px}
+.tpa{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:0 0 20px}.cvb{background:var(--sf);border:1px solid var(--ln);margin:0 0 6px}.cvb label{display:grid;grid-template-columns:44px minmax(0,1fr) 210px 96px;align-items:center;border-top:1px solid var(--ln)}.cvb label:first-child{border-top:0}.cvb b{align-self:stretch;display:grid;place-items:center;background:var(--bg);border-right:1px solid var(--ln);color:var(--mut);font:600 15px var(--dsp)}.cvb span{padding:13px 16px;font-size:16.500px;line-height:1.450}.cvb input{border:0;border-left:1px solid var(--ln);border-radius:0;align-self:stretch;font-size:17px;padding:8px 14px;background:none;min-width:0;width:100%}.cvb input:focus{outline:0;box-shadow:0 0 0 2.500px var(--k);z-index:1}.cvb em{font-style:normal;font-size:15px;padding:0 12px;color:var(--mut)}
+.tpb{margin:18px 0 12px}.tpv .oz{margin:44px 0 20px}
+
+/* ---------- ölçüyə görə ---------- */
+@container ders (max-width:860px){.tph .dhi{grid-template-columns:minmax(0,1fr);align-items:start;gap:22px}.gn5{grid-template-columns:minmax(0,1fr)}.gn5 li{border-left:0;border-top:1px solid var(--ln);grid-template-columns:110px minmax(0,1fr);padding:11px 16px;align-items:baseline}.gn5 li:first-child{border-top:0}}
+@container ders (max-width:760px){.dl>*{grid-template-columns:44px minmax(0,1fr) auto}.dl>*>span{grid-column:2/4;grid-row:2;border:0;padding-top:0}.dlb{display:none}.dl a>strong{padding-bottom:4px}.dl b{grid-row:1/3}.dl em{padding-left:0}.mzk{grid-template-columns:repeat(2,minmax(0,1fr))}.gn3{grid-template-columns:minmax(0,1fr)}.gn3 li{border-left:0;border-top:1px solid var(--ln)}.gn3 li:first-child{border-top:0}}
+@container ders (max-width:640px){.stx>div{padding:0 18px}.stx a{padding:10px 15px;font-size:14.500px}.an .dhi{padding-top:26px;padding-bottom:28px}.dh .btn{font-size:16.500px}.tq a{grid-template-columns:22px minmax(0,1fr) auto;gap:12px;padding:12px 14px}.tq em{display:none}.tq .al{min-width:0;padding:6px 8px 5px;font-size:13px}.msj{grid-template-columns:40px minmax(0,1fr);gap:10px 12px}.msj>i{width:40px;height:40px;font-size:15px}.msb p{font-size:17px}.msa{grid-column:1/3}.msa .btn{margin-left:0}.cvb label{grid-template-columns:36px minmax(0,1fr)}.cvb b{grid-row:1/4}.cvb input{border-left:0;border-top:1px solid var(--ln);min-height:46px}.cvb em{padding:0 14px}.cvb em:not(:empty){padding:6px 14px 10px}.smx{grid-template-columns:minmax(0,1fr)}.mzk a{padding:13px 14px 14px}.mzk strong{font-size:18px}.txr{display:none}.vq [data-tl]{padding:10px 13px;font-size:15.500px}}
+@container ders (max-width:430px){.mzk{gap:5px}.mzk a>span{display:grid;gap:2px}.dl em{font-size:14px;padding-right:12px}}
+
+/* ---------- statistika: mövzular başlıqda, təcrübə paneli ---------- */
+.stn{display:grid;grid-template-columns:1fr 1fr;gap:6px}.stn a{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;min-height:46px;background:#ffffff1f;color:var(--kf);text-decoration:none;font:600 15px/1.250 var(--dsp);border-radius:3px}.stn a:hover{background:#ffffff33}.stn small{font:13px var(--txt);opacity:.85;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stn [aria-current]{background:#ffffff33;box-shadow:0 0 0 2.500px var(--kf)}.stn [aria-current]::after{content:"";position:absolute;right:-6px;bottom:-6px;width:9px;height:9px;background:var(--kf);border:2px solid var(--kd)}
+.lbr>p{font-size:18.500px;line-height:1.600;max-width:70ch;margin:0 0 20px}.lbr .f{font-size:16px;color:var(--ink);gap:10px;margin:0;font-weight:600}.lbr>.f,.lbr>.two:has(.f){background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:18px 22px 20px;margin:0 0 6px}.lbr>.two:has(.f){gap:20px 40px}.lbr .f span{color:var(--k);font:600 20px var(--dsp)}.lbr .f:has([type=range]){grid-template-columns:auto 1fr}.lbr .f [type=range]{grid-column:1/-1;width:100%;height:26px;margin:0}.lbr .f span{justify-self:start}
+.lbr h3{font-size:18px;margin:14px 0 6px}.lbr .ch{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:10px 6px 6px}.lbr .bar{gap:10px;margin:0 0 6px}.lbr .box.hl{border-left-color:var(--k);background:var(--kt);font-size:17px;line-height:1.620;margin:24px 0 0}.lbr .kv{border-radius:0}.lbr #lg{line-height:2}
+.nox ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--ln)}.nox li{padding:12px 0;border-bottom:1px solid var(--ln);font-size:16.500px;line-height:1.550}.nox h2{margin:18px 0 10px!important;font-size:22px}
+.stq{max-width:760px}.stl{font-weight:600;font-size:18px;line-height:1.450;margin:0 0 6px!important}.stl .ck{display:inline-grid;vertical-align:2px;margin-left:6px}.f-statistika .sdl{font-size:16.500px;line-height:1.550;gap:10px 28px}
+@container ders (max-width:640px){.stn{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:4px 18px 8px}.stn a{flex:none;padding:7px 11px;gap:12px}.lbr>.f,.lbr>.two:has(.f){padding:14px 16px}.lbr .ch{height:270px}.f-statistika .sdl{grid-template-columns:1fr;gap:2px}.f-statistika .sdl dd{margin:0 0 12px}}
+.iz>h2:first-child{margin-top:0}.iz h2+p,.iz h2+p:first-of-type{font-size:17.500px}

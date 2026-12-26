@@ -3,9 +3,13 @@ S: Yekun sual: "Noyabrda satış planı niyə tutmadı?" Dörd alətin hərəsi 
 T: plan: region|plan;Bakı|600;Gəncə|300;Şəki|100
 T: satis: region|mebleg|status;Bakı|400|paid;Bakı|190|paid;Gəncə|150|paid;Gəncə|120|cancelled;Şəki|110|paid
 A: Tərif: satış yalnız ödənilənlərdir. Bunu ilk səhifədə yazırıq.
+H: «WHERE status = 'paid'» satis:1-3,5=ok satis:4=ds
 A: SQL ilə region üzrə fakt, plan və fərqi çıxarırıq. Fakt əvvəl yığılır, sonra birləşir.
+H: «p.plan, f.fakt, f.fakt - p.plan AS ferq» satis:1-2=a satis:3=b satis:5=c plan:1=a plan:2=b plan:3=c R:A1-D1=b R:A2-D2=a R:A3-D3=c
 A: Ləğv olunanı ayrıca sütunda göstəririk, çünki səbəbi orada axtarırıq.
+H: «WHERE status = 'cancelled'» satis:4=no R:E=g R:E1=no
 A: Eyni cəmi Excel-də SUMIFS və ya Python-da groupby ilə təkrar hesablayırıq. İki alət eyni rəqəmi verirsə, Power BI-a keçirik.
+H: «SUM(mebleg) FILTER (WHERE status = 'paid') AS fakt» satis:1-3,5=ok satis:4=ds R:C
 K sql: WITH f AS (¶    SELECT region,¶           SUM(mebleg) FILTER (WHERE status = 'paid') AS fakt,¶           COALESCE(SUM(mebleg) FILTER (WHERE status = 'cancelled'), 0) AS legv¶    FROM satis GROUP BY region¶)¶SELECT p.region, p.plan, f.fakt, f.fakt - p.plan AS ferq, f.legv¶FROM plan p LEFT JOIN f ON f.region = p.region¶ORDER BY ferq;
 R: region|plan|fakt|ferq|legv;Gəncə|300|150|-150|120;Bakı|600|590|-10|0;Şəki|100|110|10|0
 N: Kəsir 150 AZN-dir və demək olar hamısı Gəncədəndir. Orada 120 AZN-lik sifariş ləğv olunub, qərar da bu barədə olmalıdır.

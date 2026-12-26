@@ -19,13 +19,13 @@ export const gunun=(b,g=gun())=>Object.keys(MOVZU).map((k,i)=>{const a=b.filter(
 const faktHtml=f=>`<div class="fkt"><span class="mut sm">${h(f.k)}</span><h3>${h(f.b)}</h3><p>${rich(f.t)}</p><p><strong>Nəticə:</strong> ${rich(f.d)}</p><a class="sm" target="_blank" rel="noopener" href="${h(f.u)}">Mənbə: Vikipediya (ingiliscə)</a></div>`;
 // Bir sual: cavabdan sonra düzgün variant və izah görünür. v: bu ekranda seçilən variant
 export const sira=x=>[0,1,2].map(j=>(j+x.n*2+x.k.length)%3);
-function sualHtml(x,v){
+function sualHtml(x,v,tek){
  const o=sira(x),bitib=v!==undefined;
- return`<fieldset class="qz" data-s="${x.id}"><legend>${MOVZU[x.k]} · ${SEV[x.l]}</legend><strong>${rich(x.q)}</strong>${o.map(j=>`<button data-j="${j}"${bitib?' disabled':''} class="${!bitib?'':j===0?'ok':j===v?'bad':''}">${rich(x.o[j])}</button>`).join('')}${bitib?`<p class="${v?'err':'good'}" role="status">${v?'Düz deyil. ':'Düzdür. '}${rich(x.w)}</p>`:''}</fieldset>`}
+ return`<fieldset class="qz" data-s="${x.id}"><legend class="mv">${tek?'':`<span class="al f-${x.k}">${MOVZU[x.k]}</span>`}${SEV[x.l]}</legend><strong>${rich(x.q)}</strong>${o.map(j=>`<button data-j="${j}"${bitib?' disabled':''} class="${!bitib?'':j===0?'ok':j===v?'bad':''}"><span>${rich(x.o[j])}</span></button>`).join('')}${bitib?`<p class="${v?'err':'good'}" role="status">${v?'Düz deyil. ':'Düzdür. '}${rich(x.w)}</p>`:''}</fieldset>`}
 export function qur(el,L,secim,cb){
- el.innerHTML=L.map(x=>sualHtml(x,secim[x.id])).join('');
+ const tek=L.length>1&&new Set(L.map(x=>x.k)).size<2;el.innerHTML=L.map(x=>sualHtml(x,secim[x.id],tek)).join('');
  el.onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;const f=b.closest('[data-s]'),id=f.dataset.s,j=+b.dataset.j;if(secim[id]!==undefined)return;
-  secim[id]=j;tekrarYaz(id,!j);store.set('sual',{...cav(),[id]:j?0:1});f.outerHTML=sualHtml(L.find(x=>x.id===id),j);cb()}}
+  secim[id]=j;tekrarYaz(id,!j);store.set('sual',{...cav(),[id]:j?0:1});f.outerHTML=sualHtml(L.find(x=>x.id===id),j,tek);cb()}}
 const hesab=b=>{const c=cav(),e=b.filter(x=>c[x.id]!==undefined);return{e:e.length,d:e.filter(x=>c[x.id]).length}};
 // Ana səhifə: günün sualları bir-bir, yanında bir fakt, altında mövzular
 export async function anaSual(el){

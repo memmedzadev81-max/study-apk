@@ -2,8 +2,11 @@
 S: Hər ay satış faylını Excel-də açıb eyni cədvəli əl ilə qurursunuz. İş iki saat aparır. Eyni hesabatı Power BI-da bir dəfə qururuq.
 T: Satis: Region|Mebleg;Bakı|300;Gəncə|150;Bakı|200;Şəki|50
 A: Data hissəsi: faylı Get Data ilə bağlayırıq. Data modelə köçürülür, faylın yolu isə yadda qalır və Refresh onu yenidən oxuyur.
+H: Satis:*
 A: Model hissəsi: bir ölçü yazırıq. Region üzrə ayrıca düstur lazım deyil.
+H: «Satış = SUM(Satis[Mebleg])» Satis:B
 A: Hesabat hissəsi: cədvəl vizualına Region və ölçünü atırıq. Hər sətir öz regionunu özü süzür.
+H: «Satış = SUM(Satis[Mebleg])» Satis:1,3=a Satis:2=b Satis:4=c R:1=a R:2=b R:3=c
 G: Satis.Region
 K dax: Satış = SUM(Satis[Mebleg])
 R: Region|Satış;Bakı|500;Gəncə|150;Şəki|50
@@ -14,8 +17,11 @@ Y: Bunun əvəzi də var: rəqəmi əllə düzəldə bilmirsiniz. Əvvəlcə nar
 S: Faylı açdınız, müştəri kodu 0012 ekranda 12 kimi görünür. Müştəri siyahısında isə 0012 yazılıb və iki cədvəl bağlanmır.
 T: fayl: Kod|Mebleg;0012|120.5;0450|80;0007|99.5
 A: Power Query "0012"-ni görüb tam ədəd saydı və əvvəlki sıfırları atdı.
+H: fayl:A=no
 A: Avtomatik yaranan "Changed Type" addımında Kod sütununu mətnə qaytarırıq. Məbləğ kəsr rəqəm qalır.
+H: «{"Kod", type text}»=a «{"Mebleg", type number}»=b fayl:A=a fayl:B=b
 A: Yoxlayırıq: Kod sola, Mebleg sağa düzülməlidir, məbləğin cəmi 300 olmalıdır.
+H: R:A=a R:B=b
 K m: = Table.TransformColumnTypes(Menbe, {{"Kod", type text}, {"Mebleg", type number}})
 R: Kod|Mebleg;0012|120.5;0450|80;0007|99.5
 V: print(int("0012"), 120.5+80+99.5) => 12 300.0
@@ -26,8 +32,11 @@ Y: Tipi ən əvvəldə düzəltmək vaxt qazandırır. Sonrakı bütün addımla
 S: Sifariş siyahısında təkrar sətir var. "Remove Duplicates" basdınız və 5 sətirdən 2-si qaldı. Nə səhv getdi?
 T: sifaris: No|Musteri|Mebleg;1|Aysel|100;2|Aysel|60;2|Aysel|60;3|Orxan|80;4|Orxan|40
 A: Musteri sütunu seçilmişdi. Hər müştəridən yalnız birinci sətir saxlandı.
+H: sifaris:1,4=ok sifaris:2,3,5=no
 A: Düzgün açar sifarişin nömrəsidir. No sütununu seçib təkrarları silirik.
+H: «{"No"}» sifaris:A sifaris:3=no
 A: Sayı tutuşdururuq: 5 sətir var idi, bir təkrar getdi, 4 qalmalıdır.
+H: «{"No"}» sifaris:3=ds R:1-4=ok
 K m: = Table.Distinct(Menbe, {"No"})
 R: No|Musteri|Mebleg;1|Aysel|100;2|Aysel|60;3|Orxan|80;4|Orxan|40
 V: r=[(1,'A',100),(2,'A',60),(2,'A',60),(3,'O',80),(4,'O',40)]¶print(len({x[1] for x in r}), len({x[0] for x in r}), sum(x[2] for x in set(r))) => 2 4 280
@@ -40,8 +49,11 @@ T: yanvar: Kod|Mebleg;M1|100;M2|50
 T: fevral: Kod|Mebleg;M1|70;M3|30
 T: mehsul: Kod|Ad;M1|Masa;M2|Lampa
 A: Ayların sütunları eynidir, sətirlər artmalıdır: Append. 2 + 2 = 4 sətir.
+H: «Table.Combine({yanvar, fevral})» yanvar:*=a fevral:*=b
 A: Məhsulun adı yeni sütundur: Kod üzrə Merge, növü Left Outer.
+H: «Table.NestedJoin(Hamisi, {"Kod"}, mehsul, {"Kod"}, "m", JoinKind.LeftOuter)» yanvar:1=c fevral:1=c mehsul:1=c yanvar:2=d mehsul:2=d fevral:2=no
 A: Sətir sayı yenə 4 qalmalıdır. M3-ün adı boş qalır, onu qeyd edirik.
+H: «Table.ExpandTableColumn(Adli, "m", {"Ad"})» R:1-3=ok R:4=no
 K m: Hamisi = Table.Combine({yanvar, fevral}),¶Adli = Table.NestedJoin(Hamisi, {"Kod"}, mehsul, {"Kod"}, "m", JoinKind.LeftOuter),¶Son = Table.ExpandTableColumn(Adli, "m", {"Ad"})
 R: Kod|Mebleg|Ad;M1|100|Masa;M2|50|Lampa;M1|70|Masa;M3|30|
 V: a=[('M1',100),('M2',50),('M1',70),('M3',30)];d={'M1':'Masa','M2':'Lampa'}¶print(len(a), sum(x[1] for x in a), [d.get(x[0]) for x in a]) => 4 250 ['Masa', 'Lampa', 'Masa', None]
@@ -54,8 +66,11 @@ T: Region: Region;Bakı;Gəncə
 T: Satis: Region|Mebleg;Bakı|300;Bakı|250;Gəncə|180
 T: Plan: Region|PlanMebleg;Bakı|300;Bakı|200;Gəncə|200
 A: Satisi Plana birbaşa bağlamırıq. Hər regionun bir dəfə yazıldığı ayrıca Region cədvəli qururuq.
+H: Region:*
 A: Region → Satis və Region → Plan əlaqələri qurulur, hər ikisi birdən çoxa.
+H: Region:1=a Satis:1-2=a Plan:1-2=a Region:2=b Satis:3=b Plan:3=b
 A: Vizuala adı Region cədvəlindən götürürük, ölçüləri isə faktlardan.
+H: «SUM(Satis[Mebleg])» «SUM(Plan[PlanMebleg])» «DIVIDE([Satış], [Plan cəmi])» Region:1=a Satis:1-2=a Plan:1-2=a Region:2=b Satis:3=b Plan:3=b R:1=a R:2=b
 G: Region.Region
 K dax: Satış = SUM(Satis[Mebleg])¶Plan cəmi = SUM(Plan[PlanMebleg])¶İcra = DIVIDE([Satış], [Plan cəmi])
 R: Region|Satış|Plan cəmi|İcra;Bakı|550|500|1.1;Gəncə|180|200|0.9
@@ -66,8 +81,11 @@ Y: Ulduz quruluşu yalnız səliqə üçün deyil. Regionun adı dəyişəndə b
 S: Hesabatda marja 30% yazılıb. Maliyyəçi isə 14% deyir. İkisi də eyni iki sətirdən hesablayıb.
 T: Satis: Mehsul|Satish|Menfeet;Lampa|100|50;Noutbuk|900|90
 A: Sətir üzrə marja: Lampa 50 / 100 = 50%, Noutbuk 90 / 900 = 10%.
+H: Satis:B1-C1=a Satis:B2-C2=b
 A: Hesablanmış sütunda bu faizləri saxlayıb ortalasaq, (50 + 10) / 2 = 30% alınır. Səhvdir.
+H: «AVERAGEX(Satis, DIVIDE(Satis[Menfeet], Satis[Satish]))» Satis:B1-C1=a Satis:B2-C2=b R:A1=no
 A: Ölçü əvvəl toplayır, sonra bölür: 140 / 1 000.
+H: «DIVIDE(SUM(Satis[Menfeet]), SUM(Satis[Satish]))» Satis:B Satis:C R:B1=ok
 K dax: Səhv marja = AVERAGEX(Satis, DIVIDE(Satis[Menfeet], Satis[Satish]))¶Marja = DIVIDE(SUM(Satis[Menfeet]), SUM(Satis[Satish]))
 R: Səhv marja|Marja;0.3|0.14
 N: Düzgün marja 14%-dir. 100 manatlıq lampa ilə 900 manatlıq noutbukun faizləri eyni çəkidə ola bilməz.
@@ -77,8 +95,11 @@ Y: Bəs sütun nə vaxt lazımdır? Nəticə ilə qruplaşdırmaq və ya süzmə
 S: "Orta çek neçədir?" sualına iki nəfər iki cavab verir: 60 və 100 AZN.
 T: Satis: SifarisNo|Mehsul|Mebleg;1|Masa|120;1|Lampa|30;2|Kreslo|70;3|Lampa|30;3|Stul|50
 A: Cədvəldə 5 sətir var, amma sifariş 3-dür. Bir sifariş bir neçə sətirdən ibarət ola bilər.
+H: Satis:1-2=a Satis:3=b Satis:4-5=c
 A: Əvvəl iki əsas ölçü: satış və sifariş sayı.
+H: «Satış = SUM(Satis[Mebleg])¶Sifariş = DISTINCTCOUNT(Satis[SifarisNo])» Satis:A1-A2=a Satis:A3=b Satis:A4-A5=c Satis:C R:A1-B1
 A: Orta çek onların nisbətidir. Müqayisə üçün səhv variantı da yazırıq.
+H: «Orta çek = DIVIDE([Satış], [Sifariş])»=c «Sətir ortası = AVERAGE(Satis[Mebleg])»=b R:C1=ok R:D1=no
 K dax: Satış = SUM(Satis[Mebleg])¶Sifariş = DISTINCTCOUNT(Satis[SifarisNo])¶Orta çek = DIVIDE([Satış], [Sifariş])¶Sətir ortası = AVERAGE(Satis[Mebleg])
 R: Satış|Sifariş|Orta çek|Sətir ortası;300|3|100|60
 N: Orta çek 100 AZN-dir. 60 isə bir məhsul sətrinin ortasıdır, müştərinin ödədiyi məbləğ deyil.
@@ -88,8 +109,11 @@ Y: `DIVIDE` adi bölmədən bir halda fərqlənir: məxrəc sıfır və ya boş 
 S: Hər regionun ümumi satışda payını istəyirik. Adi bölmə yazanda bütün sətirlərdə 100% çıxır.
 T: Satis: Region|Mebleg;Bakı|600;Gəncə|300;Şəki|100
 A: Bakı sətrində `[Satış]` 600-dür, çünki sətir filtr qoyur. Məxrəcdə də eyni ölçü yazsaq, 600 / 600 olur.
+H: «Satış = SUM(Satis[Mebleg])» Satis:1=a Satis:2-3=ds R:A-B=g R:A1-B1=a
 A: Məxrəcdə region filtrini qaldırırıq: ALL(Satis[Region]). İndi hər sətirdə 1 000-dir.
+H: «ALL(Satis[Region])» Satis:B R:C
 A: Yoxlama: payların cəmi 1 olmalıdır.
+H: «Pay = DIVIDE([Satış], [Hamısı])» R:D
 G: Satis.Region
 K dax: Satış = SUM(Satis[Mebleg])¶Hamısı = CALCULATE([Satış], ALL(Satis[Region]))¶Pay = DIVIDE([Satış], [Hamısı])
 R: Region|Satış|Hamısı|Pay;Bakı|600|1000|0.6;Gəncə|300|1000|0.3;Şəki|100|1000|0.1
@@ -100,8 +124,11 @@ Y: `ALL(Satis)` yazsaydıq, bütün filtrlər, o cümlədən il slicer-i də qal
 S: Rəhbər soruşur: "Bu il keçən illə müqayisədə necəyik?" Satışda yalnız oktyabr və noyabr var.
 T: Satis: Date|Mebleg;2025-10-10|400;2025-11-12|500;2026-10-08|460;2026-11-20|600
 A: Boşluqsuz Calendar cədvəli qurub Satis ilə tarix üzrə bağlayırıq.
+H: «Satış = SUM(Satis[Mebleg])» Satis:1-2=a Satis:3-4=b R:A1-B1=a R:A2-B2=b
 A: Keçən il ölçüsü eyni dövrü bir il geri sürüşdürür.
+H: «CALCULATE([Satış], SAMEPERIODLASTYEAR(Calendar[Date]))» Satis:1-2=a R:C=g R:B1,C2=a
 A: Artım = (bu il − keçən il) / keçən il. 2025 üçün keçən il yoxdur, xana boş qalır.
+H: «ROUND(DIVIDE([Satış] - [Keçən il], [Keçən il]), 3)» R:D=g R:D2
 G: Calendar.Date.Year
 K dax: Satış = SUM(Satis[Mebleg])¶Keçən il = CALCULATE([Satış], SAMEPERIODLASTYEAR(Calendar[Date]))¶Artım = IF(ISBLANK([Keçən il]), BLANK(), ROUND(DIVIDE([Satış] - [Keçən il], [Keçən il]), 3))
 R: Year|Satış|Keçən il|Artım;2025|900||;2026|1060|900|0.178
@@ -112,8 +139,11 @@ Y: Müqayisənin ədalətli olması üçün dövrlər eyni uzunluqda olmalıdır
 S: Hesabatda 11 vizual var. Rəhbər açır, iki saniyə baxır, bağlayır. Bir səhifəni yenidən qururuq.
 T: region: Region|Satış;Bakı|600;Gəncə|300;Şəki|100
 A: Səhifənin sualını yazırıq: "Satış planı tuturmu və kim geri qalır?" Bu suala cavab verməyən vizualları çıxarırıq.
+H: «Başlıq:  Bakı satışın 60%-ni verir, Şəki plandan geri qalır» region:1=a region:3=no
 A: Yuxarıda üç kart: satış, plan, icra faizi. Ortada aylar üzrə xətt. Altda region üzrə zolaq qrafiki, böyükdən kiçiyə.
+H: «Kartlar: Satış 1 000 AZN · Plan 950 AZN · İcra 105%»=a «Orta:    aylar üzrə satış (xətt)»=b «Aşağı:   regionlar (zolaq): Bakı 600 · Gəncə 300 · Şəki 100»=c region:*=c
 A: Şəki planı tutmur, yalnız onu rəngləyirik, qalanları boz qalır.
+H: «Şəki 100» region:3=no region:1-2=ds
 K txt: Başlıq:  Bakı satışın 60%-ni verir, Şəki plandan geri qalır¶Kartlar: Satış 1 000 AZN · Plan 950 AZN · İcra 105%¶Orta:    aylar üzrə satış (xətt)¶Aşağı:   regionlar (zolaq): Bakı 600 · Gəncə 300 · Şəki 100¶Filtr:   il, region
 V: print(600/1000, round(1000/950*100)) => 0.6 105
 N: 11 vizualdan 5-i qaldı. Başlığı oxuyan adam qrafikə baxmadan da cavabı bilir.
@@ -123,8 +153,11 @@ Y: Rəng ən güclü işarədir, ona görə ona qənaət edin. Hər region öz r
 S: Hesabat iki filial müdirinə gedir. Hərəsi yalnız öz filialını görməlidir. İki ayrı fayl hazırlayaq?
 T: Satis: Region|Mebleg;Bakı|600;Gəncə|300;Gəncə|50
 A: Yox. Bir hesabat qalır, "Gəncə müdiri" adlı rol yaradırıq: Satis[Region] = "Gəncə".
+H: «Satis[Region] = "Gəncə"» Satis:2-3=ok Satis:1=ds
 A: Desktop-da "View as" ilə həmin rolun gözü ilə baxırıq. Cəm 950 yox, 350 olmalıdır.
+H: «Gəncə müdiri görür = CALCULATE(SUM(Satis[Mebleg]), Satis[Region] = "Gəncə")» Satis:2-3=ok Satis:1=ds R:B1=ok
 A: Service-ə çıxarandan sonra müdirin hesabını rola əlavə edirik.
+H: Satis:2-3=ok Satis:1=ds R:A1 R:B1=ok
 K dax: Hamısı = SUM(Satis[Mebleg])¶Gəncə müdiri görür = CALCULATE(SUM(Satis[Mebleg]), Satis[Region] = "Gəncə")
 R: Hamısı|Gəncə müdiri görür;950|350
 N: Müdir hesabatı açanda 350 görür və Bakının satışından xəbəri olmur.
@@ -134,8 +167,11 @@ Y: Səhifəni gizlətmək və ya slicer-i "Gəncə"də saxlamaq qoruma deyil: is
 S: Rəhbərin tapşırığı: "Satış üzrə dashboard hazırla". Bir saatdan sonra "hansı satıcıya kömək lazımdır?" sualına cavab gözləyir.
 T: Satis: Satici|Mebleg|PlanMebleg;Aysel|900|800;Orxan|500|1000;Leyla|600|600
 A: Sualdan göstərici çıxır: hər satıcının plan icrası.
+H: Satis:B-C
 A: Üç ölçü yazırıq: satış, plan, icra. İcranı satıcı üzrə cədvəldə göstəririk.
+H: «Satış = SUM(Satis[Mebleg])¶Plan cəmi = SUM(Satis[PlanMebleg])¶İcra = DIVIDE([Satış], [Plan cəmi])» Satis:1=a Satis:2=b Satis:3=c R:1=a R:2=c R:3=b
 A: Yoxlama: ümumi satış 2 000 mənbənin cəmi ilə tutuşur.
+H: «Satış = SUM(Satis[Mebleg])» Satis:B R:B
 G: Satis.Satici
 K dax: Satış = SUM(Satis[Mebleg])¶Plan cəmi = SUM(Satis[PlanMebleg])¶İcra = DIVIDE([Satış], [Plan cəmi])
 R: Satici|Satış|Plan cəmi|İcra;Aysel|900|800|1.125;Leyla|600|600|1;Orxan|500|1000|0.5
@@ -146,8 +182,11 @@ Y: Rəqəm hökm deyil. Orxanın planı başqalarından yüksəkdir, bəlkə də
 S: AI hesabat üçün belə cümlə yazdı: "Reklam sayəsində satış 20% artdı". Rəhbərə göndərməzdən əvvəl hər hissəsini yoxlayırıq.
 T: Satis: Ay|Cek|Mebleg;Oktyabr|100|5000;Noyabr|100|6000
 A: "20% artdı": 5 000-dən 6 000-ə, artım 1 000 / 5 000 = 20%. Düzdür.
+H: «Satış = SUM(Satis[Mebleg])» Satis:C1=a Satis:C2=b R:A-B=g R:B2=a R:B1=b
 A: "Reklam sayəsində": çek sayı dəyişməyib, 100 və 100. Reklam adətən yeni alıcı gətirir, burada isə artım orta çekdən gəlir.
+H: «Çek sayı = SUM(Satis[Cek])» Satis:B R:C
 A: Orta çekin niyə artdığını data demir. Qiymət qalxmış ola bilər, yoxlamaq lazımdır.
+H: «Orta çek = DIVIDE([Satış], [Çek sayı])» R:D
 G: Satis.Ay
 K dax: Satış = SUM(Satis[Mebleg])¶Çek sayı = SUM(Satis[Cek])¶Orta çek = DIVIDE([Satış], [Çek sayı])
 R: Ay|Satış|Çek sayı|Orta çek;Noyabr|6000|100|60;Oktyabr|5000|100|50

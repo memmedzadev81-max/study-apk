@@ -2,8 +2,11 @@
 S: Kassirin göndərdiyi siyahıda dörd satış var. Əllə toplayanda 2 720 AZN alınır, Excel isə 1 520 göstərir. 1 200 manat hara gedib?
 T: satis: Məhsul|Məbləğ;Masa|900;Kreslo|'1200;Lampa|620;Cəmi|
 A: Əvvəl məbləğlərin düzülüşünə baxırıq: 900 və 620 sağda, 1200 solda dayanıb.
+H: R:1 satis:B3=no
 A: Sonra sayırıq. COUNT yalnız rəqəmləri, COUNTA isə dolu xanaların hamısını sayır. Fərq rəqəm olmayan xanaların sayıdır.
+H: R:2
 A: Mətni VALUE ilə rəqəmə çevirib cəmi yenidən yoxlayırıq.
+H: R:3 satis:B3=ok
 K xl: =SUM(B2:B4)¶=COUNTA(B2:B4)-COUNT(B2:B4)¶=SUM(B2,B4)+VALUE(B3)
 R: 1520;1;2720
 N: Bir xana mətndir. Çevirəndən sonra cəm əllə hesabladığımız 2 720 ilə tutuşur.
@@ -13,8 +16,11 @@ Y: Bəs niyə xəta çıxmır? Çünki sütunda başlıq və qeyd kimi mətnlər
 S: Üç məhsulun qiyməti var və hamısına eyni endirim tətbiq olunur. Endirim faizi bir xanadadır (E1). Sabah faiz dəyişəndə yalnız həmin xananı dəyişmək istəyirik.
 T: qiymet: Məhsul|Qiymət|Yeni qiymət|Endirim|0.1;Masa|300||;Kreslo|150||;Lampa|40||
 A: C2-yə əvvəl sadə düstur yazırıq: qiymət vur (1 − endirim).
+H: R:1
 A: Düsturu aşağı köçürəcəyik. Qiymət sətirlə birlikdə sürüşməlidir, endirim xanası isə yerində qalmalıdır. Ona görə E1-i $E$1 edirik.
+H: R:2
 A: Köçürüb sonuncu sətrə baxırıq: B4 sürüşüb, $E$1 yerində qalıb.
+H: R:3
 K xl: =B2*(1-$E$1)¶=B3*(1-$E$1)¶=B4*(1-$E$1)
 R: 270;135;36
 N: Dollar olmasaydı, üçüncü düstur E3-ə baxardı. Orası boşdur, yəni 0-dır, və endirim "itərdi": 40 olduğu kimi qalardı.
@@ -24,8 +30,11 @@ Y: Faizi düsturun içinə `0.9` kimi yazmaq da eyni nəticəni verərdi. Amma s
 S: Rəhbər filtr qoyub yalnız Bakı satışına baxır və soruşur: "Cəm niyə dəyişmədi?" Cədvəldə dörd sifariş var.
 T: sifaris: Region|Məbləğ;Bakı|200;Gəncə|150;Bakı|350;Şəki|100
 A: SUM bütün sətirləri toplayır, filtrin fərqi yoxdur.
+H: R:1
 A: Filtrə uyğun cəm üçün SUBTOTAL(109; …) lazımdır. O, ekranda görünən sətirləri toplayır.
+H: sifaris:2,4=ok sifaris:3,5=ds
 A: Filtrsiz yoxlama üçün SUMIF yazırıq: Bakının cəmi filtr qoyulanda görünəcək SUBTOTAL ilə eyni olmalıdır.
+H: R:2
 K xl: =SUM(B2:B5)¶=SUMIF(A2:A5,"Bakı",B2:B5)¶=AVERAGE(B2:B5)¶=MAX(B2:B5)-MIN(B2:B5)
 R: 800;550;200;250
 N: Ümumi satış 800, Bakı 550 AZN-dir. Filtrdə 800 görüb "Bakı satışı" yazsaydıq, rəqəm 45% şişərdi.
@@ -35,8 +44,11 @@ Y: Bir rəqəmə baxmaq kifayət deyil. Cəm, say, orta, ən kiçik və ən böy
 S: Satış komandasına bonus düsturu lazımdır: plan 1 000 AZN-dir, planı keçən 5% alır. Həm də Bakıda neçə nəfərin planı keçdiyini bilmək istəyirik.
 T: satici: Ad|Region|Satış;Aysel|Bakı|1200;Orxan|Gəncə|900;Leyla|Bakı|1000;Murad|Bakı|700
 A: Bir nəfər üçün qərar: IF şərtə baxıb iki cavabdan birini verir.
+H: R:1
 A: Sərhədi yoxlayırıq: Leyla düz 1 000 satıb. "Keçən" sözü 1 000-i daxil edirmi? Bunu rəhbərdən soruşub >= yazdıq.
+H: R:2
 A: Çox sətir üçün: COUNTIFS sayır, SUMIFS toplayır.
+H: R:3-4
 K xl: =IF(C2>=1000,C2*0.05,0)¶=IF(C4>=1000,C4*0.05,0)¶=COUNTIFS(B2:B5,"Bakı",C2:C5,">=1000")¶=SUMIFS(C2:C5,B2:B5,"Bakı")
 R: 60;50;2;2900
 N: Aysel 60, Leyla 50 AZN bonus alır. Bakıda üç nəfərdən ikisi planı yerinə yetirib.
@@ -47,8 +59,11 @@ S: Sifarişlərdə yalnız məhsul kodu var, qiymət isə ayrıca siyahıdadır.
 T: sifaris: Kod|Say;K2|3;K9|1;K1|2
 T: qiymet: Kod|Qiymət;K1|50;K2|20;K3|75
 A: Birinci sifariş üçün: K2-ni qiymət siyahısının kod sütununda axtarırıq, qiymət sütunundan dəyəri gətiririk.
+H: R:1
 A: Tapılmayan kod üçün dördüncü yerə mətn yazırıq ki, #N/A əvəzinə aydın söz görünsün.
+H: R:2
 A: Neçə kodun tapılmadığını ayrıca sayırıq.
+H: R:3
 K xl: =B2*XLOOKUP(A2,qiymet!A2:A4,qiymet!B2:B4,"yoxdur")¶=XLOOKUP(A3,qiymet!A2:A4,qiymet!B2:B4,"yoxdur")¶=COUNTIF(qiymet!A2:A4,A3)
 R: 60;yoxdur;0
 N: K2 üzrə məbləğ 60 AZN-dir. K9 siyahıda yoxdur: qiymətini tapmaq üçün anbardan soruşmaq lazımdır.
@@ -58,8 +73,11 @@ Y: Tapılmayan kodu 0 ilə əvəz etmək asandır, amma təhlükəlidir. Onda sa
 S: Şəhər sütununda cəmi iki şəhər olmalıdır, amma Pivot dörd sətir göstərir. Səbəb yazılış fərqidir.
 T: seher: Şəhər|Satış;Bakı|100; Bakı |50;bakı|70;Gəncə|80
 A: Artıq boşluqları TRIM silir.
+H: R:1-2
 A: Böyük-kiçik hərfi PROPER eyni şəklə salır.
+H: R:3
 A: İkisini birlikdə yazırıq: əvvəl içəridəki TRIM, sonra PROPER işləyir. LEN boşluğun həqiqətən getdiyini göstərir.
+H: R:4
 K xl: =LEN(A3)¶=LEN(TRIM(A3))¶=PROPER(TRIM(A4))¶=PROPER(TRIM(A3))=A2
 R: 6;4;Bakı;TRUE
 N: Təmizləmədən sonra Bakının üç yazılışı birləşir və satışı 220 AZN olur. Əvvəl Pivotda yalnız 100 görünürdü.
@@ -69,8 +87,11 @@ Y: Sıra da vacibdir. Təkrarları təmizləmədən əvvəl silsəniz, "Bakı" v
 S: Rəhbər soruşur: "Hansı region hansı məhsulu çox alır?" Əlinizdə altı sətirlik satış siyahısı var. Pivot qurmazdan əvvəl nəticəni düsturla təxmin edirik.
 T: satis: Region|Məhsul|Məbləğ;Bakı|Masa|300;Bakı|Lampa|40;Gəncə|Masa|150;Bakı|Masa|200;Gəncə|Lampa|60;Gəncə|Lampa|50
 A: Sualda iki bölgü var: region və məhsul. Region Rows-a, məhsul Columns-a gedir.
+H: satis:A2-A7=a satis:B2-B7=b
 A: Ölçdüyümüz şey məbləğdir, o, Values-a düşür və Sum olmalıdır.
+H: satis:C2-C7
 A: Pivotun iki xanasını SUMIFS ilə, Grand Total-ı isə SUM ilə yoxlayırıq.
+H: R:1-3 satis:C2,C5=a satis:C6-C7=b
 K xl: =SUMIFS(C2:C7,A2:A7,"Bakı",B2:B7,"Masa")¶=SUMIFS(C2:C7,A2:A7,"Gəncə",B2:B7,"Lampa")¶=SUM(C2:C7)
 R: 500;110;800
 N: Bakı daha çox masa (500), Gəncə isə lampada qabaqdadır (110-a qarşı 40). Pivotun ümumi cəmi 800 olmalıdır.
@@ -80,8 +101,11 @@ Y: Pivotun gücü sualı tez dəyişməkdir: sahəni bir yerdən o birinə çək
 S: Direktor dörd regionun satışını bir baxışda görmək istəyir. Hansı qrafik, hansı başlıq?
 T: region: Region|Satış;Bakı|370;Gəncə|250;Sumqayıt|230;Şəki|150
 A: Sual müqayisədir: kim çox, kim az. Kateqoriya sayı da azdır, deməli, zolaq və ya sütun qrafiki uyğundur.
+H: region:A2-A5
 A: Sətirləri böyükdən kiçiyə düzürük, ox sıfırdan başlayır.
+H: region:B2-B5
 A: Başlıq üçün əsas nəticəni hesablayırıq: birincinin payı və sonuncudan neçə dəfə böyük olması.
+H: R:1-2
 K xl: =ROUND(B2/SUM(B2:B5)*100,0)¶=ROUND(B2/B5,1)
 R: 37;2.5
 N: Başlıq belə olur: "Bakı satışın 37%-ni verir, Şəkidən 2,5 dəfə çoxdur". Oxuyan qrafikə baxmadan da fikri tutur.
@@ -91,8 +115,11 @@ Y: Sütunda ox niyə sıfırdan başlamalıdır? Çünki göz sütunun hündürl
 S: Beş sətirlik satış faylı gəlib. Bir sətir təkrardır, birində məbləğ boşdur. Təmizləmədən əvvəl və sonra rəqəmləri tutuşdururuq.
 T: satis: No|Region|Məbləğ;1|Bakı|400;2|Gəncə|250;2|Gəncə|250;3|Bakı|;4|Şəki|100
 A: Say: neçə sətir var, neçə fərqli sifariş var?
+H: R:1-2
 A: Təmizlə: təkrar olan 2 nömrəli sətrin birini çıxarırıq, 3-cünün məbləğini satıcıdan soruşuruq.
+H: R:3 satis:4=no
 A: Hesabla və yoxla: xam cəm minus təkrarın məbləği təmiz cəmə bərabər olmalıdır.
+H: R:4-5
 K xl: =COUNTA(A2:A6)¶=ROWS(UNIQUE(A2:A6))¶=COUNTBLANK(C2:C6)¶=SUM(C2:C6)¶=SUM(C2:C6)-C4
 R: 5;4;1;1000;750
 N: Hesabata yazılan cümlə: "5 sətirdən 1 təkrar silindi (250 AZN), 1 sifarişin məbləği məlum deyil. Təmiz satış 750 AZN".
@@ -102,8 +129,11 @@ Y: Boş məbləğin 0 olmadığını xüsusi qeyd edin. 0 "pulsuz verilib", boş
 S: Beş işçilik şöbənin "orta maaşı" 1 520 AZN çıxır. İşçilər deyir ki, heç kim o qədər almır. Kim haqlıdır?
 T: isci: Kod|Maaş;A1|700;A2|750;A3|800;A4|850;A5|4500
 A: Adların yerinə kod yazılıb: analiz üçün ad lazım deyil.
+H: isci:A2-A6
 A: Ortanı və medianı yan-yana hesablayırıq.
+H: R:1-2
 A: Fərqi yaradanı tapırıq: ən böyük maaşı çıxanda orta neçə olur?
+H: R:3 isci:B6=no
 K xl: =AVERAGE(B2:B6)¶=MEDIAN(B2:B6)¶=AVERAGE(B2:B5)
 R: 1520;800;775
 N: Hər ikisi haqlıdır. Orta 1 520-dir, amma tipik işçi 800 alır. Bir nəfərin 4 500-ü ortanı iki dəfə qaldırıb.
@@ -113,8 +143,11 @@ Y: Kod məxfiliyi tam qorumur. "Şöbə müdiri, 4 500 AZN" yazısından kimin o
 S: Ayın sonunda maliyyə iki sətri qırmızı görür: gəlir plandan 10% çox, xərc plandan 10% çoxdur. Hansı həqiqətən pisdir?
 T: plan: Sətir|Plan|Fakt;Gəlir|50000|55000;Xərc|40000|44000
 A: Fərq = Fakt − Plan. Hər iki sətirdə müsbət çıxır.
+H: R:1
 A: Fərq faizi = Fərq / Plan. İkisi də 10%-dir.
+H: R:2
 A: Son hökmü mənfəət verir: plan və fakt mənfəətini, sonra marjanı tutuşdururuq.
+H: R:3-6 plan:B2-B3=a plan:C2-C3=b
 K xl: =C2-B2¶=(C3-B3)/B3¶=B2-B3¶=C2-C3¶=(B2-B3)/B2¶=(C2-C3)/C2
 R: 5000;0.1;10000;11000;0.2;0.2
 N: Mənfəət 10 000-dən 11 000-ə qalxıb, marja isə 20% olaraq qalıb. Xərc artıb, amma gəlirlə eyni sürətdə artdığı üçün vəziyyət pis deyil.
@@ -124,8 +157,11 @@ Y: Xərcin artması özlüyündə pis xəbər deyil. Çox satanda çox mal almaq
 S: İki müştəri eyni pulu xərcləyib: hərəsi 600 AZN. Marketinq soruşur: "İkisinə eyni təklif göndərək?"
 T: sifaris: Müştəri|Sifariş No|Məbləğ;Aysel|101|600;Orxan|102|100;Orxan|103|250;Orxan|104|50;Orxan|104|200
 A: Hər müştərinin xərcini SUMIFS ilə tapırıq.
+H: R:1
 A: Orxanın dörd sətri var, amma 104 nömrəli sifariş iki sətirdən ibarətdir. Fərqli nömrələri saymaq lazımdır.
+H: R:2-3 sifaris:B5-B6=c
 A: Orta çek = xərc / fərqli sifariş sayı.
+H: R:4
 K xl: =SUMIFS(C2:C6,A2:A6,"Orxan")¶=COUNTIFS(A2:A6,"Orxan")¶=ROWS(UNIQUE(B3:B6))¶=SUMIFS(C2:C6,A2:A6,"Orxan")/ROWS(UNIQUE(B3:B6))
 R: 600;4;3;200
 N: Aysel bir dəfə 600-ə alıb, Orxan üç dəfə orta hesabla 200-ə. Ayselə "ikinci alış" xatırlatması, Orxana isə yeni məhsul xəbəri uyğundur.
@@ -136,8 +172,11 @@ S: Hesabatın cəmi 900, mənbənin cəmi 1 000 AZN-dir. 100 manat harada itib?
 T: satis: Kod|Məbləğ;M1|400;M2|500;M7|100
 T: mehsul: Kod|Kateqoriya;M1|Mebel;M2|Texnika;M3|Aksesuar
 A: Hər satışa kateqoriya gətiririk. M7 məhsul siyahısında yoxdur.
+H: R:1-2 satis:4=no
 A: Kateqoriyası tapılan satışların cəmini hesablayırıq.
+H: R:3-4
 A: Fərqi ayrıca sətirdə "Naməlum" adı ilə göstəririk.
+H: R:5 satis:4=no
 K xl: =XLOOKUP(A2,mehsul!A2:A4,mehsul!B2:B4,"Naməlum")¶=XLOOKUP(A4,mehsul!A2:A4,mehsul!B2:B4,"Naməlum")¶=SUM(B2:B4)¶=B2+B3¶=SUM(B2:B4)-(B2+B3)
 R: Mebel;Naməlum;1000;900;100
 N: İtən 100 AZN M7 kodudur. Hesabata "Naməlum: 100 AZN (10%)" sətri əlavə edirik və kodu məhsul komandasına göndəririk.
@@ -147,8 +186,11 @@ Y: Fərqi gizlətmək yerinə göstərmək sizin xeyrinizədir. Rəhbər 10% nam
 S: AI-dan "planı keçənləri tap" düsturu istədiniz. O, `=IF(B2>1000,"Hə","Yox")` yazdı. Göndərməzdən əvvəl üç xanada sınayırıq.
 T: satis: Ad|Satış;Aysel|1200;Orxan|1000;Leyla|
 A: Adi sətir: 1 200 üçün cavab "Hə" olmalıdır.
+H: R:1
 A: Sərhəd: Orxan düz 1 000 satıb. Şirkətin qaydası "ən azı 1 000"-dir, AI isə bunu bilmirdi.
+H: R:2 satis:3=no
 A: Boş xana: Leylanın məlumatı gəlməyib. "Yox" yazmaq ədalətsizdir.
+H: R:3 satis:4=no
 K xl: =IF(B2>1000,"Hə","Yox")¶=IF(B3>1000,"Hə","Yox")¶=IF(B4="","məlumat yoxdur",IF(B4>=1000,"Hə","Yox"))¶=IF(B3="","məlumat yoxdur",IF(B3>=1000,"Hə","Yox"))
 R: Hə;Yox;məlumat yoxdur;Hə
 N: İlk düstur üç haldan ikisində bizim qaydamıza uyğun deyildi. Düzəldilmiş variant sərhədi və boş xananı da düz cavablandırır.

@@ -1,0 +1,25 @@
+// Fənnin xəritəsi: hər dərs bir elementdir (Excel-də xana, SQL-də sətir, Power BI-da sütun, Python-da kod sətri).
+// Bitən dərs dolu, cari dərs seçim çərçivəsindədir. Element dərsin keçididir
+import {h} from './ui.js';
+export const sima=s=>'f-'+(s||'layihe');
+const W=360,H=200,rnd=(i,k=1)=>((i*7919*k+104729)%997)/997;
+const R=(x,y,w,q,c='o',r=3)=>`<rect class="${c}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${q.toFixed(1)}" rx="${r}"/>`;
+const N=(x,y,t,c='')=>`<text class="t ${c}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle">${t}</text>`;
+// Hər növ: {fon: arxa cizgilər, e: [[içi, çərçivə x,y,w,h], …]}
+const K={
+ excel(n){const c=Math.max(3,Math.ceil(Math.sqrt(n*1.9))),r=Math.ceil(n/c),x0=24,y0=20,w=(W-x0-4)/c,q=(H-y0-6)/r;let fon='';for(let j=0;j<c;j++)fon+=N(x0+w*j+w/2,14,'ABCDEFGHIJ'[j],'s');for(let i=0;i<r;i++)fon+=N(11,y0+q*i+q/2+4,i+1,'s');for(let i=n;i<c*r;i++)fon+=R(x0+w*(i%c)+1,y0+q*Math.floor(i/c)+1,w-2,q-2,'z',2);
+  return{fon,e:Array.from({length:n},(_,i)=>{const x=x0+w*(i%c)+1,y=y0+q*Math.floor(i/c)+1;return[R(x,y,w-2,q-2,'o',2)+N(x+w/2-1,y+q/2+4.500,i+1),x,y,w-2,q-2]})}},
+ sql(n){const a=Math.ceil(n/2),q=(H-30)/a,w=162;let fon='';for(const x of[2,W-w-2])fon+=R(x,4,w,20,'b',3)+R(x+10,11,34,6,'y',2)+R(x+58,11,24,6,'y',2)+R(x+100,11,40,6,'y',2);const m=26+q*Math.floor(a/2)+q/2;fon+=`<path class="l" d="M${w+3} ${m.toFixed(1)}C${W/2} ${m.toFixed(1)} ${W/2} ${(m-q).toFixed(1)} ${W-w-3} ${(m-q).toFixed(1)}"/>`;
+  return{fon,e:Array.from({length:n},(_,i)=>{const k=i>=a,x=k?W-w-2:2,y=26+q*(k?i-a:i)+1;return[R(x,y,w,q-3,'o',2)+N(x+18,y+q/2+3,i+1)+R(x+40,y+q/2-4.500,26+rnd(i)*30,6,'i',2)+R(x+108,y+q/2-4.500,16+rnd(i,3)*30,6,'i',2),x,y,w,q-3]})}},
+ powerbi(n){const w=(W-10)/n,P=[.3,.42,.36,.5,.46,.6,.52,.68,.62,.76,.7,.86,.8,.94,.88,1,.92,1];return{fon:`<path class="l" d="M2 ${H-22}H${W-2}"/>`,e:Array.from({length:n},(_,i)=>{const q=(H-34)*P[Math.round(i*(P.length-1)/Math.max(1,n-1))],x=5+w*i+2;return[`<rect class="p" x="${(x-2).toFixed(1)}" y="0" width="${w.toFixed(1)}" height="${H}"/>`+R(x,H-23-q,w-4,q,'o',3)+N(x+w/2-2,H-6,i+1,'s'),x,H-23-q,w-4,q]})}},
+ python(n){const a=Math.ceil(n/2),q=H/a,w=172,G=[0,0,1,1,2,1,0,1,2,2,1,0,0,1,1,0,1,2,1,0];return{fon:'',e:Array.from({length:n},(_,i)=>{const k=i>=a,x=k?W-w-2:2,y=q*(k?i-a:i)+1,g=G[i%20]*13,u=30+rnd(i)*26,v=22+rnd(i,3)*34;return[R(x,y,w,q-3,'o',3)+N(x+15,y+q/2+3,i+1)+R(x+32+g,y+q/2-4.500,u,6,'i',2)+R(x+38+g+u,y+q/2-4.500,Math.min(v,w-g-u-46),6,'j',2),x,y,w,q-3]})}},
+ statistika(n){const w=(W-10)/n,f=t=>Math.exp(-t*t*2.600);let d='';for(let i=0;i<=60;i++){const t=i/60*2-1;d+=(i?'L':'M')+(5+i/60*(W-10)).toFixed(1)+' '+(H-23-(H-52)*f(t)).toFixed(1)}return{fon:`<path class="l" d="M2 ${H-22}H${W-2}"/>`,ust:`<path class="l e" d="${d}"/>`,e:Array.from({length:n},(_,i)=>{const t=n>1?(i+.5)/n*2-1:0,q=Math.max(12,(H-52)*f(t)),x=5+w*i+2;return[`<rect class="p" x="${(x-2).toFixed(1)}" y="0" width="${w.toFixed(1)}" height="${H}"/>`+R(x,H-23-q,w-4,q,'o',3)+N(x+w/2-2,H-6,i+1,'s'),x,H-23-q,w-4,q]})}},
+ layihe(n){const c=Math.min(7,Math.max(1,Math.ceil(n/2))),r=Math.ceil(n/c),w=W/c,q=H/r;return{fon:'',e:Array.from({length:n},(_,i)=>{const x=w*(i%c)+4,y=q*Math.floor(i/c)+3,u=w-8,v=q-6;return[R(x,y,u,v,'o',4)+N(x+14,y+19,i+1)+[0,1,2].map(k=>{const z=v*.18+rnd(i*3+k)*v*.3;return R(x+8+k*(u-16)/3,y+v-8-z,(u-16)/3-3,z,'i',1.500)}).join(''),x,y,u,v]})}},
+ git(n){const y=H*.68,d=(W-60)/Math.max(1,n-1);let fon=`<path class="l" d="M10 ${y}H${W-10}"/>`;if(n>2)fon+=`<path class="l" d="M${30+d} ${y}C${30+d*1.500} ${y} ${30+d*1.400} ${H*.26} ${30+d*2} ${H*.26}S${30+d*2.500} ${y} ${30+d*3} ${y}"/>`;return{fon,e:Array.from({length:n},(_,i)=>{const x=30+d*i,z=i===2?H*.26:y;return[`<circle class="o" cx="${x}" cy="${z}" r="22"/>`+N(x,z+5,i+1),x-24,z-24,48,48]})}},
+ api(n){const q=(H-12)/n;return{fon:R(4,6,64,H-12,'b',6)+R(W-68,6,64,H-12,'b',6),e:Array.from({length:n},(_,i)=>{const y=6+q*i+q/2,s=i%2;return[`<path class="o ar" d="${s?`M${W-78} ${y-11}H100l-16 11 16 11H${W-78}z`:`M78 ${y-11}H${W-100}l16 11-16 11H78z`}"/>`+N(W/2,y+5,i+1),76,y-14,W-152,28]})}}};
+K.yekun=K.muellim=K.layihe;
+// L dərslər, d bitənlər, cur cari dərsin nömrəsi. canli=false olanda keçidsiz şəkil
+export function xerite(sec,L,d={},cur=null,canli=true){const n=L.length;if(!n)return'';const m=(K[sec]||K.layihe)(n),c=L.findIndex(l=>l.n===cur),bit=L.filter(l=>d[l.n]).length;
+ const e=m.e.map(([s,x,y,w,q],i)=>{const l=L[i],ad=`${i+1}. ${l.t}${d[l.n]?' (bitib)':''}`,cl=(d[l.n]?'d':'')+(i===c?' c':'');return canli?`<a class="${cl}" href="#/ders/${l.n}" aria-label="${h(ad)}"><title>${h(ad)}</title>${s}</a>`:`<g class="${cl}">${s}</g>`}).join('');
+ let f='';if(c>=0){const[,x,y,w,q]=m.e[c];f=`<g class="fr"><rect x="${(x-1.500).toFixed(1)}" y="${(y-1.500).toFixed(1)}" width="${(w+3).toFixed(1)}" height="${(q+3).toFixed(1)}" rx="3"/><rect class="u" x="${(x+w-3).toFixed(1)}" y="${(y+q-3).toFixed(1)}" width="8" height="8"/></g>`}
+ return`<svg class="xr" viewBox="-3 -3 ${W+6} ${H+6}" ${canli?`role="group" aria-label="Dərslər: ${bit} / ${n} bitib"`:'aria-hidden="true"'}>${m.fon}${e}${m.ust||''}${f}</svg>`}

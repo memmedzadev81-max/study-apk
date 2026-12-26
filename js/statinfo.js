@@ -24,3 +24,15 @@ Q:[['Hər cihazda konversiya sabitdir, ümumi konversiya düşüb. Nə baş veri
 };
 // Real bazalar üzərində statistik tapşırıqlar (tapşırıq id-ləri)
 export const REAL={orta:['n-h4','n-m2'],sap:['n-o3','n-t2'],mlt:['n-m1'],ci:['n-o4'],pv:['n-o4'],ab:['n-o4'],nn:['n-k5'],kor:['n-q3','n-x2t'],bay:['n-h3'],sim:['n-q6','n-k3']};
+// Hər mövzuya bir şəkil (növlər sekil.js-dədir). Rəqəmlər uydurma nümunədir, hesabı əl ilə yoxlanılıb
+export const SEKIL={
+orta:['n',[600,700,750,800,850,900,950,1000,1100,5000],[[875,'median'],[1265,'orta']],'','Direktorun 5 000-i ortanı 1 265-ə çəkib. Median 875-də qalıb: tipik işçi budur.'],
+sap:['i',60,[['1-ci kuryer',52,60,68,1],['2-ci kuryer',32,60,88]],' dəq','Orta eynidir. Birinci kuryer demək olar həmişə 52–68 dəqiqəyə çatır, ikinci 32 də ola bilər, 88 də.'],
+mlt:['i',50,[['n = 25',30,50,70],['n = 100',40,50,60],['n = 400',45,50,55,1]],' AZN','Nümunə 4 dəfə böyüyəndə ortanın düşdüyü aralıq 2 dəfə daralır.'],
+ci:['i',20,[['100 nəfər',12.2,20,27.8],['400 nəfər',16.1,20,23.9],['1 600 nəfər',18,20,22,1]],'%','Nəticə eynidir: 20%. Nə qədər çox adam soruşulsa, "təxminən" bir o qədər dəqiqləşir.'],
+pv:['h',[['−9',1,1],['−6',5,1],['−3',22],['0',44],['+3',22],['+6',5,1],['+9',1,1]],[[.715,'bizim fərq: 6',1]],'Təsir olmasaydı, fərq belə paylanardı. Bizimki qədər böyük fərq (rəngli sütunlar) 100 haldan 12-də təsadüfən çıxır: p = 0,12.'],
+ab:['l',[60,34,4,18,37,29,46,52,41,58],[2,9],'p-qiymət, faizlə. 3-cü gün 4%-ə düşüb, tez dayansaydınız "qalib" deyərdiniz. 10-cu gün 58%-dir: fərq yox idi.'],
+nn:['b',[['4 bənd artım',1035],['2 bənd artım',3841],['1 bənd artım',14751,1]],'10%-lik konversiyada hər qrupa lazım olan adam. Fərq iki dəfə kiçiləndə nümunə təxminən dörd dəfə böyüyür.'],
+kor:['p',[[1,30,0],[2,24,0],[2.5,33,0],[3,27,0],[3.5,22,0],[4,31,0],[4.5,26,0],[5,29,0],[10,60,2]],{x:'reklam, min AZN',y:'satış, min AZN',xett:1},'Soldakı 8 nöqtədə əlaqə yoxdur. Bir kənar nöqtə xətti yuxarı dartıb.'],
+bay:['k',[[9,'saxta, tutulub',1],[1,'saxta, buraxılıb',2],[18,'düz, yalan siqnal',3],[72,'düz, siqnal yoxdur',0]],'Sistem 27 dəfə siqnal verib, onların 9-u həqiqətən saxtadır: 33%.'],
+sim:['t',[[['Cihaz','A variantı','B variantı'],['Mobil','8%','10%*'],['Kompüter','20%','22%*'],['Cəmi','18,8%','11,2%!']]],'B hər cihazda yaxşıdır, cəmdə isə pis görünür: onun ziyarətçilərinin 90%-i mobildəndir, A-nın 10%-i.']};
