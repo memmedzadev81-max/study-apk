@@ -2,10 +2,10 @@
 import {$,$$,h,rich,store,toast,onLeave} from './ui.js';import {XL} from './xl_ders.js';import {BI} from './bi_ders.js';import {checkXl,checkBi,answer} from './yoxlama.js';import {C} from './bi/vis.js';import {biPage} from './bi/desk.js';import {lessons} from './learn.js';import {setCtx,toggle} from './help.js';
 export {steps,got,passed} from './mesqsay.js';
 const all=()=>store.get('mesq',{});
-const mark=(n,i,v)=>{const a=all();(a[n]||=[])[i]=v;store.set('mesq',a);if(n<100)store.set('last',n)};
-export async function practicePage(app,n){n=+n;const L=XL[n]||BI[n],is=n>100,geri=is?'#/is':'#/ders/'+n,l=is&&L?{t:L.ad}:(await lessons()).find(x=>x.n===n);if(!L||!l){location.hash=l?geri:'#/dersler';return}
+const mark=(n,i,v)=>{const a=all();(a[n]||=[])[i]=v;store.set('mesq',a);if(n<100||n>200)store.set('last',n)};
+export async function practicePage(app,n){n=+n;const L=XL[n]||BI[n],is=n>100&&n<200,geri=is?'#/is':'#/ders/'+n+'/mesq',l=is&&L?{t:L.ad}:(await lessons()).find(x=>x.n===n);if(!L||!l){location.hash=l?'#/ders/'+n:'#/dersler';return}
  const ex=!!XL[n],key=ex?'xl.d'+n:'bi.l'+n;
- app.innerHTML=`<div class="mq${store.get('mqh',false)?' gz':''}"><div class="mqt" id="mqt">${ex?`<iframe id="xf" title="Excel məşqi" class="xlf" src="excel.html?ders=${n}"></iframe>`:''}</div><aside class="mqp" aria-label="Dərsin addımları"><header><a href="${geri}">← ${is?'İşə qayıt':n+'-ci dərs'}</a><button id="mqg" title="Paneli gizlət və ya aç" aria-label="Paneli gizlət və ya aç">⇥</button></header><div id="mqb"></div></aside></div>`;
+ app.innerHTML=`<div class="mq${store.get('mqh',false)?' gz':''}"><div class="mqt" id="mqt">${ex?`<iframe id="xf" title="Excel məşqi" class="xlf" src="excel.html?ders=${n}"></iframe>`:''}</div><aside class="mqp" aria-label="Dərsin addımları"><header><a href="${geri}">← ${is?'İşə qayıt':'Dərsə qayıt'}</a><button id="mqg" title="Paneli gizlət və ya aç" aria-label="Paneli gizlət və ya aç">⇥</button></header><div id="mqb"></div></aside></div>`;
  $('#mqg').onclick=()=>{const v=!store.get('mqh',false);store.set('mqh',v);$('.mq').classList.toggle('gz',v)};
  let open=null,msg='',shown=false,live=true,seen='',last='';
  const st=()=>all()[n]||[],cur=()=>{const s=st();return L.p.findIndex((_,i)=>!s[i])};

@@ -213,3 +213,59 @@ R: data/satis_2026_11.csv¶satis_2026_11.csv tapılmadı. Onu 'data' qovluğuna 
 N: Həmkarınız nə etməli olduğunu bir cümlədən bilir. Növbəti ay yalnız faylın adı dəyişir.
 Y: Yaxşı layihənin ölçüsü sadədir: onu açan adam sizə zəng etmədən işlədə bilirmi? Bunun üçün üç şey lazımdır: nisbi yol, hansı paketlərin lazım olduğu (`requirements.txt`) və README-də iki cümlə, haradan başlamalı.
 Y: `Path` işarə problemini də həll edir: Windows yolu `\`, Mac və Linux isə `/` ilə yazır. `QOVLUQ / "fayl"` hər yerdə işləyir. Göndərməzdən əvvəl layihəni başqa qovluğa kopyalayıb orada "Restart & Run All" edin. Bu iki dəqiqəlik sınaq həmkarınızın görəcəyi xətaları əvvəlcə sizə göstərir. Fayla şəxsi data düşməsin.
+@212
+S: Boxplot iki regionu fərqli göstərir. Onun çəkdiyi rəqəmləri özümüz hesablayıb qrafiki oxumağı öyrənirik.
+T: df: region|mebleg;Bakı|40;Bakı|50;Bakı|60;Bakı|300;Gəncə|80;Gəncə|90;Gəncə|100;Gəncə|110
+A: Orta (barplot-un göstərdiyi): Bakı 112,5, Gəncə 95. Bakı irəlidə görünür.
+H: «orta=("mebleg", "mean")» df:1-4=a df:5-8=b
+A: Median (boxplot-un xətti): Bakı 55, Gəncə 95. İndi Gəncə irəlidədir.
+H: «median=("mebleg", "median")» df:2-3=a df:6-7=b
+A: Səbəb bir 300-lük sifarişdir. Boxplot onu ayrıca nöqtə kimi çəkir.
+H: «en_boyuk=("mebleg", "max")» df:4=no R:1-2=g R:3=a R:4=b
+K py: n = df.groupby("region").agg(orta=("mebleg", "mean"), median=("mebleg", "median"), en_boyuk=("mebleg", "max"))¶print(n)¶# sns.boxplot(data=df, x="region", y="mebleg") eyni medianı xətlə göstərir
+R:          orta  median  en_boyuk¶region¶Bakı    112.5    55.0       300¶Gəncə    95.0    95.0       110
+N: Tipik sifariş Gəncədə böyükdür. Bakını yuxarı çəkən bir sifarişdir.
+Y: Zolaq qrafiki bir rəqəm göstərir və arxasındakı sətirləri gizlədir. Boxplot isə paylanmanı göstərir. Qrupları müqayisə edəndə əvvəl boxplot-a baxın, rəhbərə isə nəticəyə uyğun sadə qrafiki verin.
+Y: Seaborn hesabı sizin yerinizə edir, ona görə nə hesabladığını bilmək sizin işinizdir. Eyni yazılışda `barplot` orta, `countplot` say, `histplot` tezlik göstərir. Şübhə olanda yanında groupby ilə bir rəqəmi yoxlayın.
+@213
+S: Bank çıxarışında təyinat mətni var. Hər ödənişin müqavilə nömrəsini tapıb eyni müqavilənin ödənişlərini toplamaq istəyirik.
+T: df: teyinat|mebleg;Muq. M-104 iyul|300;ödəniş m-104|150;M-220 avans|500;xidmət haqqı|20
+A: Şəkil: M, tire, rəqəmlər. Mötərizə rəqəmi tutur, hərfin böyüklüyünə baxmırıq.
+H: «r"m-(\d+)"» df:A1-A2=a df:A3=b df:A4=no
+A: Tutulmayan sətri "tapılmadı" adlandırırıq, itirmirik.
+H: «.fillna("tapılmadı")» df:4=no
+A: Müqavilə üzrə toplayırıq.
+H: «df.groupby("muq")["mebleg"].sum()» df:1-2=a df:3=b df:4=no R:1=g R:2=a R:3=b R:4=no
+K py: df["muq"] = df["teyinat"].str.lower().str.extract(r"m-(\d+)")[0].fillna("tapılmadı")¶print(df.groupby("muq")["mebleg"].sum().to_string())
+R: muq¶104          450¶220          500¶tapılmadı     20
+N: 104 nömrəli müqavilə üzrə 450, 220 üzrə 500 AZN gəlib. 20 AZN-lik ödənişin müqaviləsi yazılmayıb.
+Y: Regex mətnin mənasını bilmir, yalnız şəklini görür. "M-104" kimi oxşar, amma başqa mənalı yazı olsa, onu da tutar. Ona görə nəticədən bir neçə sətri gözlə yoxlamaq lazımdır.
+Y: `fillna("tapılmadı")` yazmasaydıq, groupby boş açarlı sətri atardı və cəm 970 yox, 950 olardı. 20 manat kiçik görünür, amma min sətirdə belə itki hesabatı pozur.
+@214
+S: Bazada sifarişlər var. Region üzrə satışı SQL ilə alırıq, payı isə pandas-da hesablayırıq.
+T: sifaris: region|mebleg;Bakı|300;Gəncə|100;Bakı|100;Şəki|0
+A: Cədvəli müvəqqəti bazaya yazırıq. İşdə bu addım olmur, baza artıq hazırdır.
+H: «sifaris.to_sql("sifaris", con, index=False)» sifaris:*
+A: Sorğu yığır: dörd sətirdən üçü gəlir.
+H: «SELECT region, SUM(mebleg) AS satis FROM sifaris GROUP BY region ORDER BY satis DESC» sifaris:1,3=a sifaris:2=b sifaris:4=c
+A: Payı pandas hesablayır.
+H: «df["pay"] = df["satis"] / df["satis"].sum()» R:1=g R:2=a R:3=b R:4=c
+K py: import sqlite3¶con = sqlite3.connect(":memory:")¶sifaris.to_sql("sifaris", con, index=False)¶df = pd.read_sql("SELECT region, SUM(mebleg) AS satis FROM sifaris GROUP BY region ORDER BY satis DESC", con)¶df["pay"] = df["satis"] / df["satis"].sum()¶print(df.to_string(index=False))
+R: region  satis  pay¶  Bakı    400  0.8¶ Gəncə    100  0.2¶  Şəki      0  0.0
+N: Bakı satışın 80%-ni verir.
+Y: Hər alət öz işini görür. Baza indeks və yaddaşla milyon sətri saniyələrə yığır. pandas isə bütün cədvəli yaddaşa yükləməlidir, ona görə böyük datanı əvvəl kiçiltmək lazımdır.
+Y: Sorğu mətni kodda qalır, deməli, hesabat təkrarlana bilir. CSV ilə işləyəndə isə "bu faylı kim, nə vaxt, hansı şərtlə çıxarıb?" sualı həmişə açıq qalır.
+@215
+S: Gül mağazası martın satışını proqnozlaşdırır. Mart 8 Marta görə həmişə güclüdür. Hansı sadə qayda az yanılır?
+T: df: ay|satis;2025-01|40;2025-02|50;2025-03|90;2026-01|44;2026-02|55;2026-03|99
+A: "Keçən ay kimi": mart üçün 55 deyir. Real 99 olub, 44% yanılır.
+H: «df["satis"].shift(1)» df:5=a df:6=b R:1=no
+A: "Keçən ilin martı × artım": yanvar-fevral üzrə artım 99 / 90 = 1,1.
+H: «art = (44 + 55) / (40 + 50)» df:1-2=c df:4-5=c R:2=g
+A: 90 × 1,1 = 99. Tam tutdu, çünki mövsümü nəzərə aldıq.
+H: «90 * art» df:3=a df:6=b R:3=ok
+K py: kecen_ay = df["satis"].shift(1).iloc[-1]¶art = (44 + 55) / (40 + 50)¶movsum = 90 * art¶print("keçən ay kimi:", kecen_ay, "səhv", round(abs(99 - kecen_ay) / 99 * 100), "%")¶print("artım:", round(art, 2))¶print("keçən il x artım:", round(movsum, 1), "səhv", round(abs(99 - movsum) / 99 * 100), "%")
+R: keçən ay kimi: 55.0 səhv 44 %¶artım: 1.1¶keçən il x artım: 99.0 səhv 0 %
+N: Mövsümi qayda bu nümunədə səhvsiz çıxdı. Real datada bir neçə faiz yanılacaq.
+Y: "Keçən ay kimi" qaydası sabit işlərdə yaxşı işləyir: çörək, internet abunəsi. Gül, məktəb ləvazimatı və kondisioner kimi mövsümi malda isə sistemli yanılır. Qaydanı datanın şəkli seçir, sizin zövqünüz yox.
+Y: Proqnoz yalnız dünən ilə sabah oxşar olanda işləyir. Yeni rəqib, qiymət dəyişikliyi və ya bağlanan yol datada yoxdur. Ona görə proqnozun yanında fərziyyəni yazın: "qiymət dəyişməsə və ikinci mağaza açılmasa".

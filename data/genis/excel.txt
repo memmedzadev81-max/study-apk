@@ -196,3 +196,46 @@ R: Hə;Yox;məlumat yoxdur;Hə
 N: İlk düstur üç haldan ikisində bizim qaydamıza uyğun deyildi. Düzəldilmiş variant sərhədi və boş xananı da düz cavablandırır.
 Y: AI düsturun yazılışını yaxşı bilir, sizin qaydanızı isə yox. Sorğuda "keçən" yazmısınızsa, o, ">" seçir. Günah AI-da deyil: qayda sorğuda yox idi.
 Y: Ona görə sorğuya sərhədi və boş xananı özünüz yazın: "1 000 daxildir, boş xana üçün 'məlumat yoxdur' yaz". Sonra cavabı məhz bu iki yerdə sınayın. Adi sətirdə demək olar hər düstur işləyir, səhvlər kənarlarda gizlənir. Real ad və maaşları isə AI-a göndərməyin, uydurma üç sətir kifayətdir.
+@201
+S: Müdir soruşur: "Hər şəhərdə nə qədər satmışıq?" Şəhərlərin siyahısı hər ay dəyişir, ona görə adları əl ilə yazmaq istəmirik.
+T: satis: Şəhər|Məbləğ;Bakı|300;Gəncə|120;Bakı|80;Şəki|50;Gəncə|30
+A: Neçə fərqli şəhər olduğunu düstur özü tapır.
+H: R:1
+A: Bakının cəmini şərtlə yığırıq.
+H: R:2
+A: Ən böyük satışın şəhəri: məbləğə görə sıralayıb birincini götürürük.
+H: R:3
+K xl: =ROWS(UNIQUE(A2:A6))¶=SUM(FILTER(B2:B6,A2:A6="Bakı"))¶=INDEX(SORTBY(A2:A6,B2:B6,-1),1)
+R: 3;380;Bakı
+N: Üç şəhər var, Bakının satışı 380-dir. Ən böyük tək satış da Bakıdadır.
+Y: `UNIQUE` siyahını hər dəfə datadan yenidən oxuyur. Sabah Lənkəran əlavə olunsa, siyahı dörd olacaq. Əl ilə yazılmış siyahıda isə Lənkəran heç yerdə görünməzdi və cəm az çıxardı.
+Y: Aralığı bütöv sütun (A:A) yazmayın: başlıq da siyahıya düşür və fayl ağırlaşır. Ən rahat yol datanı Ctrl+T ilə cədvələ çevirməkdir, onda aralıq özü uzanır.
+@202
+S: Plan faylında aylar sütunlardadır. "Region üzrə orta aylıq plan" lazımdır, amma pivot hər ayı ayrıca sahə kimi görür.
+T: Plan: Region|Yan|Fev|Mart;Bakı|50|60|70;Gəncə|20|25|30
+A: Region yerində qalır, qalan üç sütun əriyib iki sütuna düşür.
+H: «Table.UnpivotOtherColumns(Plan, {"Region"}, "Ay", "Mebleg")» Plan:A1-A2=a Plan:B-D=b R:1-3=g R:4-6=g
+A: Hər region üç sətir oldu: 2 region × 3 ay = 6 sətir.
+H: R:1-3=a R:4-6=b
+A: Cəmi yoxlayırıq: əvvəl 180 + 75 = 255, sonra da 255.
+H: R:C=ok
+K m: = Table.UnpivotOtherColumns(Plan, {"Region"}, "Ay", "Mebleg")
+R: Region|Ay|Mebleg;Bakı|Yan|50;Bakı|Fev|60;Bakı|Mart|70;Gəncə|Yan|20;Gəncə|Fev|25;Gəncə|Mart|30
+V: print(50+60+70+20+25+30, 2*3) => 255 6
+N: İndi "Ay" adi sahədir: süzmək, sıralamaq və qrafikin oxuna qoymaq olar.
+Y: Analiz alətləri bir qaydanı sevir: hər sütun bir xüsusiyyət, hər sətir bir hadisə. Aylar başlıqda olanda "ay" xüsusiyyəti cədvəldə yoxdur, onu nə süzmək, nə də qruplaşdırmaq olur.
+Y: "Unpivot Other Columns" "Unpivot Columns"-dan etibarlıdır. Aprel sütunu əlavə olunanda birincisi onu özü götürür, çünki siz yalnız **toxunulmayan** sütunu göstərmisiniz.
+@203
+S: Kafe yeni desert satmaq istəyir. Satış qiyməti 8, maya 3 manat, aylıq əlavə xərc 1 500 manatdır. Neçə ədəd satmaq lazımdır?
+T: plan: Göstərici|Dəyər;Qiymət|8;Maya|3;Sabit xərc|1500;Say|250
+A: 250 ədəd satsaq, mənfəət nə qədərdir?
+H: R:1
+A: Zərərsizlik nöqtəsi: sabit xərci bir ədəddən qalan pula bölürük.
+H: R:2
+A: 1 000 manat mənfəət üçün: hədəfi də xərcin üstünə gəlirik. Goal Seek eyni cavabı verərdi.
+H: R:3
+K xl: =(B2-B3)*B5-B4¶=B4/(B2-B3)¶=(B4+1000)/(B2-B3)
+R: -250;300;500
+N: 250 ədəddə ayda 250 manat itirilir. 300 ədəd başa-baş, 500 ədəd 1 000 manat mənfəətdir.
+Y: Sadə modeldə cavabı düsturla da tapmaq olur. Goal Seek o zaman qazandırır ki, arada endirim pillələri, vergi və bir neçə vərəq var, tərs düstur yazmaq isə çətindir.
+Y: Model yalnız fərziyyələr qədər düzdür. "500 ədəd" cavabından sonra əsl sual başlayır: bu kafe ayda 500 desert sata bilərmi? Bunu keçmiş data və ya bir aylıq sınaq deyəcək.

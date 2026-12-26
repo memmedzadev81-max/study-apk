@@ -9,7 +9,7 @@ const setir=t=>h(t).replace(/\r?\n/g,'<br>');
 // Şagirdin bir ev tapşırığı üzrə halı
 export const hal=(x,s)=>s.status==='qebul'?['Qəbul olunub','g']:s.status==='qaytar'?['Düzəliş lazımdır','r']:s.status==='gozleyir'?['Yoxlanılmalıdır','y']:x.due&&x.due<Date.now()?['Gecikib','r']:s.done.length&&s.done.every(Boolean)?['Təhvil verilməyib','y']:s.done.some(Boolean)?['Edilir','']:['Başlanmayıb',''];
 const tag=([t,c])=>`<span class="tag ${c}">${t}</span>`,gec=(x,s)=>s.at&&x.due&&s.at>x.due?' <span class="tag r">Gec təhvil</span>':'';
-let LS=[];const ad=i=>i.k==='ders'?(l=>l?`${l.own?'':l.n+'. '}${l.t}`:'Silinmiş dərs')(LS.find(l=>l.n===i.i)):TASKS.find(t=>t.id===i.i)?.title||'Silinmiş tapşırıq';
+let LS=[];const ad=i=>i.k==='ders'?(l=>l?`${l.t}`:'Silinmiş dərs')(LS.find(l=>l.n===i.i)):TASKS.find(t=>t.id===i.i)?.title||'Silinmiş tapşırıq';
 const nov=i=>i.k==='ders'?'Dərs'+(SEC[LS.find(l=>l.n===i.i)?.sec]?' · '+SEC[LS.find(l=>l.n===i.i).sec]:''):'Tapşırıq'+(TL[TASKS.find(t=>t.id===i.i)?.tool]?' · '+TL[TASKS.find(t=>t.id===i.i).tool]:'');
 const url=i=>`#/${i.k}/${encodeURIComponent(i.i)}`;
 const al=async()=>{try{return await api('ev')}catch(e){throw Error(e.message==='Yoxdur'?'Bu bölmə proqram yenidən başladılandan sonra açılacaq. Study pəncərəsini bağlayıb yenidən açın.':e.message)}};

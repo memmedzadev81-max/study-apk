@@ -193,3 +193,58 @@ R: Ay|Satış|Çek sayı|Orta çek;Noyabr|6000|100|60;Oktyabr|5000|100|50
 N: Düzəldilmiş cümlə: "Satış 20% artdı. Çek sayı dəyişmədi, orta çek 50-dən 60 AZN-ə qalxdı. Səbəb qiymət dəyişikliyi ola bilər, yoxlanılır".
 Y: AI mətnlərdə tez-tez rast gəlinən cümlələri davam etdirir. "Satış artdı" sözündən sonra "reklam sayəsində" çox yayılmış davamdır. O, sizin reklam datanızı görməyib və bunu gizlətmir də, sadəcə cümləni tamamlayır.
 Y: Ona görə hər cümləni iki yerə bölün: rəqəm və səbəb. Rəqəmi modeldən yoxlayın. Səbəb üçün isə soruşun: "bunu hansı sütun göstərir?" Belə sütun yoxdursa, cümlə "ola bilər" ilə yazılır və ya silinir.
+@208
+S: Rəhbər soruşur: "Məhsullarımız neçənci yerdədir və birinci məhsuldan nə qədər geridədir?"
+T: Satis: Mehsul|Mebleg;Noutbuk|900;Siçan|50;Monitor|300;Noutbuk|100
+A: Hər məhsulun satışı. Noutbukda iki sətir toplanır.
+H: «Satış = SUM(Satis[Mebleg])» Satis:1,4=a Satis:2=b Satis:3=c R:A-B=g
+A: RANKX hər məhsulu ALL ilə açılmış tam siyahı ilə müqayisə edir.
+H: «RANKX(ALL(Satis[Mehsul]), [Satış])» R:C
+A: VAR birincinin satışını saxlayır, RETURN fərqi verir.
+H: «VAR Birinci = MAXX(ALL(Satis[Mehsul]), [Satış]) RETURN Birinci - [Satış]» R:D
+G: Satis.Mehsul
+K dax: Satış = SUM(Satis[Mebleg])¶Yer = RANKX(ALL(Satis[Mehsul]), [Satış])¶Geri = VAR Birinci = MAXX(ALL(Satis[Mehsul]), [Satış]) RETURN Birinci - [Satış]
+R: Mehsul|Satış|Yer|Geri;Monitor|300|2|700;Noutbuk|1000|1|0;Siçan|50|3|950
+N: Noutbuk birincidir. Monitor 700, siçan 950 AZN geridədir.
+Y: Vizualın hər sətri kiçik filtrdir: "Monitor" sətrində başqa məhsul yoxdur. RANKX-ə yarışa bütün iştirakçıları çağırmağı deməlisiniz, bunu `ALL` edir. Slicer-də seçilmiş məhsullar arasında yer lazımdırsa, `ALLSELECTED` yazın.
+Y: Bərabər satışda RANKX hər ikisinə eyni yer verir və növbətini buraxır: 1, 2, 2, 4. Boşluq istəmirsinizsə, sonuncu arqumentə `DENSE` yazın.
+@209
+S: Bir vərəqdə sifariş, müştəri və şəhər var. Region hesabatı üçün müştərini ayrı cədvələ çıxarırıq.
+T: Satis: No|Kod|Seher|Mebleg;1|M1|Bakı|100;2|M2|Şəki|60;3|M1|Bakı|40
+A: Reference götürüb yalnız Kod və Seher sütunlarını saxlayırıq.
+H: «Table.SelectColumns(Satis, {"Kod", "Seher"})» Satis:B-C=a
+A: Kod üzrə təkrarları silirik. M1 iki dəfə idi, bir dəfə qaldı.
+H: «Table.Distinct(Secilmis, {"Kod"})» Satis:B1-C1=a Satis:B3-C3=ds Satis:B2-C2=b R:1=a R:2=b
+K m: Secilmis = Table.SelectColumns(Satis, {"Kod", "Seher"}),¶DimMusteri = Table.Distinct(Secilmis, {"Kod"})
+R: Kod|Seher;M1|Bakı;M2|Şəki
+V: d={k:s for k,s in [("M1","Bakı"),("M2","Şəki"),("M1","Bakı")]};print(len(d),d["M1"],d["M2"]) => 2 Bakı Şəki
+N: Üç sifariş, iki müştəri. Bakının satışı 140, Şəkinin 60: cəm əvvəlki kimi 200-dür.
+Y: Power BI hər sütunun təkrarsız dəyərlərini sıxır. Uzun mətnlər faktda qalanda fayl şişir, ölçüdə isə bir neçə yüz sətir olur. Milyon sətirlik modeldə fərq hiss olunur.
+Y: Table.Distinct bir müştərinin iki fərqli şəhəri olanda birincini saxlayır və xəbər vermir. Ona görə əvvəl yoxlayın: eyni kodda iki fərqli şəhər varmı? Varsa, bu, texniki məsələ deyil, data sahibinə sualdır.
+@210
+S: İki menecer var. Hər biri hesabatı açanda yalnız öz regionunun satışını görməlidir.
+T: Satis: Region|Mebleg;Bakı|600;Gəncə|180;Gəncə|120;Şəki|100
+A: Aysel üçün rol: Region = Bakı. Eyni ölçü yalnız Bakı sətrini görür.
+H: «Aysel görür = CALCULATE([Satış], Satis[Region] = "Bakı")» Satis:1=a Satis:2-4=ds R:B=a
+A: Orxan iki regiona baxır: Gəncə və Şəki.
+H: «Orxan görür = CALCULATE([Satış], Satis[Region] IN {"Gəncə", "Şəki"})» Satis:2-4=b Satis:1=ds R:C=b
+A: Yoxlama: 600 + 400 = 1 000. Heç bir sətir sahibsiz qalmayıb.
+H: «Satış = SUM(Satis[Mebleg])» R:A=ok
+K dax: Satış = SUM(Satis[Mebleg])¶Aysel görür = CALCULATE([Satış], Satis[Region] = "Bakı")¶Orxan görür = CALCULATE([Satış], Satis[Region] IN {"Gəncə", "Şəki"})
+R: Satış|Aysel görür|Orxan görür;1000|600|400
+N: Hər menecer yalnız öz rəqəmini görür və ikisi birlikdə cəmi verir.
+Y: Rol həmişə açıq olan, istifadəçinin söndürə bilmədiyi filtrdir. Ölçülərə toxunmursunuz: CALCULATE-də yazdığımız şərti rol bütün hesabata özü tətbiq edir.
+Y: Yeni region açılanda onu cədvələ yazmağı unutsanız, heç bir menecer onu görməyəcək. Ona görə rəhbərin gördüyü cəmlə rolların cəmini ayda bir tutuşdurun: fərq varsa, kimsə sahibsiz qalıb.
+@211
+S: Paneldə Monitorun satışı düşüb. Zolağa klikləyib təfərrüat səhifəsinə keçirik. Səhifə nə hesablayır?
+T: Satis: Mehsul|Ay|Mebleg;Monitor|1|300;Noutbuk|1|900;Monitor|2|310;Monitor|3|90;Noutbuk|3|950
+A: Drill-through Monitoru özü ilə aparır. Noutbuk sətirləri görünmür.
+H: «Satis[Mehsul] = "Monitor"» Satis:1,3,4=a Satis:2,5=ds
+A: Səhifə aylara bölür: düşmə üçüncü aydadır.
+H: Satis:1,3=a Satis:4=no R:1-2=a R:3=no
+G: Satis.Ay
+K dax: Monitor = CALCULATE(SUM(Satis[Mebleg]), Satis[Mehsul] = "Monitor")
+R: Ay|Monitor;1|300;2|310;3|90
+N: Monitor martda 310-dan 90-a düşüb. Paneldəki 700 rəqəmi bunu göstərmirdi.
+Y: Drill-through seçilmiş dəyəri filtr kimi ikinci səhifəyə keçirir. Ona görə hər məhsul üçün ayrıca səhifə qurmaq lazım deyil: bir səhifə səkkiz məhsula xidmət edir.
+Y: Panelin rəqəmi ilə təfərrüatın cəmi eyni olmalıdır: 300 + 310 + 90 = 700. Fərq çıxsa, səhifədə unudulmuş filtr və ya fərqli tarix aralığı var. Bu yoxlama istifadəçinin hesabata inamını qoruyur.

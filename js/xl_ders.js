@@ -115,3 +115,16 @@ XL[101]={ad:'3-cü filialın inventarı',f:()=>({Inventar:[['Kod','Məhsul','Qru
  {t:'`I2:I15`: kod yuxarıda artıq varsa `təkrar`, yoxdursa `ok` yazın.',w:'Sətri silmirik, işarələyirik: Rauf hansı sətrin çıxarıldığını görməlidir. Aralığın başlanğıcı bağlı, sonu sərbəstdir.',s:{'Inventar!I2:I15':'=IF(COUNTIF($A$2:A2,A2)>1,"təkrar","ok")'}},
  {t:'**Xülasə**, `B2:B4`: hər qrupun dəyəri, təkrarsız. `B5`: cəm.',w:'İki şərt var: təmiz qrup adı və `ok` işarəsi.',s:{'Xülasə!B2:B4':'=SUMIFS(Inventar!$H$2:$H$15,Inventar!$F$2:$F$15,A2,Inventar!$I$2:$I$15,"ok")','Xülasə!B5':'=SUM(B2:B4)'}},
  {t:'`C2:C4`: hər qrupun cəmdəki payı.',w:'Pulun harada durduğu paydan görünür. Cəm xanasını `$` ilə bağlayın.',s:{'Xülasə!C2:C4':'=B2/$B$5'}}]};
+// ---------- 201–220: əlavə dərslər ----------
+XL[201]={f:()=>({[S]:satis()}),d:{[S]:[1,12]},p:[
+ {t:'`I2`: təkrarsız region siyahısı. Bir düstur yazın, qalanı özü yayılsın.',w:'Düstur yalnız I2-dədir. I3 və I4-ə heç nə yazmayın, yoxsa #SPILL! çıxar.',s:{[S+'!I2']:'=UNIQUE(C2:C31)'},r:/UNIQUE/i},
+ {t:'`J2`: hər regionun satış cəmi. Regionlar üçün `I2#` yazın.',w:'I2# yayılan siyahının hamısıdır, ona görə bir düstur üç cəm qaytarır.',s:{[S+'!J2']:'=SUMIF(C2:C31,I2#,G2:G31)'}},
+ {t:'`L2`: məbləği 1 000 və daha çox olan sifarişlər, böyükdən kiçiyə.',w:'Əvvəl FILTER süzür, sonra SORT nəticəni 7-ci sütuna görə düzür. Uyğun sətir olmasa, "yoxdur" yazılsın.',s:{[S+'!L2']:'=SORT(FILTER(A2:G31,G2:G31>=1000,"yoxdur"),7,-1)'},r:/FILTER/i},
+ {t:'`T2`: neçə fərqli məhsul satılıb?',w:'UNIQUE siyahını verir, COUNTA onu sayır.',s:{[S+'!T2']:'=COUNTA(UNIQUE(D2:D31))'}},
+ {t:'Hansı regionun satışı ən böyükdür?',w:'Öz qurduğunuz I və J sütunlarına baxın.',a:['Bakı']}]};
+XL[203]={f:()=>({Plan:[['Göstərici','Dəyər','','Qiymət / Say','','','',''],['Qiymət',25,'','',300,400,500,600],['Maya',15,'',23,'','','',''],['Sabit xərc',4000,'',25,'','','',''],['Say',300,'',27,'','','',''],['','','','','','','',''],['Mənfəət','','','','','','',''],['Zərərsizlik nöqtəsi','','','','','','','']]}),p:[
+ {t:'`B7`: mənfəət. Bir ədəddən qalan pul × say − sabit xərc.',w:'Rəqəmləri düsturun içinə yazmayın, xanalara istinad edin.',s:{'Plan!B7':'=(B2-B3)*B5-B4'}},
+ {t:'`B8`: neçə ədəd satsaq, xərc tam çıxar?',w:'Sabit xərci bir ədəddən qalan pula bölün.',s:{'Plan!B8':'=B4/(B2-B3)'}},
+ {t:'**Data → Forecast → Goal Seek**: mənfəət 2 000 olsun deyə say neçə olmalıdır?',w:'Set cell: B7, To value: 2000, By changing cell: B5. Tapılan rəqəm B5-də qalsın. Əsl Excel-də bu düymə What-If Analysis menyusundadır.',u:'Data → Forecast → Goal Seek → B7, 2000, B5',k:c=>{const v=c.v('Plan','B7'),b=c.v('Plan','B5');return Math.abs(v-2000)<1&&Math.abs(b-600)<1||'B7-də mənfəət hələ 2 000 deyil. Goal Seek-də To value 2000 yazın.'},do:x=>x.set('Plan','B5',600)},
+ {t:'`E3:H5`: həssaslıq cədvəli. Bir düstur yazıb bütün aralığa köçürün.',w:'Qiymət D sütunundan, say 2-ci sətirdən gəlir. Maya və sabit xərc həmişə eyni xanadadır: $ işarələrinə diqqət.',s:{'Plan!E3:H5':'=($D3-$B$3)*E$2-$B$4'}},
+ {t:'Qiymət 23 olanda 500 ədəd satışın mənfəəti neçədir?',w:'Cədvəldən oxuyun.',a:[0]}]};

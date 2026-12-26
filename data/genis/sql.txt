@@ -198,3 +198,57 @@ R: aralıq|funksiya;2|2
 N: Hər iki variant 2 sətir verir, sərhəd günləri də düz düşür. İndi yeni variantı arxayın işlətmək olar.
 Y: İndeks telefon kitabçası kimidir: soyada görə düzülüb. "Əliyev" axtarmaq asandır, "soyadının üçüncü hərfi i olan" axtarmaq üçün isə bütün kitabı oxumaq lazımdır. Sütunu funksiyaya salmaq məhz bunu edir.
 Y: İndeks pulsuz deyil. Hər yeni sətir yazılanda indeks də yenilənir və diskdə yer tutur. Ona görə hər sütuna yox, tez-tez axtarılan sütunlara qoyulur. Sürətləndirmədən əvvəl `EXPLAIN` ilə bazanın nə etdiyinə baxın: problem bəzən indeksdə yox, lazımsız JOIN-dadır. Qayda dəyişmir: əvvəl düzgün, sonra sürətli.
+@204
+S: Dil öyrənmə tətbiqi hər istifadəçinin ən uzun fasiləsiz seriyasını göstərmək istəyir.
+T: giris: ad|gun;Aysel|2026-05-05;Aysel|2026-05-06;Aysel|2026-05-07;Aysel|2026-05-10;Orxan|2026-05-05;Orxan|2026-05-08;Orxan|2026-05-09
+A: Hər adamın günlərini ayrıca nömrələyib gündən çıxırıq. Ardıcıl günlərdə açar eynidir.
+H: «gun - (ROW_NUMBER() OVER (PARTITION BY ad ORDER BY gun))::int AS acar» giris:1-3=a giris:4=b giris:5=c giris:6-7=d
+A: Ad və açar üzrə yığırıq: hər qrup bir seriyadır.
+H: «GROUP BY ad, acar» giris:1-3=a giris:4=b giris:5=c giris:6-7=d
+A: Hər adamın ən uzun seriyasını götürürük.
+H: «MAX(gun_sayi)» giris:1-3=a giris:6-7=d R:1=a R:2=d
+K sql: WITH s AS (¶    SELECT ad, gun - (ROW_NUMBER() OVER (PARTITION BY ad ORDER BY gun))::int AS acar¶    FROM giris¶), t AS (¶    SELECT ad, COUNT(*) AS gun_sayi¶    FROM s¶    GROUP BY ad, acar¶)¶SELECT ad, MAX(gun_sayi) AS en_uzun¶FROM t¶GROUP BY ad¶ORDER BY ad;
+R: ad|en_uzun;Aysel|3;Orxan|2
+N: Ayselin seriyası 3 gün, Orxanın 2 gündür.
+Y: Bu fikir iki sayğacın yarışıdır. Təqvim hər gün bir addım atır, sıra nömrəsi isə yalnız giriş olan gün. İkisi birlikdə gedəndə aralarındakı məsafə dəyişmir. Fasilə olanda təqvim qabağa keçir və məsafə böyüyür.
+Y: Eyni fənd saatlar və aylar üçün də işləyir, sadəcə vahid bir addım olmalıdır. Aylar üçün əvvəl ayı ədədə çevirin: il × 12 + ay.
+@205
+S: Kuryer şirkəti "orta çatdırılma 40 dəqiqədir" deyir. Müştərilər isə iki kuryer haqqında tamam fərqli danışır.
+T: catdirma: kuryer|deqiqe;Anar|38;Anar|40;Anar|41;Anar|41;Bəhruz|20;Bəhruz|22;Bəhruz|28;Bəhruz|90
+A: Hər ikisinin ortası 40-dır. Bu rəqəm fərqi göstərmir.
+H: «ROUND(AVG(deqiqe), 1)» catdirma:1-4=a catdirma:5-8=b R:A-B=g
+A: Median: dəyərləri düzüb ortadakını alırıq. Bəhruz adətən daha tezdir.
+H: «PERCENTILE_CONT(0.5)» catdirma:2-3=a catdirma:6-7=b R:C
+A: Maksimum isə bir dəfə çox pis gecikdiyini göstərir.
+H: «MAX(deqiqe)» catdirma:4=a catdirma:8=no R:D
+K sql: SELECT kuryer,¶       ROUND(AVG(deqiqe), 1) AS orta,¶       PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY deqiqe) AS median,¶       MAX(deqiqe) AS en_pis¶FROM catdirma¶GROUP BY kuryer¶ORDER BY kuryer;
+R: kuryer|orta|median|en_pis;Anar|40.0|40.5|41;Bəhruz|40.0|25|90
+N: Bəhruz çox vaxt 25 dəqiqəyə çatır, amma bir sifariş 90 dəqiqə çəkib. Söhbət həmin sifariş haqqında olmalıdır.
+Y: Orta bütün dəqiqələri toplayıb bölür, ona görə bir pis gün qalan yaxşı günləri gizlədir. Median isə yalnız sıraya baxır: 90 əvəzinə 900 olsaydı belə, median 25 qalardı.
+Y: Xidmət sözü verəndə p90 və ya p95 işlədilir: "10 sifarişdən 9-u 45 dəqiqəyə çatır". Müştəri üçün bu, ortadan daha anlaşılandır və yerinə yetirilib-yetirilmədiyini yoxlamaq asandır.
+@206
+S: "Nigarın tabeliyində birbaşa və dolayı cəmi neçə nəfər var?" Cədvəldə hər işçinin yalnız öz rəhbəri yazılıb.
+T: isci: ad|rehber;Nigar|Samir;Tural|Nigar;Leyla|Nigar;Rəşad|Tural;Günel|Samir
+A: Başlanğıc: rəhbəri Nigar olanlar.
+H: «SELECT ad, 1 AS pille FROM isci WHERE rehber = 'Nigar'» isci:2-3=a R:1-2=a
+A: Addım: tapılanların hər birinin tabeliyi. Turalın işçisi Rəşaddır.
+H: «SELECT i.ad, t.pille + 1¶    FROM isci i JOIN t ON i.rehber = t.ad» isci:4=b R:3=b
+A: Rəşadın tabeliyi yoxdur, sorğu dayanır. Samir və Günel nəticəyə düşmür.
+H: isci:1,5=ds R:1-2=a R:3=b
+K sql: WITH RECURSIVE t AS (¶    SELECT ad, 1 AS pille FROM isci WHERE rehber = 'Nigar'¶    UNION ALL¶    SELECT i.ad, t.pille + 1¶    FROM isci i JOIN t ON i.rehber = t.ad¶)¶SELECT ad, pille¶FROM t¶ORDER BY pille, ad;
+R: ad|pille;Leyla|1;Tural|1;Rəşad|2
+N: Nigarın tabeliyində üç nəfər var: ikisi birbaşa, biri dolayı.
+Y: Eyni nəticəni iki JOIN ilə də almaq olardı, amma yalnız iki pillə üçün. Şirkət böyüyüb üçüncü pillə yarananda sorğu səssizcə natamam cavab verərdi. Rekursiya dərinliyi özü tapır.
+Y: Datada dövrə varsa (A-nın rəhbəri B, B-nin rəhbəri A yazılıbsa), sorğu bitmir. Qoruyucu yol pilləyə hədd qoymaqdır: `WHERE t.pille < 20`. Hədd dolursa, deməli, datada səhv var.
+@207
+S: Satış şöbəsi və maliyyə eyni ayın satışını fərqli göstərir: 290 və 200. Səbəb ləğv olunmuş sifarişdir. Tərifi bir yerdə yazırıq.
+T: sifaris: id|status|mebleg;1|paid|120;2|cancelled|90;3|paid|80
+A: Ortaq tərif: satış yalnız ödənilmiş sifarişdir. Onu view kimi saxlayırıq.
+H: «CREATE VIEW net_satis AS¶SELECT id, mebleg FROM sifaris WHERE status = 'paid';» sifaris:1,3=a sifaris:2=ds
+A: İndi hər iki şöbə eyni addan oxuyur.
+H: «FROM net_satis» sifaris:1,3=a sifaris:2=ds R:1=ok
+K sql: CREATE VIEW net_satis AS¶SELECT id, mebleg FROM sifaris WHERE status = 'paid';¶SELECT COUNT(*) AS say, SUM(mebleg) AS cem¶FROM net_satis;
+R: say|cem;2|200
+N: İki sifariş, 200 AZN. Fərq olan 90 AZN ləğv edilmiş sifarişdir.
+Y: Problem hesabda yox, tərifdə idi: "satış" sözü iki şöbədə iki məna daşıyırdı. View tərifi kodda saxlayır, ona görə mübahisə "kim düz hesablayıb?" yox, "tərif düzdürmü?" olur.
+Y: Qaydanı dəyişəndə, məsələn, qaytarmaları da çıxanda view-u bir dəfə yeniləyirsiniz və bütün hesabatlar düzəlir. Mənfi tərəfi də var: view-un üstündə view, onun üstündə yenə view yığılanda rəqəmin haradan gəldiyini tapmaq çətinləşir. İki qatdan çox qurmayın.

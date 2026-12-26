@@ -196,3 +196,32 @@ V: print(240*30) => 7200
 N: Beş sətir, bir qərar. 14 qrafik əlavədə qalır, sual çıxsa, göstərirsiniz.
 Y: Xronoloji danışanda dinləyən sona qədər niyə dinlədiyini bilmir. Nəticəni əvvəl deyəndə isə qalan hər cümləni ona bağlayır: "bu, sübutdur", "bu, riskdir". Vaxt birinci dəqiqədə bitsə belə, ən vacib şey deyilib.
 Y: "240 itən ödəniş" telefonun kompüter qədər işləyəcəyi halda alınır. Bunu gizlətməyin: "ən çoxu 7 200" demək rəqəmi zəiflətmir, sizə inamı artırır. Təqdimatdan əvvəl iki sual hazırlayın: "bu rəqəm haradandır?" və "heç nə etməsək, nə olar?" Rəhbərlər ən çox bunları soruşur. Cavabını bilmədiyiniz sualda "sabah saat 12-yə qədər dəqiqləşdirib yazacağam" kifayətdir.
+@219
+S: İdman zalı iki kanaldan üzv cəlb edir. Aylıq haqq 50 AZN, marja 60%. Hansı kanala pul qoyaq?
+T: kanal: ad|cac|churn;Instagram|60|0.15;Dost tövsiyəsi|90|0.05
+A: Bir üzv ayda 50 × 0,6 = 30 AZN mənfəət gətirir.
+H: «ay = 50 * 0.6»
+A: LTV: aylıq mənfəət / churn. Instagram üzvləri tez gedir.
+H: «kanal["ltv"] = ay / kanal["churn"]» kanal:1=a kanal:2=b
+A: Ucuz kanal əslində zəifdir: 3,3 dəfəyə qarşı 6,7.
+H: «kanal["nisbet"] = (kanal["ltv"] / kanal["cac"]).round(1)» R:1=g R:2=a R:3=b
+K py: ay = 50 * 0.6¶kanal["ltv"] = ay / kanal["churn"]¶kanal["nisbet"] = (kanal["ltv"] / kanal["cac"]).round(1)¶print(kanal.to_string(index=False))
+R:             ad  cac  churn   ltv  nisbet¶     Instagram   60   0.15 200.0     3.3¶Dost tövsiyəsi   90   0.05 600.0     6.7
+N: Dost tövsiyəsi üzvə 90 AZN xərc tələb edir, amma üç dəfə çox qalır. Büdcə ora yönəlməlidir.
+Y: Yalnız CAC-a baxsaydıq, Instagram qalib idi: 60 AZN 90-dan ucuzdur. Müştərinin nə qədər qaldığı sonradan görünür, ona görə reklam hesabatlarında yazılmır. Analitikin işi bu iki rəqəmi yan-yana qoymaqdır.
+Y: LTV proqnozdur, ölçülmüş fakt deyil. Üç aylıq şirkət 20 aylıq ömrü hələ görməyib. Ona görə gənc şirkətdə daha ehtiyatlı rəqəm deyilir: "ilk 12 ayda bir müştəridən gələn mənfəət".
+@220
+S: Kuryer datasını təhlil etmisiniz: oktyabrda 1 333 sifarişdən 240-ı gecikib, sentyabrda 1 200-dən 132-si. Rəhbərə altı sətirlik məktub yazırıq.
+A: Mövzu qərarı deyir, metodu yox.
+H: «MÖVZU    Çatdırılma gecikir: noyabr üçün iki kuryer lazımdır»
+A: Birinci abzas: dəyişmə və təklif.
+H: «NƏTİCƏ   Gecikən sifarişlər bir ayda 11%-dən 18%-ə qalxıb. İki kuryer təklif edirik.»
+A: Sübutda faizin yanında say da var, səbəb isə konkretdir.
+H: «SÜBUT    Oktyabrda 1 333 sifarişdən 240-ı gecikib, sentyabrda 1 200-dən 132-si.¶         Gecikmələrin 70%-i 18:00–21:00 arasındadır.»
+A: Əmin olmadığımızı yazırıq və addımı konkretləşdiririk.
+H: «BİLMİRİK Yağışlı günlərin payını ayıra bilməmişik, hava datası yoxdur.¶ADDIM    Tural cümə gününə qədər axşam növbəsinə iki nəfər tapsın.»
+K txt: MÖVZU    Çatdırılma gecikir: noyabr üçün iki kuryer lazımdır¶NƏTİCƏ   Gecikən sifarişlər bir ayda 11%-dən 18%-ə qalxıb. İki kuryer təklif edirik.¶SÜBUT    Oktyabrda 1 333 sifarişdən 240-ı gecikib, sentyabrda 1 200-dən 132-si.¶         Gecikmələrin 70%-i 18:00–21:00 arasındadır.¶BİLMİRİK Yağışlı günlərin payını ayıra bilməmişik, hava datası yoxdur.¶ADDIM    Tural cümə gününə qədər axşam növbəsinə iki nəfər tapsın.
+V: print(round(240/1333*100), round(132/1200*100)) => 18 11
+N: Yarım dəqiqəyə oxunur və cavab "hə" və ya "yox" ola bilər. Qrafiklər linkin arxasındadır.
+Y: Oxuyan hər cümlədə bir sual verir: "Mənə nə?" Nəticə birinci olanda bu suala dərhal cavab alır və qalanını maraqla oxuyur. Metod birinci olanda isə üçüncü cümlədə dayanır.
+Y: "Bilmirik" sətri zəiflik deyil. Rəhbər qərarın riskini görür, siz isə sonradan "niyə demədin?" sualından qorunursunuz. Yalnız bir şərt var: bilmədiyinizi necə öyrənəcəyinizi də deyə bilməlisiniz.
