@@ -23,7 +23,7 @@ sim:{s:'Simpson paradoksu: hər qrupda qalib olan ümumi rəqəmdə uduzur.',a:'
 Q:[['Hər cihazda konversiya sabitdir, ümumi konversiya düşüb. Nə baş verib?',['Hesab səhvdir','Zəif cihazın payı artıb'],1,'Mobilin payı artıb, onun konversiyası isə aşağıdır: tərkib təsiri.'],['Filial 1: 10 müştəridən 5-i razıdır (50%). Filial 2: 90 müştəridən 81-i (90%). Ümumi razılıq neçə faizdir?',86,0,'(5 + 81) / 100 = 86%. Faizlərin sadə ortası 70% olardı, bu isə yanlışdır.']]}
 };
 // Real bazalar üzərində statistik tapşırıqlar (tapşırıq id-ləri)
-export const REAL={orta:['n-h4','n-m2'],sap:['n-o3','n-t2'],mlt:['n-m1'],ci:['n-o4'],pv:['n-o4'],ab:['n-o4'],nn:['n-k5'],kor:['n-q3','n-x2t'],bay:['n-h3'],sim:['n-q6','n-k3']};
+export const REAL={orta:['u-s1','n-h4','n-m2'],sap:['u-s2','u-s8','u-s4','n-o3','n-t2'],mlt:['n-m1'],ci:['u-s3','n-o4'],pv:['u-s6','n-o4'],ab:['u-s6','n-o4'],nn:['u-s7','n-k5'],kor:['u-s9','u-s10','n-q3','n-x2t'],bay:['u-s5','n-h3'],sim:['n-q6','n-k3']};
 // Hər mövzuya bir şəkil (növlər sekil.js-dədir). Rəqəmlər uydurma nümunədir, hesabı əl ilə yoxlanılıb
 export const SEKIL={
 orta:['n',[600,700,750,800,850,900,950,1000,1100,5000],[[875,'median'],[1265,'orta']],'','Direktorun 5 000-i ortanı 1 265-ə çəkib. Median 875-də qalıb: tipik işçi budur.'],
