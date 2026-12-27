@@ -9,3 +9,6 @@ export async function cagir(yol,b,o={}){let r,j;
  const[n,q]=yol.split('?');r=await fetch(URL_+'/rest/v1/rpc/study',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({n,m:b?'POST':'GET',b:b||Object.fromEntries(new URLSearchParams(q||'')),t:localStorage.getItem(TK)}),...o});
  j=await r.json().catch(()=>null);if(!r.ok||!j)throw Error('Server cavab vermədi');if(j.error)throw Object.assign(Error(j.error),{http:j.http});
  if('$t'in j){if(j.$t)localStorage.setItem(TK,j.$t);else localStorage.removeItem(TK);delete j.$t}return j}
+// Əsas adminin AI-ı (supabase/ai.sql, kompüterdə ai.mjs)
+export async function aiCagir(n,b={}){const r=BULUD?await fetch(URL_+'/rest/v1/rpc/study_ai',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({n,b,t:localStorage.getItem(TK)})}):await fetch('/api/ai/'+n,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+ const j=await r.json().catch(()=>null);if(r.status===404&&(BULUD||!j?.error))throw Object.assign(Error('AI bazada hələ qurulmayıb'),{qurulmayib:true});if(j?.error)throw Object.assign(Error(j.error),{http:j.http||r.status});if(!r.ok||!j)throw Error('Server cavab vermədi');return j}
