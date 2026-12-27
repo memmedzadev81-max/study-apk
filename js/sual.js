@@ -26,6 +26,7 @@ export function qur(el,L,secim,cb){
  const tek=L.length>1&&new Set(L.map(x=>x.k)).size<2;el.innerHTML=L.map(x=>sualHtml(x,secim[x.id],tek)).join('');
  el.onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;const f=b.closest('[data-s]'),id=f.dataset.s,j=+b.dataset.j;if(secim[id]!==undefined)return;
   secim[id]=j;tekrarYaz(id,!j);store.set('sual',{...cav(),[id]:j?0:1});f.outerHTML=sualHtml(L.find(x=>x.id===id),j,tek);cb()}}
+export const yazCavab=(id,ok)=>{tekrarYaz(id,ok);store.set('sual',{...cav(),[id]:ok?1:0})};
 const hesab=b=>{const c=cav(),e=b.filter(x=>c[x.id]!==undefined);return{e:e.length,d:e.filter(x=>c[x.id]).length}};
 // Ana səhifə: günün sualları bir-bir, yanında bir fakt, altında mövzular
 export async function anaSual(el){

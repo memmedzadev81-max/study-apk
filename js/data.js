@@ -1,9 +1,11 @@
 // Data kataloqu: hazır datalar + istifadəçinin gətirdiyi (brauzerin yaddaşında qalır)
-import {cagir} from './bulud.js';import {of} from './ortaq.js';
+import {cagir} from './bulud.js';import {of} from './ortaq.js';import {IRI} from './iri.js';
 const j=async u=>{const r=await fetch(u);if(!r.ok)throw Error('Fayl açılmadı: '+u);return r.json()};
 export let sets=[],dbs=[];let ready;
+// SQL-in gördüyü bütün bazalar: fayldan gələnlər və brauzerdə yarananlar
+export const sqlDbs=()=>[...dbs,IRI];
 // Bazanın sxemaları və cədvəlin tam adı (köhnə bazalarda sxema = baza adı)
-export const schOf=(b,t)=>t.sch||b.id,schemas=b=>[...new Set(b.tables.map(t=>schOf(b,t)))],byRef=q=>dbs.find(b=>b.tables.some(t=>new RegExp('\\b'+schOf(b,t)+'\\.'+t.name+'\\b','i').test(q)));
+export const schOf=(b,t)=>t.sch||b.id,schemas=b=>[...new Set(b.tables.map(t=>schOf(b,t)))],byRef=q=>sqlDbs().find(b=>b.tables.some(t=>new RegExp('\\b'+schOf(b,t)+'\\.'+t.name+'\\b','i').test(q)));
 export const load=()=>ready??=(async()=>{[sets,dbs]=await Promise.all([j('data/index.json'),j('data/db.json')]);sets=sets.map(s=>({...s,url:`data/${s.id}.csv`}));for(const x of await of('data'))if(!sets.some(s=>s.id===x.body.id))sets.push({id:x.body.id,title:x.title,desc:x.body.desc||'',rows:x.body.rows,cols:x.body.cols,cat:'Müəllimdən',cid:x.id});
  try{const c=await caches.open('study-data');for(const q of await c.keys()){const m=await(await c.match(q)).clone();const i=JSON.parse(decodeURIComponent(m.headers.get('x-info')));sets.push({...i,url:q.url,user:true})}}catch{}return sets})();
 export async function csvText(s){if(s.cid)return(await cagir('csv?id='+s.cid)).text;if(s.user){const c=await caches.open('study-data');return(await c.match(s.url)).text()}const r=await fetch(s.url);if(!r.ok)throw Error('Data açılmadı');return r.text()}
