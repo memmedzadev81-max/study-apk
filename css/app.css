@@ -111,7 +111,7 @@ html.gece{color-scheme:dark;--bg:#11181b;--sf:#192226;--ink:#e6ecee;--mut:#a3b3b
 /* Video dərslər */
 .tabs a.vdl{color:var(--ac);font-weight:600}.tabs a.vdl:hover{background:var(--acs)}.tabs a small{opacity:.75}
 .vd{margin:0 0 18px}.vd>div{aspect-ratio:16/9;background:#000;border-radius:var(--r);overflow:hidden}.vd.tl>div{height:min(70vh,620px);aspect-ratio:9/16;max-width:100%;margin:0 auto}.vd iframe,.vd video{display:block;width:100%;height:100%;border:0}.vd figcaption{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;margin-top:8px}
-.vdb{flex:1;min-width:0;display:flex;gap:12px;align-items:baseline;border:0;background:none;padding:4px 6px;border-radius:6px;text-align:left;cursor:pointer;overflow-wrap:anywhere}.vdb b{color:var(--mut);font-size:12px}.vdb:hover{background:var(--acs)}.vdb.on{font-weight:600}.vdb.on b{color:var(--ac)}
+.vdb{flex:1;min-width:0;display:flex;gap:12px;align-items:baseline;border:0;background:none;padding:4px 6px;border-radius:6px;text-align:left;cursor:pointer;overflow-wrap:anywhere}.vdb b{color:var(--mut);font-size:12px}.vdb:hover{background:var(--acs)}a.vdb{color:inherit;text-decoration:none}a.vdb strong{font-weight:inherit}.vdb.on{font-weight:600}.vdb.on b{color:var(--ac)}
 
 /* Şəxsi yol: plan, seriya, nişanlar */
 .plv{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}.plv label{display:grid;gap:4px;font-size:14px}

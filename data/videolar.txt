@@ -4,8 +4,14 @@
 # Mövzular: Excel, SQL, Power BI, Python, Statistika, Layihələr, AI
 # Link: YouTube linki (video "Unlisted" ola bilər, "Private" olmaz) və ya https ilə başlayan .mp4 / .webm faylı
 # Dərsin nömrəsini yazsanız, video həmin dərsin səhifəsində də görünür.
+# Pullu dərsin videosu: link yerinə kilid yazın, linki isə data/lessons.json-da həmin dərsin "vd" sahəsinə qoyun. Yayım onu dərslə birlikdə gizlədir.
 # "#" ilə başlayan sətirlər oxunmur. Faylı yadda saxlayıb səhifəni F5 ilə yeniləyin.
 #
 # Nümunə:
 #   Excel | Excel mühiti | https://youtu.be/VIDEONUN_KODU | 1
 
+Excel | Excel 1-ci dərs: Excel mühiti və məlumat tipləri | https://youtu.be/A7GQ6qAOXM0 | 1
+Excel | Excel 2-ci dərs: Cədvəllər və istinadlar | https://youtu.be/SSU6cl7R6IA | 2
+Excel | Excel 3-cü dərs: Əsas hesablamalar | https://youtu.be/MNInLvNLIaI | 3
+Excel | Excel 4-cü dərs: Məntiqi və şərtli funksiyalar | kilid | 4
+Excel | Excel 5-ci dərs: Axtarış funksiyaları | kilid | 5

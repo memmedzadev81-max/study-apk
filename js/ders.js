@@ -9,7 +9,7 @@ const yad={get:()=>{try{return JSON.parse(sessionStorage.getItem('study.vrq'))||
 const OX='<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2.500 8.500l3.500 3.500 7.500-8" fill="none" stroke="currentColor" stroke-width="2.600"/></svg>';
 export async function lessonPage(app,n){await load();const all=await lessons(),l=all.find(x=>x.n===+n);if(!l){location.hash='#/dersler';return}
  const F=all.filter(x=>x.sec===l.sec),nx=all[all.indexOf(l)+1],pv=all[all.indexOf(l)-1],own=!!l.own;
- const[Z,gn,vd,PL]=await Promise.all([own?{}:l.z||izahFayl(l.n).then(m=>m.I[l.n]||{}).catch(()=>({})),own?null:l.g||genis(l.sec,l.n),own?'':dersVideo(l.n),own?null:pilleler(l.sec,l.n).catch(()=>null)]);const iz=own?'':dersIzah(l.n);
+ const[Z,gn,vd,PL]=await Promise.all([own?{}:l.z||izahFayl(l.n).then(m=>m.I[l.n]||{}).catch(()=>({})),own?null:l.g||genis(l.sec,l.n),own?'':dersVideo(l.n,l.vd),own?null:pilleler(l.sec,l.n).catch(()=>null)]);const iz=own?'':dersIzah(l.n);
  const stp=own?0:steps(l.n),kd=own?null:KOD[l.n],gt=!own&&GIT[l.n],tb=!own&&TAB[l.n],py=l.sec!=='sql',blocks=[];
  // Addımdakı `sql:…` və `py:…` işlədilən redaktora çevrilir
  const act=a=>{let o='',i=0;for(const m of a.matchAll(/`(sql0?|py):([^`]+)`/g)){o+=rich(a.slice(i,m.index));blocks.push({lang:m[1]==='py'?'py':'sql',code:m[2].replace(/¶/g,'\n')});o+=`</div><div class="cb" data-b="${blocks.length-1}"></div><div>`;i=m.index+m[0].length}return'<div>'+o+rich(a.slice(i)).replace(/¶/g,'<br>')+'</div>'};
