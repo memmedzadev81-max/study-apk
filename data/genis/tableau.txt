@@ -1,0 +1,15 @@
+@89
+S: Eyni sual iki alətdə: "Hansı region nə qədər satıb?" Beş sətirlik cədvəldə baxaq, hansı addım hara uyğun gəlir.
+T: satis: region|mebleg;Bakı|400;Gəncə|150;Bakı|190;Şəki|110;Gəncə|120
+A: Bölgü `Region`-dur. Power BI-da `Axis`-ə, Tableau-da `Rows` rəfinə gedir.
+H: «Y-axis: Region»=a «Rows: Region»=a satis:A=a
+A: Rəqəm `Mebleg`-dir. Hər ikisi onu özü toplayır: `Sum of Mebleg` və `SUM(Mebleg)`.
+H: «X-axis: Sum of Mebleg»=b «Columns: SUM(Mebleg)»=b satis:B=b
+A: Arxada eyni qruplaşdırma gedir, ona görə nəticə də eynidir.
+H: R:*=ok
+K txt: Power BI¶  Y-axis: Region¶  X-axis: Sum of Mebleg¶Tableau¶  Rows: Region¶  Columns: SUM(Mebleg)
+R: Bakı 590¶Gəncə 270¶Şəki 110
+N: Bakı 590 ilə birincidir. Alət dəyişir, sual və cavab dəyişmir.
+Y: Hər iki alət sizin yerinizə `GROUP BY` yazır. SQL-də bunu bir dəfə başa düşmüsünüzsə, Tableau-da yalnız düymələrin yerini öyrənirsiniz.
+Y: Əsas fərq başlanğıcdadır. Power BI-da əvvəl vizualı seçirsiniz, sonra sahələri qoyursunuz. Tableau-da sahələri rəflərə qoyursunuz, vizualı o özü təklif edir. Buna görə sual verə-verə datanı gəzmək Tableau-da rahatdır.
+V: import pandas as pd¶d=pd.DataFrame({'r':['Bakı','Gəncə','Bakı','Şəki','Gəncə'],'m':[400,150,190,110,120]})¶for r,m in d.groupby('r').m.sum().items(): print(r,m) => Bakı 590¶Gəncə 270¶Şəki 110

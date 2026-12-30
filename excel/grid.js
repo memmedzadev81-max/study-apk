@@ -43,6 +43,10 @@ function sheetPage(){
       if(!f&&(BOOT.dates?.[tab]||[]).includes(c)&&r)return dstr(v);return String(Math.round(v*1e6)/1e6)}
     return String(v)};
   const css=k=>{const s=style[k];return s?Object.entries(s).filter(([p])=>!['fmt','dec','code','unlocked','fhide'].includes(p)).map(([p,x])=>p+':'+x).join(';'):''};
+  // Mətnin ekrandakı əsl eni (xananın şrifti ilə)
+  const olc=document.createElement('canvas').getContext('2d'),olcY=new Map();let olcF=null;
+  const tw=(t,st)=>{if(!olcF){const q=box.querySelector('td[data-r]');if(!q)return String(t).length*7;const g=getComputedStyle(q);olcF=[g.fontSize,g.fontFamily]}
+    const f=`${st&&st['font-style']||'normal'} ${st&&st['font-weight']||400} ${st&&st['font-size']||olcF[0]} ${st&&st['font-family']||olcF[1]}`,k=f+'|'+t;let w=olcY.get(k);if(w==null){olc.font=f;w=olc.measureText(t).width;if(olcY.size>2e4)olcY.clear();olcY.set(k,w)}return w};
   const wd=c=>(((hidn[tab]||{}).c||[]).includes(c)||(cgrp[tab]||[]).some(g=>g[2]&&c>=g[0]&&c<=g[1]))?0:(widths[tab+'|'+c]||64);
   const scaleCol=p=>{const A=[248,105,107],B=[255,235,132],C=[99,190,123];const[x,y,t]=p<.5?[A,B,p*2]:[B,C,(p-.5)*2];return`rgb(${x.map((v,k)=>Math.round(v+(y[k]-v)*t)).join(',')})`};
   const lastUsed=()=>{let lr=0,lc=0;data().forEach((row,r)=>row.forEach((v,c)=>{if(v!==''&&v!=null){lr=Math.max(lr,r);lc=Math.max(lc,c)}}));return[lr,lc]};
@@ -75,8 +79,8 @@ function sheetPage(){
       const stl=style[tab+'!'+name(r,c)]||{};let disp=show(v,r,c);if(window.__showF&&typeof row[c]==='string'&&row[c][0]==='=')disp=row[c];let inner=h(disp),cls2=cl,extra=heights[tab+'|'+r]?`height:${heights[tab+'|'+r]}px;`:'';const nk=tab+'!'+name(r,c),note=notes[nk];if(note)cls2+='hasnote ';
       const hl=typeof row[c]==='string'&&/^=HYPERLINK\("(https?:\/\/[^"]+)"/i.exec(row[c]);if(hl){inner=`<a class="xlink" href="${h(hl[1])}" target="_blank" rel="noopener noreferrer">${inner}</a>`}
       const ic=cfIcon(r,c,v);if(ic)inner=ic+inner;if(!ign[nk]){if(typeof row[c]==='string'&&row[c][0]!=='='&&/^\s*[-+]?\d+([.,]\d+)?\s*$/.test(row[c]))cls2+='numtext ';else if(v&&v.err)cls2+='errc ';}const sp=spark[nk];if(sp)inner=sparkSvg(sp,wd(c)-8,(heights[tab+'|'+r]||20)-4);
-      if(typeof v==='number'&&stl.fmt&&disp.length*7>wd(c)-6&&!ms)disp='#'.repeat(Math.max(1,Math.floor((wd(c)-6)/7))),inner=disp;
-      else if(typeof v==='string'&&!ms&&!stl['white-space']&&(!stl['text-align']||stl['text-align']==='left')&&disp.length*6.9>wd(c)-8&&c<COLS-1){let allow=wd(c),k=c+1;while(k<COLS&&(row[k]===''||row[k]==null)&&!mcov.has(r+','+k)&&!(k<FC)){allow+=wd(k);k++}
+      if(typeof v==='number'&&stl.fmt&&tw(disp,stl)>wd(c)-6&&!ms)disp='#'.repeat(Math.max(1,Math.floor((wd(c)-6)/7))),inner=disp;
+      else if(typeof v==='string'&&!ms&&!stl['white-space']&&(!stl['text-align']||stl['text-align']==='left')&&tw(disp,stl)>wd(c)-7&&c<COLS-1){let allow=wd(c),k=c+1;while(k<COLS&&(row[k]===''||row[k]==null)&&!mcov.has(r+','+k)&&!(k<FC)){allow+=wd(k);k++}
         if(allow>wd(c)){cls2+='ovf ';extra='border-right-color:transparent;';inner=`<span class="otxt" style="width:${allow-8}px">${inner}</span>`}}
       return`<td ${ms?`rowspan="${ms[0]}" colspan="${ms[1]}"`:''} data-r="${r}" data-c="${c}" class="${cls2}" ${note?`title="${h(note)}"`:''} style="max-width:none;${r<FR?`top:${frT[r]}px;`:''}${c<FC?`left:${fcL[c]}px;`:''}${extra}${h(css(tab+'!'+name(r,c)))}${cfx(r,c,v)}">${inner}${fb}</td>`}).join('')}</tr>`).join('')}</table>`;if(vw){box.scrollTop=top0;box.scrollLeft=left0;const t=td(0,0);if(t&&!heights[tab+'|0']){const q=t.parentNode.getBoundingClientRect().height/(box.getBoundingClientRect().height/box.offsetHeight||1);if(q>10&&Math.abs(q-RH)>.3){RH=q;return draw(true)}}}
     $('#extabs').innerHTML=Object.keys(sheets).filter(n=>!hsh[n]||n===tab).map(n=>`<button class="${n===tab?'on':''}" data-n="${n}" style="${tcol[n]?`border-bottom:3px solid ${tcol[n]}`:''}">${prot[n]?'🔒 ':''}${n}</button>`).join('');
@@ -146,6 +150,7 @@ function sheetPage(){
     i.onblur=()=>setTimeout(()=>{if(editing&&document.activeElement!==i)done(true)},0);
   }
   // xana ünvanlarını sürüşdürərək düsturda aralıq seçmək
+  let basCek='';document.addEventListener('mouseup',()=>basCek='');
   box.onmousedown=e=>{
     if(e.button===2)return;
     if(e.target.classList.contains('fh')&&!editing){e.preventDefault();startFill();return}
@@ -153,13 +158,10 @@ function sheetPage(){
     const th=e.target.closest('th');
     if(th&&!editing){e.preventDefault();box.focus({preventScroll:true});
       if(th.dataset.all){cur=[0,0];end=[data().length-1,COLS-1];mark();return}
-      if(th.dataset.col!=null){const c=+th.dataset.col,rect=th.getBoundingClientRect();
-        if(e.clientX>rect.right-6){const x0=e.clientX,w0=wd(c);const mv=ev=>{widths[tab+'|'+c]=Math.max(30,w0+ev.clientX-x0);const cols=box.querySelectorAll('col');cols[c+1].style.width=widths[tab+'|'+c]+'px';box.querySelector('table').style.width=(46+Array.from({length:COLS},(_,k)=>wd(k)).reduce((a,b)=>a+b,0))+'px'};
-          const up=()=>{document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);persist()};document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);return}
-        if(e.shiftKey){cur=[0,cur[1]];end=[data().length-1,c]}else{cur=[0,c];end=[data().length-1,c]}mark();return}
-      if(th.dataset.row!=null&&e.clientY>th.getBoundingClientRect().bottom-4){const r=+th.dataset.row,y0=e.clientY,h0=heights[tab+'|'+r]||20,tr=th.parentElement;const mv=ev=>{const v=Math.max(8,h0+ev.clientY-y0);heights[tab+'|'+r]=v;tr.style.height=v+'px';tr.querySelectorAll('td').forEach(t=>t.style.height=v+'px')};
-        const up=()=>{document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);persist();draw()};document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);return}
-      if(th.dataset.row!=null){const r=+th.dataset.row;if(e.shiftKey){cur=[cur[0],0];end=[r,COLS-1]}else{cur=[r,0];end=[r,COLS-1]}mark();return}}
+      if(th.dataset.col!=null){const c=+th.dataset.col,k=sutKen(th,e.clientX);if(k>=0){olcuCek(e,true,secSut(k),k);return}
+        if(e.shiftKey)cur=[0,cur[1]];else{if(e.ctrlKey||e.metaKey)multi.push(range());else multi=[];cur=[0,c]}end=[data().length-1,c];basCek='col';mark();return}
+      if(th.dataset.row!=null){const r=+th.dataset.row,k=setKen(th,e.clientY);if(k>=0){olcuCek(e,false,secSet(k),k);return}
+        if(e.shiftKey)cur=[cur[0],0];else{if(e.ctrlKey||e.metaKey)multi.push(range());else multi=[];cur=[r,0]}end=[r,COLS-1];basCek='row';mark();return}}
     const t=e.target.closest('td[data-r]');if(!t||e.target.tagName==='INPUT')return;const r=+t.dataset.r,c=+t.dataset.c,i=box.querySelector('.cedit');
     if(i&&i.value.startsWith('=')){e.preventDefault();down={i,from:[r,c],at:i.selectionStart,base:i.value,s:i.selectionStart,e:i.selectionEnd,live:false};return}
     if(editing&&curEdit)curEdit();e.preventDefault();box.focus({preventScroll:true});
@@ -168,13 +170,15 @@ function sheetPage(){
     if(e.ctrlKey||e.metaKey){if(covered(r,c)){down=false;return}multi.push(range());cur=[r,c];end=[r,c];down=true;mark();return}
     if(e.shiftKey)end=[r,c];else{cur=[r,c];end=[r,c];multi=[]}down=true;mark()};
   box.ondblclick=e=>{if(e.target.classList.contains('fh')){const[a,b,c,d]=range(),adj=b>0?b-1:d+1;let last=c;while(last+1<data().length&&String(data()[last+1][adj]??'')!=='')last++;if(last>c)doFill([a,b,c,d],last,d);return}
-    const th=e.target.closest('th[data-col]');if(th){const rect=th.getBoundingClientRect();if(e.clientX>rect.right-6){autofit(+th.dataset.col)}return}
+    const th=e.target.closest('th[data-col]');if(th){const k=sutKen(th,e.clientX);if(k>=0)autofit(secSut(k));return}
+    const tr=e.target.closest('th[data-row]');if(tr){const k=setKen(tr,e.clientY);if(k>=0)mut(()=>secSet(k).forEach(r=>delete heights[tab+'|'+r]));return}
     if(e.target.closest('td[data-r]')&&!editing)edit()};
   const pvClear=()=>{box.querySelectorAll('td.pv').forEach(x=>x.classList.remove('pv','pvT','pvB','pvL','pvR'));const t=document.getElementById('pvtip');if(t)t.remove()};
   const pvDraw=(f,t,ev)=>{pvClear();const r1=Math.min(f[0],t[0]),r2=Math.max(f[0],t[0]),c1=Math.min(f[1],t[1]),c2=Math.max(f[1],t[1]);
     for(let r=r1;r<=r2;r++)for(let c=c1;c<=c2;c++){const x=td(r,c);if(!x)continue;x.classList.add('pv');if(r===r1)x.classList.add('pvT');if(r===r2)x.classList.add('pvB');if(c===c1)x.classList.add('pvL');if(c===c2)x.classList.add('pvR')}
     const tip=document.createElement('div');tip.id='pvtip';tip.className='pvtip';tip.textContent=(r2-r1+1)+'R × '+(c2-c1+1)+'C';tip.style.left=(ev.clientX+14)+'px';tip.style.top=(ev.clientY+16)+'px';document.body.appendChild(tip)};
   box.onmouseover=e=>{const t=e.target.closest('td[data-r]');
+    if(basCek&&e.buttons){const q=t||e.target.closest('th'),v=q&&(basCek==='col'?q.dataset.col??q.dataset.c:q.dataset.row??q.dataset.r);if(v!=null){end=basCek==='col'?[data().length-1,+v]:[+v,COLS-1];mark()}return}
     if(down&&down.i&&t&&e.buttons){const to=[+t.dataset.r,+t.dataset.c];if(to[0]!==down.from[0]||to[1]!==down.from[1]||down.live){down.live=true;down.to=to;pvDraw(down.from,to,e);
       const a=name(...down.from),b=name(...to),tx=a===b?a:a+':'+b;down.i.value=down.base.slice(0,down.s)+tx+down.base.slice(down.e);down.i.setSelectionRange(down.s+tx.length,down.s+tx.length);fx.value=down.i.value}return}
     if(down===true&&t&&e.buttons){end=[+t.dataset.r,+t.dataset.c];mark()}};
@@ -185,7 +189,19 @@ function sheetPage(){
   // düsturu sürüşdürəndə ünvanları dəyiş
   const shiftF=(f,dr,dc)=>typeof f==='string'&&f[0]==='='?f.replace(/(?<![A-Za-z0-9_.$])(\$?)([A-Z]{1,3}):(\$?)([A-Z]{1,3})(?![A-Za-z0-9_(])/g,(m,a,c1,b,c2)=>(a?'$'+c1:Engine.colS(Math.max(0,Engine.colN(c1)+dc)))+':'+(b?'$'+c2:Engine.colS(Math.max(0,Engine.colN(c2)+dc)))).replace(/(?<![A-Za-z0-9_.])(\$?)([A-Z]{1,2})(\$?)(\d+)(?![\d(A-Za-z])/g,(m,a,c,b,r)=>(a?'$'+c:Engine.colS(Math.max(0,Engine.colN(c)+dc)))+(b?'$'+r:String(Math.max(1,+r+dr)))):f;
   function fill(dr,dc){const[a,b,c,d]=range();mut(()=>{if(dr){for(let r=a+1;r<=c;r++)for(let k=b;k<=d;k++)data()[r][k]=shiftF(data()[a][k],r-a,0)}else{for(let k=b+1;k<=d;k++)for(let r=a;r<=c;r++)data()[r][k]=shiftF(data()[r][b],0,k-b)}})}
-  function autofit(c){const m=Math.max(...data().map((_,r)=>show(val(r,c),r,c).length),Engine.colS(c).length);widths[tab+'|'+c]=Math.max(48,Math.min(400,m*7.4+16));persist();draw()}
+  // Sütun ən uzun yazısına görə genişlənir və ya daralır. Boş sütun dəyişmir, birləşdirilmiş və sətrə bölünən xana sayılmır (Excel-dəki kimi)
+  function fitW(c){const lc=lastUsed()[1],mg=merges[tab]||[];let m=0;data().forEach((_,r)=>{const st=style[tab+'!'+name(r,c)]||{};if(st['white-space']==='normal'||st['white-space']==='pre-wrap'||mg.some(q=>r>=q[0]&&r<=q[2]&&c>=q[1]&&c<=q[3]))return;const x=val(r,c),t=show(x,r,c);if(t==='')return;m=Math.max(m,tw(t,st)+(fon[tab]&&r===0&&c<=lc?20:0)+(typeof x==='number'&&cf.some(q=>q.tab===tab&&q.type==='icons'&&r>=q.rg[0]&&r<=q.rg[2]&&c>=q.rg[1]&&c<=q.rg[3])?16:0))});return m?Math.max(20,Math.min(1790,Math.ceil(m)+10)):0}
+  const autofit=L=>mut(()=>[].concat(L).forEach(c=>{const w=fitW(c);if(w)widths[tab+'|'+c]=w}));
+  // Kənarı çəkilən sütun bütöv seçilənlərin içindədirsə, hamısı birlikdə dəyişir
+  const secSut=c=>{const n=data().length-1,L=[...multi,range()].filter(q=>q[0]===0&&q[2]===n);return L.some(q=>c>=q[1]&&c<=q[3])?[...new Set(L.flatMap(q=>Array.from({length:q[3]-q[1]+1},(_,i)=>q[1]+i)))].filter(k=>wd(k)>0||k===c):[c]};
+  const secSet=r=>{const L=[...multi,range()].filter(q=>q[1]===0&&q[3]===COLS-1);return L.some(q=>r>=q[0]&&r<=q[2])?[...new Set(L.flatMap(q=>Array.from({length:q[2]-q[0]+1},(_,i)=>q[0]+i)))]:[r]};
+  const sutKen=(th,x)=>{const c=+th.dataset.col,q=th.getBoundingClientRect();if(x>q.right-6)return c;if(x<q.left+5)for(let k=c-1;k>=0;k--)if(wd(k)>0)return k;return-1};
+  const setKen=(th,y)=>{const r=+th.dataset.row,q=th.getBoundingClientRect();if(y>q.bottom-4)return r;if(y<q.top+3)for(let k=r-1;k>=0;k--){const t=box.querySelector(`th[data-row="${k}"]`);if(!t)return-1;if(t.offsetHeight)return k}return-1};
+  // Çəkərkən cədvəl boyu xətt və ölçü yazısı çıxır, en düymə buraxılanda dəyişir
+  function olcuCek(e,sut,L,k){const th=box.querySelector(sut?`th[data-col="${k}"]`:`th[data-row="${k}"]`),q=th.getBoundingClientRect(),z=q.width/th.offsetWidth||1,w0=sut?q.width/z:q.height/z,p0=sut?e.clientX:e.clientY,B=box.getBoundingClientRect(),x=document.createElement('div'),tip=document.createElement('div');let w=w0,ok=false;
+    x.className='xolc '+(sut?'xs':'xr');tip.className='pvtip';const ciz=ev=>{const p=(sut?q.left:q.top)+w*z;x.style.cssText=sut?`left:${p}px;top:${B.top}px;height:${B.height}px`:`top:${p}px;left:${B.left}px;width:${B.width}px`;tip.textContent=sut?`Width: ${Math.max(0,(w-5)/7).toFixed(2)} (${Math.round(w)} pixels)`:`Height: ${(w*.75).toFixed(2)} (${Math.round(w)} pixels)`;tip.style.left=ev.clientX+12+'px';tip.style.top=ev.clientY-(sut?30:-14)+'px'};
+    const mv=ev=>{const d=(sut?ev.clientX:ev.clientY)-p0;if(!ok&&Math.abs(d)<2)return;if(!ok){ok=true;document.body.append(x,tip)}w=Math.max(sut?12:8,Math.round(w0+d/z));ciz(ev)};
+    const up=()=>{document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);x.remove();tip.remove();if(ok)mut(()=>L.forEach(c=>(sut?widths:heights)[tab+'|'+c]=w))};document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up)}
   const clearCells=()=>mut(()=>each((r,c)=>data()[r][c]=''));
   const copyText=()=>{const[a,b,c,d]=range();return data().slice(a,c+1).map((r,i)=>r.slice(b,d+1).map((_,k)=>show(val(a+i,b+k),a+i,b+k)).join('\t')).join('\n')};
   const takeClip=()=>{const[a,b,c,d]=range(),text=copyText();antsOn={tab,rg:[a,b,c,d]};clip={a,b,text,vals:data().slice(a,c+1).map((r,i)=>r.slice(b,d+1).map((_,k)=>{const v=val(a+i,b+k);return v&&v.err?'':(v==null?'':v)})),raw:data().slice(a,c+1).map(r=>r.slice(b,d+1)),sty:data().slice(a,c+1).map((r,i)=>r.slice(b,d+1).map((_,k)=>JSON.stringify(style[tab+'!'+name(a+i,b+k)]||null)))};return text};
@@ -1089,7 +1105,7 @@ function sheetPage(){
     filter:()=>{fon[tab]=!fon[tab];if(!fon[tab])delete filt[tab];persist();draw()},clearfilter:()=>{delete filt[tab];persist();draw()},
     fpan:()=>{const b=document.querySelector('button[data-a=fpan]').getBoundingClientRect(),on=frz[tab]&&(frz[tab].r||frz[tab].c),[r,c]=cur;ctxMenu(b.left,b.bottom,[on?{t:'Unfreeze Panes',f:()=>act2.unfreeze()}:{t:'Freeze Panes (above and left of the active cell)',f:()=>{if(!r&&!c)return toast('Select the cell below the rows and to the right of the columns you want to keep visible.');if(r>40||c>12)return toast('Choose a cell in the first 40 rows and 12 columns.');frz[tab]={r,c};box.scrollTop=box.scrollLeft=0;persist();draw()}},{t:'Freeze Top Row',f:()=>act2.frow()},{t:'Freeze First Column',f:()=>act2.fcol()}])},
     frow:()=>{frz[tab]={r:1,c:0};persist();draw()},fcol:()=>{frz[tab]={r:0,c:1};persist();draw()},unfreeze:()=>{delete frz[tab];persist();draw()},grid:()=>{window.__nogrid=!window.__nogrid;draw()},
-    sortA:()=>sortRange(true),sortZ:()=>sortRange(false),filld:()=>fill(1,0),fillr:()=>fill(0,1),fit:()=>{const[,b,,d]=range();for(let c=b;c<=d;c++)autofit(c)},
+    sortA:()=>sortRange(true),sortZ:()=>sortRange(false),filld:()=>fill(1,0),fillr:()=>fill(0,1),fit:()=>autofit([...new Set([...multi,range()].flatMap(q=>Array.from({length:q[3]-q[1]+1},(_,i)=>q[1]+i)))]),
     dl:()=>download('Book1.xlsx',XLSXMake(sheets,{style,merges,widths,heights,hidn,frz,hsh})),open:()=>{window.open(EXCEL_URL,'_blank','noopener');toast('Microsoft Excel opens in a new window. You can download this workbook as .xlsx first.')},
     newsheet:()=>newBook(),getdata:()=>window.XLDS&&XLDS.open(),getmenu:()=>{const b=document.querySelector('button[data-a=getmenu]').getBoundingClientRect();ctxMenu(b.left,b.bottom,[{t:'From Excel Workbook (.xlsx)…',f:pickXlsx},{t:'From Text/CSV…',f:pickCsv},{t:'From Table/Range…',f:pqNew},'-',{t:'Sample Data (ready to use)…',f:()=>XLDS.open()},{t:'Launch Power Query Editor…',f:pqLaunch}])},pqlaunch:pqLaunch};
   function newBook(){if(!confirm('Close the current workbook and create a new blank workbook? Unsaved work in this workbook will be lost (download it first to keep it).'))return;window.XLDS&&XLDS.clear();try{const v=JSON.parse(localStorage.getItem(KEY))||{};localStorage.setItem(KEY,JSON.stringify({theme:v.theme}))}catch(e){}location.reload()}

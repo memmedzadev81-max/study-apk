@@ -45,6 +45,48 @@ def _ltime(code):
     try: v=eval(compile(code,'<kod>','eval'),_ns)
     except SyntaxError: exec(compile(code,'<kod>','exec'),_ns)
     print('Wall time: '+_ftime(time.perf_counter()-t)); return v
+# ---------- Öz papkaları: /home/study ----------
+import re as _re,builtins as _bi
+_KOK='/home/study'
+os.makedirs(_KOK,exist_ok=True)
+sys.path.append(_KOK)
+_man={}; _qov=set(); _op0=_bi.open; _ld0=os.listdir
+# Tərs xətli və C: ilə başlayan yollar: kod işləyəndə yığılan yollar üçün (hazır yazılanları papka.js bağlayır)
+def _yol(p,w=False):
+    if not isinstance(p,(str,os.PathLike)): return p
+    s=os.fspath(p)
+    if not isinstance(s,str) or not ('\\\\' in s or _re.match('[A-Za-z]:/',s)): return p
+    q=s.replace('\\\\','/')
+    if os.path.exists(q): return q
+    c=[x for x in q.split('/') if x and not x.endswith(':')]
+    for i in range(len(c)):
+        t=_KOK+'/'+'/'.join(c[i:])
+        if os.path.exists(t): return t
+    return _KOK+'/'+c[-1] if w and c and _re.match('[A-Za-z]:/',q) else q
+def _open(file,mode='r',*a,**k): return _op0(_yol(file,isinstance(mode,str) and mode[:1] in ('w','a','x')),mode,*a,**k)
+_bi.open=io.open=_open
+os.listdir=lambda path='.': _ld0(_yol(path))
+def _gez():
+    f={}; d=set()
+    for r,ds,fs in os.walk(_KOK):
+        ds[:]=[x for x in ds if x[0]!='.' and x!='__pycache__']; k=r[len(_KOK)+1:]
+        if k: d.add(k)
+        for x in fs:
+            if x[0]=='.': continue
+            p=k+'/'+x if k else x
+            try: s=os.stat(_KOK+'/'+p)
+            except OSError: continue
+            f[p]=(s.st_mtime_ns,s.st_size)
+    return f,d
+def _qeyd(py='[]'):
+    f,d=_gez(); _man.clear(); _man.update(f); _qov.clear(); _qov.update(d)
+    for p in json.loads(py): sys.modules.pop(p[:-3].replace('/','.'),None)
+    import importlib; importlib.invalidate_caches()
+# Kodun yaratdığı, dəyişdiyi və sildiyi fayllar
+def _deyis():
+    f,d=_gez(); r={'put':[p for p,s in f.items() if _man.get(p)!=s],'dirs':sorted(d-_qov),'del':[p for p in _man if p not in f]+sorted(_qov-d)}
+    _man.clear(); _man.update(f); _qov.clear(); _qov.update(d)
+    return json.dumps(r)
 def _usr(): return [(k,v) for k,v in list(_ns.items()) if not k.startswith('_') and k not in ('display','input') and type(v).__name__ not in ('module','function','type')]
 def _whos():
     print(f"{'Variable':<16}{'Type':<16}Data/Info"); print('-'*50)
@@ -107,7 +149,7 @@ async def _run(src,fresh,timed=False):
         tb=traceback.extract_tb(e.__traceback__); ln=[f.lineno for f in tb if f.filename=='<kod>']
         if isinstance(e,SyntaxError): ln=[e.lineno]
         err={'type':type(e).__name__,'msg':str(e),'line':ln[-1] if ln else None}
-        t2=[f for f in tb if 'pyodide' not in f.filename and '_pyodide' not in f.filename and f.name!='_run']
+        t2=[f for f in tb if 'pyodide' not in f.filename and '_pyodide' not in f.filename and f.name not in ('_run','_open')]
         err['tb']=('Traceback (most recent call last):\\n'+''.join(f'  {"Kod" if f.filename=="<kod>" else f.filename.split("site-packages/")[-1]}, line {f.lineno}, in {f.name}\\n'+(f'    {src.splitlines()[f.lineno-1].strip()}\\n' if f.filename=='<kod>' and f.lineno<=len(src.splitlines()) else '') for f in t2[-12:])+type(e).__name__+': '+str(e))[:4000]
     if timed: print('Wall time: '+_ftime(time.perf_counter()-t0))
     figs=[]
@@ -147,16 +189,21 @@ def _hover(src,line,col):
 const PIP={seaborn:'seaborn',openpyxl:'openpyxl',plotly:'plotly',xlsxwriter:'xlsxwriter',faker:'faker',tabulate:'tabulate'},got=new Set();
 // Jupyter magic əmrləri: %time, %timeit, %whos, !ls, ad? Tanınmayanlar buraxılır
 const magic=l=>{let m;const q=s=>JSON.stringify(s.trim());if(m=l.match(/^(\s*)%timeit\s+(?:-\w\s*\d+\s+)*(.+)$/))return`${m[1]}_timeit(${q(m[2])})`;if(m=l.match(/^(\s*)%time\s+(.+)$/))return`${m[1]}_ltime(${q(m[2])})`;if(m=l.match(/^(\s*)%whos?\b/))return m[1]+'_whos()';if(m=l.match(/^(\s*)[!%]ls\b/))return m[1]+'_ls()';if(m=l.match(/^(\s*)%pwd\b/))return m[1]+'print("/home/study")';if(m=l.match(/^(\s*)\?{1,2}([A-Za-z_][\w.]*)\s*$/)||l.match(/^(\s*)([A-Za-z_][\w.]*)\?{1,2}\s*$/))return`${m[1]}_help(${q(m[2])})`;return/^\s*(?:%%|[%!])\w+/.test(l)?'#':l};
-async function prep(code){const cm=code.match(/^\s*%%timeit\b[^\n]*\n([\s\S]*)$/);if(cm){await prep(cm[1]);return'\n_timeit('+JSON.stringify(cm[1])+')'}const want=[];code=code.split('\n').map(l=>{const m=l.match(/^\s*[%!]?pip3?\s+install\s+(.+)$/);if(m){want.push(...m[1].split(/\s+/).filter(x=>x&&!x.startsWith('-')));return'#'}return magic(l)}).join('\n');for(const m of code.matchAll(/^\s*(?:import|from)\s+(\w+)/gm))if(PIP[m[1]])want.push(PIP[m[1]]);if(/to_excel|read_excel/.test(code))want.push('openpyxl');if(/to_markdown/.test(code))want.push('tabulate');const Z={messageCallback:()=>{}};await py.loadPackagesFromImports(code,Z);if(/\.(plot|hist|boxplot)\b/.test(code)||want.includes('seaborn'))await py.loadPackage(['matplotlib','pandas'],Z);const n=want.filter(x=>!got.has(x));if(n.length){await py.loadPackage('micropip',Z);await py.pyimport('micropip').install(n);n.forEach(x=>got.add(x))}return code}
+async function prep(code){const cm=code.match(/^\s*%%timeit\b[^\n]*\n([\s\S]*)$/);if(cm){await prep(cm[1]);return'\n_timeit('+JSON.stringify(cm[1])+')'}const want=[];code=code.split('\n').map(l=>{const m=l.match(/^\s*[%!]?pip3?\s+install\s+(.+)$/);if(m){want.push(...m[1].split(/\s+/).filter(x=>x&&!x.startsWith('-')));return'#'}return magic(l)}).join('\n');for(const m of code.matchAll(/^\s*(?:import|from)\s+(\w+)/gm))if(PIP[m[1]])want.push(PIP[m[1]]);if(/to_excel|read_excel/.test(code))want.push('openpyxl');if(/to_markdown/.test(code))want.push('tabulate');if(/\.xls["']/.test(code))want.push('xlrd');if(/_parquet\b/.test(code))want.push('pyarrow');const Z={messageCallback:()=>{}};await py.loadPackagesFromImports(code,Z);for(const m of code.matchAll(/^\s*(?:import|from)\s+(\w+)/gm)){const f=KOK+'/'+m[1]+'.py';if(py.FS.analyzePath(f).exists)await py.loadPackagesFromImports(py.FS.readFile(f,{encoding:'utf8'}),Z)}if(/\.(plot|hist|boxplot)\b/.test(code)||want.includes('seaborn'))await py.loadPackage(['matplotlib','pandas'],Z);const n=want.filter(x=>!got.has(x));if(n.length){await py.loadPackage('micropip',Z);await py.pyimport('micropip').install(n);n.forEach(x=>got.add(x))}return code}
+const KOK='/home/study',ANA='/home/pyodide',MAXF=150e6;let yer=ANA;const yazF=(p,b)=>{if(p.includes('/'))py.FS.mkdirTree(p.slice(0,p.lastIndexOf('/')));py.FS.writeFile(p,b)};
 const init=(async()=>{py=await loadPyodide();py.setStdin({error:true});py.runPython(SETUP);py.globals.set('_ask',p=>new Promise(ok=>{answer=ok;postMessage({n:now,ask:p})}))})();
-self.onmessage=async({data:{n,op,code,files,line,col,fresh,view}})=>{if(op==='answer'){const f=answer;answer=null;return f?.(code)}try{await init;
+self.onmessage=async({data:{n,op,code,files,line,col,fresh,view,kok,put,dirs,del}})=>{if(op==='answer'){const f=answer;answer=null;return f?.(code)}try{await init;
  if(op==='view')return postMessage({n,r:JSON.parse(py.globals.get('_view')(view.name,view.off,view.sort,view.asc,view.q))});
  if(op==='init')return postMessage({n,r:py.runPython('sys.version.split()[0]')});
+ // Papkadakı fayllar Python-un diskinə yazılır, silinənlər silinir
+ if(op==='sinx'){for(const p of del){const f=KOK+'/'+p,a=py.FS.analyzePath(f);if(a.exists)try{py.FS.isDir(a.object.mode)?py.FS.rmdir(f):py.FS.unlink(f)}catch{}}for(const d of dirs)py.FS.mkdirTree(KOK+'/'+d);for(const[p,b]of put)yazF(KOK+'/'+p,new Uint8Array(b));py.globals.get('_qeyd')(JSON.stringify(put.map(x=>x[0]).filter(p=>p.endsWith('.py'))));return postMessage({n,r:true})}
  if(op==='jedi'){if(!jedi){await py.loadPackage(['jedi']);jedi=true}return postMessage({n,r:true})}
  if(op==='warm'){await prep(code);return postMessage({n,r:true})}
  if(op==='sig'||op==='hover'){if(!jedi)return postMessage({n,r:null});return postMessage({n,r:JSON.parse(py.globals.get('_'+op)(code,line,col))})}
  if(op==='complete'){if(!jedi)return postMessage({n,r:[]});return postMessage({n,r:JSON.parse(py.globals.get('_complete')(code,line,col))})}
- for(const[f,t]of Object.entries(files||{})){if(f.includes('/'))py.FS.mkdirTree(f.slice(0,f.lastIndexOf('/')));py.FS.writeFile(f,t)}
+ const K=kok?KOK:ANA,FL=Object.entries(files||{});for(const[f,t]of FL)yazF(K+'/'+f,t);if(kok&&FL.length)py.globals.get('_qeyd')();if(yer!==K||kok&&fresh){yer=K;py.FS.chdir(K)}
  const timed=/^\s*%%time\b(?!it)/.test(code);code=await prep(code);now=n;let out='',buf='',lt=0;const dec=new TextDecoder();const wr={write:b=>{if(out.length<200000){const s=dec.decode(b,{stream:true});out+=s;buf+=s;const t=performance.now();if(t-lt>40||(out.length<4000&&s.includes('\n'))){postMessage({n,s:buf});buf='';lt=t}}return b.length}};py.setStdout(wr);py.setStderr(wr);
- const f=py.globals.get('_run'),r=JSON.parse(await f(code,!!fresh,timed));postMessage({n,r:{...r,out}});
+ const f=py.globals.get('_run'),r=JSON.parse(await f(code,!!fresh,timed)),ver=[];
+ if(kok){const D=JSON.parse(py.globals.get('_deyis')());r.yeni={dirs:D.dirs,del:D.del,put:[],boyuk:[]};for(const p of D.put){const f=KOK+'/'+p;if(py.FS.stat(f).size>MAXF){r.yeni.boyuk.push(p);continue}const b=py.FS.readFile(f).buffer;ver.push(b);r.yeni.put.push([p,b])}}
+ postMessage({n,r:{...r,out}},ver);
 }catch(e){postMessage({n,e:String(e.message||e).slice(-1500)})}};

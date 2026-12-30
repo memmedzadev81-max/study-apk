@@ -17,6 +17,8 @@ const K={
  layihe(n){const c=Math.min(7,Math.max(1,Math.ceil(n/2))),r=Math.ceil(n/c),w=W/c,q=H/r;return{fon:'',e:Array.from({length:n},(_,i)=>{const x=w*(i%c)+4,y=q*Math.floor(i/c)+3,u=w-8,v=q-6;return[R(x,y,u,v,'o',4)+N(x+14,y+19,i+1)+[0,1,2].map(k=>{const z=v*.18+rnd(i*3+k)*v*.3;return R(x+8+k*(u-16)/3,y+v-8-z,(u-16)/3-3,z,'i',1.500)}).join(''),x,y,u,v]})}},
  git(n){const y=H*.68,d=(W-60)/Math.max(1,n-1);let fon=`<path class="l" d="M10 ${y}H${W-10}"/>`;if(n>2)fon+=`<path class="l" d="M${30+d} ${y}C${30+d*1.500} ${y} ${30+d*1.400} ${H*.26} ${30+d*2} ${H*.26}S${30+d*2.500} ${y} ${30+d*3} ${y}"/>`;return{fon,e:Array.from({length:n},(_,i)=>{const x=30+d*i,z=i===2?H*.26:y;return[`<circle class="o" cx="${x}" cy="${z}" r="22"/>`+N(x,z+5,i+1),x-24,z-24,48,48]})}},
  api(n){const q=(H-12)/n;return{fon:R(4,6,64,H-12,'b',6)+R(W-68,6,64,H-12,'b',6),e:Array.from({length:n},(_,i)=>{const y=6+q*i+q/2,s=i%2;return[`<path class="o ar" d="${s?`M${W-78} ${y-11}H100l-16 11 16 11H${W-78}z`:`M78 ${y-11}H${W-100}l16 11-16 11H78z`}"/>`+N(W/2,y+5,i+1),76,y-14,W-152,28]})}}};
+// Tableau: hər dərs bir xaçdır
+K.tableau=n=>{const w=(W-20)/n,a=Math.min(w*.42,44),q=15;return{fon:'',e:Array.from({length:n},(_,i)=>{const x=10+w*i+w/2,y=H/2+(i%2?26:-26);return[`<path class="o" d="M${x-q} ${y-a}h${2*q}v${a-q}h${a-q}v${2*q}h${q-a}v${a-q}h${-2*q}v${q-a}h${q-a}v${-2*q}h${a-q}z"/>`+N(x,y+5,i+1),x-a,y-a,2*a,2*a]})}};
 K.yekun=K.muellim=K.layihe;
 // L dərslər, d bitənlər, cur cari dərsin nömrəsi. canli=false olanda keçidsiz şəkil
 export function xerite(sec,L,d={},cur=null,canli=true){const n=L.length;if(!n)return'';const m=(K[sec]||K.layihe)(n),c=L.findIndex(l=>l.n===cur),bit=L.filter(l=>d[l.n]).length;

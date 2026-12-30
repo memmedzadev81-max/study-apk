@@ -60,3 +60,5 @@
 .ttl #pnm{position:static;transform:none;left:auto;font-weight:600}
 @media(max-width:700px){.pcs{display:none}}
 @media(max-width:700px){.pbi [data-a="measure"],.pbi [data-a="column"],.pbi [data-a="table"],.pbi [data-a="quick"]{white-space:nowrap}}
+/* çəkəndə köməkçi xətlər */
+.gd{position:absolute;z-index:20;pointer-events:none;border:0 dashed #E3008C}

@@ -10,7 +10,7 @@ export function axtarQur(nav){const d=document.createElement('dialog');d.id='axt
  const ver=async()=>{const q=inp.value.trim(),me=++no;let R;if(q.length<2)R=S.filter(x=>/^#\/(plan|sirala|sinaq|sual|tapsiriqlar|sql)$/.test(x.u));else{R=[...uygun(q,S).slice(0,4),...uygun(q,T).slice(0,5)];const L=await lookup(q,10);if(me!==no)return;const u=new Set();R=[...R,...L].filter(x=>{const k=x.u+x.t;return!u.has(k)&&u.add(k)})}
   box.innerHTML=R.length?R.map((x,j)=>`<a role="option" id="ax${j}" tabindex="-1" href="${h(x.u)}"><span><strong>${h(x.t)}</strong>${x.d&&x.k!=='Səhifə'?`<small>${rich(String(x.d).slice(0,110))}</small>`:''}</span><i>${h(x.k)}</i></a>`).join(''):'<p class="mut">Tapılmadı. Başqa sözlə yoxlayın.</p>';sec(0)};
  inp.oninput=ver;inp.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sec(i+(e.key==='ArrowDown'?1:-1))}else if(e.key==='Enter'){e.preventDefault();$$('a',box)[i]?.click()}};d.onclick=e=>{if(e.target===d||e.target.closest('a'))d.close()};
- const ac=()=>{if(d.open)return;inp.value='';d.showModal();ver()};addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='k'&&!e.target.closest?.('.monaco-editor')){e.preventDefault();ac()}});return ac}
+ const ac=()=>{if(d.open)return;inp.value='';d.showModal();ver()};return ac}
 // ---------- Kodu sırala ----------
 const SEV=['','Asan','Orta','Çətin'];
 export const qaris=(n,t)=>{const a=[...Array(n).keys()];do{for(let i=n-1;i>0;i--){t=(t*1103515245+12345)%2147483648;const j=Math.floor(t/2147483648*(i+1));[a[i],a[j]]=[a[j],a[i]]}}while(a.every((x,i)=>x===i));return a};

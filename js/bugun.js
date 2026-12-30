@@ -1,7 +1,7 @@
 // "Bu günün planı": dərs günündə dərs, təkrar, sual; qalan günlərdə təkrar, sual, tapşırıq. Seçim gün ərzində dəyişmir.
 // store 'bugun': {g gün, l dərs (yalnız dərs günündə), r təkrar, s sual id, t tapşırıq id, b:{r,s}}
 import {$,$$,h,rich,store} from './ui.js';import {bank,qur,gunun,sualDue} from './sual.js';import {lessons,done,solved,due,xatirla,basladi,TL,LV,SEC} from './learn.js';import {TASKS} from './tasks.js';import {planNov,haftaBas} from './yol.js';
-const ALET={excel:'excel',sql:'sql',powerbi:'bi',python:'py',layihe:'sql',yekun:'sql',api:'py'};
+const ALET={excel:'excel',sql:'sql',powerbi:'bi',python:'py',layihe:'sql',yekun:'sql',api:'py',tableau:'bi'};
 // Həftəlik hədəf günlərə bölünür: 3 dərs olanda bazar ertəsi, çərşənbə, cümə. Geri qalanda ertəsi gün də dərs günüdür
 export const dersGunu=(b,per=3,t=Date.now())=>b<Math.ceil(per*((new Date(t).getDay()+6)%7+1)/7);
 const addim=x=>x.l?['l','r','s']:['r','s','t'];

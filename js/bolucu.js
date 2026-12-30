@@ -1,0 +1,9 @@
+// İki sütun arasındakı xətt: sola-sağa çəkilir, ox düyməsi sol paneli bağlayır və açır. Eni yadda qalır
+import {store} from './ui.js';
+export function bolucu(grid,{ad,en=240,min=150,ne='Sol panel',deyis}){const S=()=>store.get('en',{}),yaz=o=>store.set('en',{...S(),[ad]:{...S()[ad],...o}}),b=document.createElement('div');b.className='bol';b.innerHTML=`<div class="bolx" role="separator" aria-orientation="vertical" tabindex="0" aria-label="${ne}: eni" title="Sola və sağa çəkin. İki dəfə klikləyin: əvvəlki en"></div><button class="bolo" type="button"></button>`;grid.children[0].after(b);grid.classList.add('bolg');
+ const x=b.firstChild,o=b.lastChild,mx=()=>Math.max(min,grid.clientWidth-260),qoy=v=>{v=Math.round(Math.max(min,Math.min(mx(),v)));grid.style.setProperty('--en',v+'px');x.setAttribute('aria-valuenow',v);x.setAttribute('aria-valuemin',min);return v},bag=v=>{grid.classList.toggle('bolb',v);o.textContent=v?'›':'‹';o.title=o.ariaLabel=ne+(v?': aç':': bağla');o.setAttribute('aria-expanded',!v);deyis?.(v)};
+ let v=qoy(S()[ad]?.w||en);bag(!!S()[ad]?.b);const ac=q=>{bag(q);yaz({b:q})};
+ o.onclick=()=>ac(!grid.classList.contains('bolb'));x.ondblclick=()=>{v=qoy(en);yaz({w:v})};
+ x.onpointerdown=e=>{if(e.button)return;e.preventDefault();x.focus();x.setPointerCapture(e.pointerId);x.classList.add('on');const l=grid.getBoundingClientRect().left;let dar=false;x.onpointermove=m=>{const w=m.clientX-l;dar=w<min/2;if(!dar){if(grid.classList.contains('bolb'))bag(false);v=qoy(w)}else bag(true)};x.onpointerup=x.onpointercancel=()=>{x.onpointermove=x.onpointerup=x.onpointercancel=null;x.classList.remove('on');yaz({w:v,b:dar})}};
+ x.onkeydown=e=>{const d={ArrowLeft:-20,ArrowRight:20}[e.key];if(d){e.preventDefault();if(grid.classList.contains('bolb'))return d>0&&ac(false);v=qoy(v+d);yaz({w:v})}else if(e.key==='Enter'){e.preventDefault();o.click()}};
+ return{ac,bagli:()=>grid.classList.contains('bolb')}}

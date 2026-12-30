@@ -139,7 +139,7 @@ table.list{border-radius:14px;overflow:hidden}table.list th{background:#14213d;c
 .exgrid table{font:14.5px Calibri,Carlito,"Segoe UI",Arial,sans-serif}
 .exgrid td{height:20px;padding:0 3px;line-height:19px}.exgrid th{height:20px;line-height:19px;font:12px "Segoe UI",Calibri,Arial,sans-serif;color:#444}
 .exgrid tr>th:first-child{background:#e6e6e6}
-.exgrid td.ovf{overflow:visible;position:relative}.exgrid td.ovf .otxt{display:block;overflow:hidden;white-space:nowrap;position:relative;z-index:1}
+.exgrid td.ovf{overflow:visible;position:relative}.exgrid td.ovf .otxt{display:block;pointer-events:none;overflow:hidden;white-space:nowrap;position:relative;z-index:1}
 .exgrid th.hl{background:#d2d2d2;color:#185c37;font-weight:600}.exgrid th[data-col].hl{border-bottom:2px solid #217346}.exgrid th[data-row].hl{border-right:2px solid #217346}
 .exgrid td.act{outline:2px solid #217346;outline-offset:-2px;z-index:1}
 .exgrid td{color:#000}
@@ -157,8 +157,12 @@ table.list{border-radius:14px;overflow:hidden}table.list th{background:#14213d;c
 .fbtn{position:absolute;right:1px;top:2px;float:none;margin:0;background:#fff}
 td.hasnote{position:relative}td.hasnote::after{content:"";position:absolute;top:0;right:0;border:5px solid transparent;border-top-color:#e00;border-right-color:#e00}
 a.xlink{color:#0563c1;text-decoration:underline;cursor:pointer}
-.ants{position:absolute;display:none;pointer-events:none;z-index:6;border:2px dashed #217346;animation:ants 1s linear infinite}
-@keyframes ants{to{border-color:#6aa97f}}
+/* Kopyalanan sahənin ətrafında gedən xətt */
+.ants{position:absolute;display:none;pointer-events:none;z-index:6;background:linear-gradient(90deg,#107c41 60%,#fff 0) 0 0/10px 2px repeat-x,linear-gradient(90deg,#107c41 60%,#fff 0) 0 100%/10px 2px repeat-x,linear-gradient(#107c41 60%,#fff 0) 0 0/2px 10px repeat-y,linear-gradient(#107c41 60%,#fff 0) 100% 0/2px 10px repeat-y;animation:ants .6s linear infinite}
+@media(prefers-reduced-motion:reduce){.ants{animation:none}}
+.xolc{position:fixed;z-index:60;pointer-events:none}.xolc.xs{border-left:2px dotted #107c41}.xolc.xr{border-top:2px dotted #107c41}
+.exgrid th[data-col]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;cursor:col-resize}.exgrid th[data-col="0"]::before{display:none}
+@keyframes ants{to{background-position:10px 0,-10px 100%,0 -10px,100% 10px}}
 td.rc{outline:none}
 .frow{display:flex;gap:10px;margin:6px 0}.frow label{flex:1}
 @media print{.rtabs,#exrib,.xtitle,.xstatus,.chartbox,.fh,.dvb,.sheettabs{display:none!important}body{background:#fff}}

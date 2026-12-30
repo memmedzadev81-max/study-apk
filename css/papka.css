@@ -1,0 +1,25 @@
+/* Papkalarım: Python bölməsinin sol paneli */
+.pkb{display:flex;flex-wrap:wrap;gap:2px 0;padding:0 8px 4px}.vx .pkb button{width:auto;padding:4px 6px;color:#4daafc;border-radius:4px}
+.pkr{display:flex;align-items:center;padding-left:calc(var(--dr,0)*14px + 6px);border-radius:3px}.vx .pkr.on{background:#2a2d2e}.pkr.at{outline:1px dashed #4daafc;outline-offset:-1px}
+.vx .pkn{flex:1;min-width:0;align-items:center;padding:4px 4px;gap:6px}.pkn span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pkn small{flex:none}
+.vx .pkn i{width:auto;min-width:26px;flex:none;font-size:10px;color:#9d9d9d}.vx .pkn .pkq{min-width:12px;font-size:12px}.vx .pkn .t-xl{color:#4ec07d}.vx .pkn .t-csv{color:#e2b340}.vx .pkn .t-py{color:#5aa7e0}.vx .pkn .t-img{color:#c586c0}
+.vx .pkm{width:28px;flex:none;justify-content:center;padding:4px 0;opacity:.6}.pkr:hover .pkm,.pkm:focus-visible{opacity:1}.pke{padding-left:calc(var(--dr,0)*14px + 26px)!important}.vx .pks{padding-top:4px}
+.atir .vs::after,.atir .pyw::after{content:"Buraxın: fayl Papkalarım-a düşəcək";position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#0b3a5ecc;color:#fff;font-size:22px;pointer-events:none}
+.pkd{width:min(560px,calc(100vw - 32px));background:var(--bg,#fff)}.pkd ul{list-style:none;padding:0;margin:14px 0;display:grid;gap:12px}.pkd li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}.pkd code{overflow-wrap:anywhere}
+/* Python başlanğıc ekranında */
+.pyw .pap{border:1px solid var(--ln);border-radius:8px;padding:10px 8px;margin-bottom:26px}.pyw .pkb button{border:0;background:none;color:var(--ac);cursor:pointer;padding:6px 8px;font:inherit}.pyw .pkb button:hover{text-decoration:underline}.pyw .pkt{max-height:300px;overflow:auto}.pyw .pkr:hover{background:var(--sf)}
+.pyw .pkn{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:6px 4px;cursor:pointer}.pyw .pkn i{font:700 11px var(--mono);min-width:30px;color:var(--mut)}.pyw .pkn .pkq{min-width:12px}.pyw .pkn small{color:var(--mut)}.pyw .pkm{border:0;background:none;color:var(--ink);cursor:pointer;padding:6px 10px}.pyw .pks{margin:4px 8px}
+/* Sütunların arasındakı xətt */
+.bolg{grid-template-columns:min(var(--en,240px),calc(100% - 260px)) 0 minmax(0,1fr)!important}.bolg.bolb{grid-template-columns:0 0 minmax(0,1fr)!important}.bolb>:first-child{visibility:hidden;overflow:hidden!important;padding:0!important;border:0!important}
+.bol{position:relative;z-index:6}.bolx{position:absolute;inset:0 -4px;cursor:col-resize;touch-action:none}.bolx::after{content:"";position:absolute;inset:0 3px;transition:background .12s}.bolx:hover::after,.bolx.on::after,.bolx:focus-visible::after{background:var(--ac)}.bolx:focus-visible{outline:0}.bolb .bolx{pointer-events:none}
+.bolo{position:absolute;top:50%;left:0;transform:translateY(-50%);width:16px;height:44px;padding:0;border:1px solid var(--ln);border-left:0;border-radius:0 6px 6px 0;background:var(--sf);color:var(--ink);cursor:pointer;font-size:14px;line-height:1;opacity:.75}.bolo:hover,.bolo:focus-visible{opacity:1;background:var(--ac);color:#fff}.bolo::before{content:"";position:absolute;inset:-6px -8px -6px 0}
+@media(min-width:701px) and (max-width:900px){.vs.bolg{grid-template-rows:minmax(0,1fr)}.vs .vx{max-height:none}}
+@media(max-width:700px){.vs.bolg{grid-template-columns:minmax(0,1fr)!important}.vs>.bol{display:none}.vs.bolb>:first-child{visibility:visible;padding:8px 0!important;overflow:auto!important}.vs .vx{max-height:34vh}.vx .pkn,.vx .pkb button{padding-block:9px}.vx .pkm{width:40px;padding:9px 0}}
+@media(max-width:700px){.sq .bolg{grid-template-columns:minmax(0,1fr)!important}.sq .bol{display:none}.sq .bolb>:first-child{visibility:visible;padding:8px!important;overflow:auto!important}.pkd li{grid-template-columns:1fr}}
+.vs.bolg{overflow:hidden}.vs.bolg>.vm{overflow:hidden}
+.vs .vtab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:90px}.vst{gap:16px}
+/* Tapşırığın izahı və ipucular */
+.tiz{border-left:4px solid var(--k,var(--ac));padding:4px 0 4px 22px;margin:18px 0 24px}.tiz h2{font-size:22px;margin:0 0 10px}.tiz h3{font-size:17px;margin:20px 0 6px}.tiz p,.tiz li{max-width:72ch}.tiz ol{padding-left:22px;margin:0}.tiz li{margin:6px 0;overflow-wrap:anywhere}.tiz details{border-top:1px solid var(--ln)}.tiz summary{cursor:pointer;font-weight:600;padding:10px 0}.tiz details p{margin:0 0 10px}.tiz .bar{margin-top:16px}
+.ipu p{margin:0;white-space:pre-line}.ipu .kod{margin:10px 0 0}#tkh .ipu{margin:8px 0}
+/* portfel linki */
+.plk{margin-bottom:18px}.plk h3{margin-top:0}.plu{display:flex;gap:8px;margin:8px 0}.plu input{flex:1;min-width:0;font-family:var(--mono);font-size:14px}@media(max-width:520px){.plu{flex-direction:column}}
