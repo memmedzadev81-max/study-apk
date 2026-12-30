@@ -23,3 +23,5 @@
 .ipu p{margin:0;white-space:pre-line}.ipu .kod{margin:10px 0 0}#tkh .ipu{margin:8px 0}
 /* portfel linki */
 .plk{margin-bottom:18px}.plk h3{margin-top:0}.plu{display:flex;gap:8px;margin:8px 0}.plu input{flex:1;min-width:0;font-family:var(--mono);font-size:14px}@media(max-width:520px){.plu{flex-direction:column}}
+/* Dar ekranda panel yuxarıda durur: «Fayllar» düyməsi onu tam gizlədir */
+@media(max-width:700px){.vs.bolg.bolb{grid-template-rows:minmax(0,1fr)!important}.vs.bolg.bolb>.vx{display:none!important}}
