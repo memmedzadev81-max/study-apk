@@ -170,6 +170,11 @@ pre.kod.py,pre.kod.sh{background:#1c2536;border-radius:10px}.snk pre.kod{border-
 .shv{margin:10px 0 0;padding-left:20px}.shv li{margin-bottom:6px}.zfp{list-style:none;padding:0;margin:12px 0 26px}.zfp li{display:grid;grid-template-columns:90px 1fr auto;gap:14px;padding:11px 0;border-bottom:1px solid var(--ln);align-items:baseline}#zfq:not(:empty){margin:26px 0}
 @media(max-width:900px){#help,#help.gen{width:min(480px,100%)}#hg{display:none}}@media(max-width:560px){#help,#help.gen{width:100%}.zfp li{grid-template-columns:1fr;gap:2px}}
 @media(max-width:560px){#help,#help.gen{height:80dvh!important;max-height:80dvh!important}.hqs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.hqs .btn{flex:none}#help form textarea{height:46px;min-height:46px}}
+/* Kənar zolaq, köməkçinin bölmələri, şpargalka */
+#kz{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:8;writing-mode:vertical-rl;padding:14px 6px;border:0;border-radius:8px 0 0 8px;background:var(--ac);color:#fff;font:600 13px/1 inherit;font-family:inherit;cursor:pointer;box-shadow:-2px 0 10px #0002}#kz[hidden]{display:none}.gece #kz{color:#10201f}
+.htb{display:flex;gap:2px;padding:0 10px;border-bottom:1px solid var(--ln)}.htb button{flex:1;font:inherit;background:none;border:0;border-bottom:3px solid transparent;padding:8px 4px;cursor:pointer;color:var(--mut)}.htb button[aria-selected=true]{border-bottom-color:var(--ac);color:var(--ink);font-weight:600}
+.hsb{padding:10px 12px 0;display:grid;gap:8px}.hsb input{font:inherit;padding:7px 10px;border:1px solid var(--ln);border-radius:6px;background:var(--sf);color:var(--ink)}#help .hqs .btn[aria-pressed=true]{background:var(--acs);border-color:var(--ac)}
+#help .spk{margin:0 0 16px}#help .spk h4{margin:4px 0 6px;font-size:14px}#help .spk p{margin:0 0 6px}#help .spk pre{margin:0 0 6px;font-size:12.500px;overflow-x:auto;white-space:pre}
 
 /* ---------- Tableau məşqi ---------- */
 .tbq{display:grid;grid-template-columns:minmax(220px,3fr) minmax(0,9fr);gap:20px;margin:12px 0 24px;align-items:start}.tbq .gts{margin-bottom:12px}.tby{align-items:center;min-height:46px}.tby p{flex:1 1 220px;margin:0;padding-block:6px}.tbp{user-select:none}.tbp :is(input,textarea){user-select:text}
