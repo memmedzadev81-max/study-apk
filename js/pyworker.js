@@ -116,6 +116,22 @@ def _inp(src):
     L=[l.encode() for l in src.split('\\n')]
     for a,b,t in sorted(P,reverse=True): L[a-1]=L[a-1][:b]+t.encode()+L[a-1][b:]
     return b'\\n'.join(L).decode()
+# Anında təklif: yaddakı obyektin adları. Kod işlətmir, yalnız modul daxilinə enir
+def _dir(n,col):
+    import inspect,types
+    a=n.split('.')
+    if a[0] not in _ns: return 'null'
+    o=_ns[a[0]]
+    for x in a[1:]:
+        if not isinstance(o,types.ModuleType): return 'null'
+        o=getattr(o,x,None)
+    if col: return json.dumps([str(c) for c in o.columns][:200] if type(o).__name__=='DataFrame' else [])
+    r=[]
+    for x in dir(o):
+        if x.startswith('_'): continue
+        v=inspect.getattr_static(o,x,None)
+        r.append([x,'module' if isinstance(v,types.ModuleType) else 'class' if isinstance(v,type) else 'function' if callable(v) or isinstance(v,(classmethod,staticmethod)) else 'property'])
+    return json.dumps(r[:600])
 # Dəyişən baxışı: səhifə, sıralama, axtarış
 def _view(n,off,sort,asc,q):
     import pandas as pd
@@ -194,6 +210,7 @@ const KOK='/home/study',ANA='/home/pyodide',MAXF=150e6;let yer=ANA;const yazF=(p
 const init=(async()=>{py=await loadPyodide();py.setStdin({error:true});py.runPython(SETUP);py.globals.set('_ask',p=>new Promise(ok=>{answer=ok;postMessage({n:now,ask:p})}))})();
 self.onmessage=async({data:{n,op,code,files,line,col,fresh,view,kok,put,dirs,del}})=>{if(op==='answer'){const f=answer;answer=null;return f?.(code)}try{await init;
  if(op==='view')return postMessage({n,r:JSON.parse(py.globals.get('_view')(view.name,view.off,view.sort,view.asc,view.q))});
+ if(op==='dir')return postMessage({n,r:JSON.parse(py.globals.get('_dir')(code,!!col))});
  if(op==='init')return postMessage({n,r:py.runPython('sys.version.split()[0]')});
  // Papkadakı fayllar Python-un diskinə yazılır, silinənlər silinir
  if(op==='sinx'){for(const p of del){const f=KOK+'/'+p,a=py.FS.analyzePath(f);if(a.exists)try{py.FS.isDir(a.object.mode)?py.FS.rmdir(f):py.FS.unlink(f)}catch{}}for(const d of dirs)py.FS.mkdirTree(KOK+'/'+d);for(const[p,b]of put)yazF(KOK+'/'+p,new Uint8Array(b));py.globals.get('_qeyd')(JSON.stringify(put.map(x=>x[0]).filter(p=>p.endsWith('.py'))));return postMessage({n,r:true})}

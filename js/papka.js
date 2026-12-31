@@ -36,7 +36,8 @@ export const oxu=p=>isle('readonly',(a,i)=>i.get(p));
 const yaz1=(a,i,p,b,v,y)=>{const r=a.get(p);r.onsuccess=()=>{const k=y??r.result?.y;a.put({p,n:b.byteLength,v,...k?{y:k}:{}})};i.put(b,p)};
 const qovlar=(a,L)=>{const D=new Set();for(let u of L)for(;u;u=ust(u))D.add(u);for(const d of D){const r=a.get(d);r.onsuccess=()=>{if(!r.result)a.put({p:d,d:1})}}};
 // L: [{p,b:ArrayBuffer,y?}]; aradakı papkalar özü yaranır. Qaytarır: {yol: versiya}
-export async function yaz(L){const V={};await isle('readwrite',(a,i)=>{qovlar(a,L.map(x=>ust(x.p)));for(const{p,b,y}of L)yaz1(a,i,p,b,V[p]=yeniV(),y)});xeber();return V}
+// Brauzer yer azalanda faylları özü silməsin
+export async function yaz(L){globalThis.navigator?.storage?.persist?.().catch(()=>{});const V={};await isle('readwrite',(a,i)=>{qovlar(a,L.map(x=>ust(x.p)));for(const{p,b,y}of L)yaz1(a,i,p,b,V[p]=yeniV(),y)});xeber();return V}
 export async function papkaYarat(...P){await isle('readwrite',a=>qovlar(a,P));xeber()}
 export async function bagla(p,yol){await isle('readwrite',a=>{const r=a.get(p);r.onsuccess=()=>r.result&&a.put({...r.result,y:acar(yol)})})}
 const alt=p=>IDBKeyRange.bound(p+'/',p+'/\uffff');
