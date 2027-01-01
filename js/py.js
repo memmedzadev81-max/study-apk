@@ -1,4 +1,4 @@
-import {load,find,csvText} from './data.js';import * as PK from './papka.js';
+import {load,find,csvText} from './data.js';import * as PK from './papka.js';import {pyKod} from './kag.js';
 let w,n=0,P=new Map(),files=new Set(),boot;
 const call=(op,o={},on,ver=[])=>new Promise((ok,no)=>{const i=++n;P.set(i,[ok,no,on]);w.postMessage({n:i,op,...o},ver)});
 const EX=['satis','satis_xam','regionlar'];
@@ -13,7 +13,7 @@ async function sinx(L){const put=[],dirs=[],del=[],V=new Set(L.map(r=>r.p));for(
 async function qebul(y){if(!y)return;const sil=y.del.filter(p=>verilen.has(p));if(sil.length){await PK.sil(...sil);sil.forEach(p=>verilen.delete(p))}if(y.dirs.length){await PK.papkaYarat(...y.dirs);y.dirs.forEach(p=>verilen.set(p,1))}if(y.put.length){const V=await PK.yaz(y.put.map(([p,b])=>({p,b})));for(const p in V)verilen.set(p,V[p])}y.put=y.put.map(x=>x[0])}
 // on.papka: Python studiyası. Kod istifadəçinin papkasında işləyir, dərs və tapşırıqlarda isə ayrıca yerdə
 const YUK='Bu fayl kompüterinizdədir, sayt onu özü oxuya bilmir. Soldakı Papkalarım bölməsinə atın, sonra kodu yenidən işlədin.';
-export async function run(code,fresh,on){await start();const k=!!on?.papka,F={};let L=[];if(k){L=await PK.siyahi();let y=PK.yollar(code,L);if(y.yox.length&&on.sorus&&await on.sorus(y.yox)){L=await PK.siyahi();y=PK.yollar(code,L)}code=y.code;await sinx(L)}// Kaggle yolu (/kaggle/input/…/fayl.csv) burada sadəcə fayl adıdır
+export async function run(code,fresh,on){await start();const k=!!on?.papka,F={};let L=[];if(k){L=await PK.siyahi();const kg=await pyKod(code,L,{say:m=>on.out?.(m+'\n')});code=kg.code;if(kg.yeni?.length)L=await PK.siyahi();let y=PK.yollar(code,L);if(y.yox.length&&on.sorus&&await on.sorus(y.yox)){L=await PK.siyahi();y=PK.yollar(code,L)}code=y.code;await sinx(L)}// Kaggle yolu (/kaggle/input/…/fayl.csv) burada sadəcə fayl adıdır
  code=code.replace(/(["'])(?:\/kaggle\/input|\.\.\/input)\/(?:[^"'\n]*\/)?([^"'\n\/]+\.\w+)\1/g,'$1$2$1');const var_=new Set(L.map(r=>r.p)),nis=k?'k:':'';for(const m of code.matchAll(/["']([\w-]+(?:\/[\w-]+)?)\.csv["']/g)){const f=m[1];if(files.has(nis+f)||F[f+'.csv']||var_.has(f+'.csv'))continue;const s=find(f);if(s)F[f+'.csv']=await csvText(s);else if(EX.includes(f))F[f+'.csv']=await(await fetch(`data/extra/${f}.csv`)).text();if(F[f+'.csv'])files.add(nis+f)}const r=await call('run',{code,files:F,fresh,kok:k},on);if(k)await qebul(r.yeni).catch(e=>{r.yazilmadi=e.message});
  if(k&&/^(?:FileNotFound|IsADirectory|NotADirectory)/.test(r.err?.type)){const s=r.err.msg.match(/'([^']+)'/)?.[1]||'',t=PK.tap(s,L);r.err.tip=PK.tamYol(s)?YUK:t&&t!==s?`"${s}" bu yerdə yoxdur, amma belə bir fayl var: "${t}". Yolu belə yazın.`:'Soldakı Papkalarım bölməsində fayla klikləyin, düzgün oxuma kodu özü yazılacaq.'}
  // Fayl yoxdursa, elə burada soruşulur, seçiləndən sonra kod özü təkrar işləyir
